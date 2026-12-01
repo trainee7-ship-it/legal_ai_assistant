@@ -724,7 +724,11 @@ class DraftIntentDetector:
         self.normalizer = QueryNormalizer()
 
     def detect(self, text: str) -> DraftIntentMatch:
-        normalized = self.normalizer.normalize(affirmative_draft_message(text)).lower()
+        request = affirmative_draft_message(text)
+        exact_id = self._explicit_menu_request(request)
+        if exact_id is not None:
+            return DraftIntentMatch(matched=True, draft_id=exact_id, confidence=0.97)
+        normalized = self.normalizer.normalize(request).lower()
         # A named document followed by "chahiye" is an explicit request.
         if re.search(
             r"(?:^|[.!।]\s*)(?:(?:mujhe\s+)?hindi\s+me(?:in)?\s+|mujhe\s+)?"
@@ -962,7 +966,7 @@ class DraftIntentDetector:
         # this a template whose triggers overlap the typed name more than its
         # own does wins instead ("Complaint to Superintendent of Police" opened
         # the FIR Application; "NOC Request (Employment)" matched nothing).
-        exact_id = self.exact_menu_name(text)
+        exact_id = self.exact_menu_name(text) or self._explicit_menu_request(text)
         if exact_id is not None:
             return DraftIntentMatch(matched=True, draft_id=exact_id, confidence=0.97)
         normalized = self.normalizer.normalize(text).lower()
@@ -972,6 +976,21 @@ class DraftIntentDetector:
                 matched=True, draft_id=best_draft_id, confidence=min(0.97, 0.6 + best_score)
             )
         return DraftIntentMatch(matched=False)
+
+    @staticmethod
+    def _explicit_menu_request(text: str) -> str | None:
+        command = re.fullmatch(
+            r"\s*(?:please\s+)?(?:draft|prepare|generate|write|create)\s+"
+            r"(?:(?:a|an|the|my)\s+)?(?P<name>.+?)"
+            r"(?:\s+in\s+(?:english|hindi|hinglish))?\s*[.!?]*\s*",
+            text,
+            re.IGNORECASE,
+        )
+        if command:
+            return DraftIntentDetector.exact_menu_name(command.group("name"))
+        if re.fullmatch(r"\s*i need a cheque bounce notice[.!]?\s*", text, re.IGNORECASE):
+            return "cheque_bounce_notice"
+        return None
 
     @staticmethod
     def exact_menu_name(text: str) -> str | None:

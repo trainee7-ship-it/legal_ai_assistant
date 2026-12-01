@@ -497,7 +497,11 @@ class EditCommandInterpreter:
 
     @staticmethod
     def has_multiple_changes(text: str) -> bool:
-        return len(re.findall(r"\b(?:change|update|replace)\b", text, re.IGNORECASE)) > 1
+        return len(re.findall(r"\b(?:change|update|replace)\b", text, re.IGNORECASE)) > 1 or bool(
+            re.search(
+                r"\brent\b.*\b(?:and|aur)\s+(?:the\s+)?notice\s+period\b", text, re.IGNORECASE
+            )
+        )
 
     def explicit_updates(
         self,
@@ -513,20 +517,32 @@ class EditCommandInterpreter:
         Unrecognised clauses are left for the existing clarification path.
         """
         clauses = re.split(
-            r"\s+and\s+(?=(?:change|update|replace|keep)\b)|[.;]\s*(?=(?:change|update|replace|keep)\b)|\s+hai\s+aur\s+(?=(?:rent|deposit)\s+\d)",
+            r"\s+(?:and|aur)\s+(?=(?:change|update|replace|keep|(?:the\s+)?notice\s+period)\b)"
+            r"|[.;]\s*(?=(?:change|update|replace|keep)\b)"
+            r"|[.;]\s*(?=(?:security\s+)?deposit\b[^.!?]*\b(?:same\s+rakho|hi\s+rahega)\b)"
+            r"|\s+hai\s+aur\s+(?=(?:rent|deposit)\s+\d)",
             text.strip(),
             flags=re.IGNORECASE,
         )
         changes = [
-            clause for clause in clauses if not re.match(r"\s*keep\b", clause, re.IGNORECASE)
+            clause
+            for clause in clauses
+            if not re.match(r"\s*keep\b", clause, re.IGNORECASE)
+            and not _PRESERVATION_CLAUSE.fullmatch(clause.strip().rstrip(".!"))
+            and not re.fullmatch(
+                r"\s*(?:security\s+)?deposit\s+[^.!?]+\s+hi\s+rahega[.!]?",
+                clause,
+                re.IGNORECASE,
+            )
         ]
         if len(changes) < 2 and not re.search(r"\bnotice\s+period\s+from\b", text, re.IGNORECASE):
             return {}
         updates: dict[str, str] = {}
         for clause in changes:
             notice = re.fullmatch(
-                r"\s*(?:and\s+)?(?:change|update|replace)\s+(?:the\s+)?notice\s+period\s+from\s+"
-                r"(?P<old>\d+\s+days?)\s+to\s+(?P<new>\d+\s+days?)\s*[.!]?",
+                r"\s*(?:(?:change|update|replace)\s+)?(?:the\s+)?notice\s+period\s+"
+                r"(?:from\s+)?(?P<old>\d+)(?:\s+(?:days?|din))?\s+(?:to|se)\s+"
+                r"(?P<new>\d+)\s+(?:days?|din)(?:\s+(?:karo|kar\s+do))?\s*[.!]?",
                 clause,
                 re.IGNORECASE,
             )
@@ -534,19 +550,32 @@ class EditCommandInterpreter:
                 terms = fields.get("terms", "")
                 old = notice.group("old")
                 new = notice.group("new")
-                pattern = re.compile(r"(?<!\d)" + re.escape(old) + r"(?!\w)", re.IGNORECASE)
+                pattern = re.compile(rf"(?<![\d,]){old}\s+days?\b", re.IGNORECASE)
                 paragraphs = re.split(r"(?<=[.!?])\s+|\n", terms)
                 changed = False
                 for index, paragraph in enumerate(paragraphs):
                     if re.search(r"\bnotice\b", paragraph, re.IGNORECASE) and pattern.search(
                         paragraph
                     ):
-                        paragraphs[index] = pattern.sub(new, paragraph)
+                        duration = f"{new} {'day' if new == '1' else 'days'}"
+                        paragraphs[index] = pattern.sub(duration, paragraph)
                         changed = True
                 if not changed:
                     return {}
                 updates["terms"] = " ".join(paragraphs)
                 continue
+            if template.draft_id == "rent_agreement":
+                amount = r"(?:(?:₹|rs\.?|inr)\s*)?\d+(?:,\d+)*(?:\.\d{1,2})?"
+                rent = re.fullmatch(
+                    rf"\s*(?:(?:change|update|replace)\s+)?(?:the\s+)?(?:monthly\s+)?rent\s+"
+                    rf"(?:from\s+)?{amount}\s+(?:to|se(?:\s+(?:badha|kam)\s+kar)?)\s+(?P<new>{amount})"
+                    r"(?:\s+(?:karo|kar\s+do))?\s*[.!]?",
+                    clause,
+                    re.IGNORECASE,
+                )
+                if rent:
+                    updates["monthly_rent_amount"] = rent.group("new")
+                    continue
             command = self.interpret(clause, template, language)
             if (
                 command.action != "replace_field"

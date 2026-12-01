@@ -18,6 +18,8 @@ legal_enrichment_hints:
 trigger_phrases:
   - consumer affidavit
   - affidavit for consumer complaint
+  - affidavit for a consumer complaint
+  - supporting affidavit for a consumer complaint
   - उपभोक्ता शपथपत्र
 required_fields:
   - key: applicant_name

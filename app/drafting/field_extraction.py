@@ -15,6 +15,11 @@ from app.llm.prompts import prompt_registry
 log = structlog.get_logger(__name__)
 
 _AMOUNT_PATTERN = re.compile(r"(?:rs\.?|inr|₹)\s*([0-9][0-9,]*(?:\.\d{1,2})?)", re.IGNORECASE)
+_RENT_NOTICE_DEPOSIT_PATTERN = re.compile(
+    r"\bsecurity\s+deposit(?:\s+(?:amount|of|was|is|tha|thi))*\s*[:=]?\s*"
+    + _AMOUNT_PATTERN.pattern,
+    re.IGNORECASE,
+)
 # The "<day> <month name> <year>" branch matched only Latin-alphabet month
 # names ([A-Za-z]+) -- a Hindi/Tamil/Telugu/Kannada/Bengali date like
 # "15 जुलाई 2026" never matched at all, so the field was never extracted in
@@ -283,6 +288,11 @@ class DraftFieldExtractor:
     def __init__(self) -> None:
         self.llm = LLMFactory.create()
 
+    @staticmethod
+    def explicit_rent_notice_deposit(text: str) -> str | None:
+        match = _RENT_NOTICE_DEPOSIT_PATTERN.search(text)
+        return match.group(1) if match else None
+
     async def extract(
         self, text: str, template: DraftTemplateDefinition, language: str = "english"
     ) -> dict[str, str]:
@@ -308,7 +318,11 @@ class DraftFieldExtractor:
         for key, value in self._extract_hinglish_names(text, template).items():
             explicit_fields.setdefault(key, value)
         if template.draft_id == "rent_notice":
+            # An unrelated rent, deduction, or refund amount is not the deposit.
             extracted.pop("security_deposit_amount", None)
+            deposit = self.explicit_rent_notice_deposit(text)
+            if deposit:
+                extracted["security_deposit_amount"] = deposit
         for key, value in explicit_fields.items():
             if value:
                 extracted[key] = value
@@ -412,7 +426,7 @@ class DraftFieldExtractor:
     def _extract_hinglish_names(
         cls, text: str, template: DraftTemplateDefinition
     ) -> dict[str, str]:
-        """"Landlord ka naam Rakesh Sharma hai" -- the label parser only reads
+        """ "Landlord ka naam Rakesh Sharma hai" -- the label parser only reads
         "is"/"are"/":" separators."""
         return {
             key: match.group("value").strip()
