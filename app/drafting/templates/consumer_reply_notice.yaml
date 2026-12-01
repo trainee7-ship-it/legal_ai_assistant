@@ -1,0 +1,109 @@
+draft_id: consumer_reply_notice
+name: Reply to Consumer Notice
+hindi_name: उपभोक्ता सूचना का उत्तर
+category: Notice
+description: >-
+  A seller/service provider's written reply to a consumer's demand
+  notice/legal notice, responding to the claims made before any complaint
+  is filed before a Consumer Commission.
+authority_label: "N/A — Notice addressed directly to the recipient."
+applicable_acts_hint:
+  - Consumer Protection Act, 2019
+applicable_sections_hint: []
+drafting_notes: >-
+  Draft a reply based strictly on the facts and the sender's position
+  stated -- admitting only what the sender actually admits, denying only
+  what the sender actually denies, never inventing a fact about the
+  transaction. State the sender's own version of the transaction/service
+  and the basis on which the consumer's claims are accepted, rejected, or
+  partly accepted, as given.
+legal_enrichment_hints:
+  - sender's version of the transaction
+  - specific admission or denial of the claims made
+trigger_phrases:
+  - reply to consumer notice
+  - consumer notice reply
+  - उपभोक्ता सूचना का उत्तर
+particulars_fields:
+  - product_or_service
+required_fields:
+  - key: applicant_name
+    label: Sender Name
+    hindi_label: भेजने वाले का नाम
+  - key: applicant_address
+    label: Sender Address
+    hindi_label: भेजने वाले का पता
+    field_type: textarea
+  - key: applicant_mobile
+    label: Mobile Number
+    hindi_label: मोबाइल नंबर
+    field_type: tel
+  - key: respondent_name
+    label: Recipient (Consumer) Name
+    hindi_label: प्राप्तकर्ता (उपभोक्ता) का नाम
+  - key: respondent_address
+    label: Recipient Address
+    hindi_label: प्राप्तकर्ता का पता
+    field_type: textarea
+  - key: product_or_service
+    label: Product / Service Concerned
+    hindi_label: संबंधित उत्पाद / सेवा
+  - key: facts
+    label: Sender's Version of Facts and Reply to the Claims (in your own words)
+    hindi_label: भेजने वाले का तथ्यों का विवरण एवं दावों का उत्तर (अपने शब्दों में)
+    field_type: textarea
+  - key: expected_relief
+    label: What you are offering / your position (in your own words)
+    hindi_label: आप क्या प्रस्तावित कर रहे हैं / आपकी स्थिति
+    field_type: textarea
+  - key: place
+    label: Place
+    hindi_label: स्थान
+optional_fields:
+  - key: available_documents
+    label: Available Documents / Evidence
+    hindi_label: उपलब्ध दस्तावेज़/साक्ष्य
+    field_type: textarea
+    required: false
+field_synonyms:
+  seller: applicant_name
+  consumer: respondent_name
+  product: product_or_service
+  place: place
+document_family: reply
+domain: consumer
+subcategory: reply_to_notice
+supported_issues:
+  - consumer_dispute_reply
+user_roles:
+  - seller
+  - service_provider
+opposite_party_roles:
+  - consumer
+desired_reliefs:
+  - rejection_or_settlement_of_claim
+case_stages:
+  - notice_sent
+forums: []
+jurisdiction:
+  country: IN
+  level: central
+  states:
+    - all
+aliases:
+  english:
+    - reply to consumer notice
+  hindi:
+    - उपभोक्ता सूचना का उत्तर
+  hinglish:
+    - consumer notice ka reply banao
+supporting_documents:
+  - original notice received
+  - invoice/warranty/service records
+review_requirements:
+  jurisdiction_check: false
+  limitation_check: false
+  court_fee_check: false
+  advocate_review_recommended: false
+template_status: production
+template_version: "1.0"

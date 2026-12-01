@@ -1,0 +1,7 @@
+{
+  "name": "vakilsetu-frontend",
+  "private": true,
+  "scripts": { "build": "node build.mjs" },
+  "dependencies": { "react": "19.2.8", "react-dom": "19.2.8", "html-react-parser": "^5.2.0" },
+  "devDependencies": { "esbuild": "^0.25.0" }
+}

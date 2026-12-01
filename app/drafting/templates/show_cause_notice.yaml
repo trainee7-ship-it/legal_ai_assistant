@@ -1,0 +1,110 @@
+draft_id: show_cause_notice
+name: Show-Cause Notice (Employment)
+hindi_name: कारण बताओ सूचना (सेवा संबंधी)
+category: Notice
+description: >-
+  A notice from an employer to an employee requiring them to explain, in
+  writing within a stated period, specific alleged conduct before any
+  disciplinary action is taken.
+authority_label: "N/A — Notice addressed directly to the recipient."
+subject_template: "Show-Cause Notice regarding {allegation}"
+applicable_acts_hint:
+  - Indian Contract Act, 1872
+applicable_sections_hint: []
+drafting_notes: >-
+  Draft a show-cause notice based strictly on the specific alleged conduct
+  stated by the employer -- never invent an allegation, date, or incident
+  not given. State clearly that this is an opportunity for the employee to
+  explain before any decision is taken, not a pre-decided punishment.
+legal_enrichment_hints:
+  - principles of natural justice
+  - opportunity to respond before disciplinary action
+trigger_phrases:
+  - show cause notice
+  - show-cause notice
+  - explanation notice
+  - कारण बताओ सूचना
+required_fields:
+  - key: applicant_name
+    label: Employer (Company) Name
+    hindi_label: नियोक्ता (कंपनी) का नाम
+  - key: applicant_address
+    label: Employer Address
+    hindi_label: नियोक्ता का पता
+    field_type: textarea
+  - key: applicant_mobile
+    label: Mobile Number
+    hindi_label: मोबाइल नंबर
+    field_type: tel
+  - key: respondent_name
+    label: Employee Name
+    hindi_label: कर्मचारी का नाम
+  - key: respondent_address
+    label: Employee Address
+    hindi_label: कर्मचारी का पता
+    field_type: textarea
+  - key: allegation
+    label: Specific Allegation / Conduct Concerned
+    hindi_label: विशिष्ट आरोप / संबंधित आचरण
+  - key: facts
+    label: Facts of the Alleged Conduct (in your own words)
+    hindi_label: कथित आचरण के तथ्य (अपने शब्दों में)
+    field_type: textarea
+  - key: expected_relief
+    label: What is required of the employee (in your own words)
+    hindi_label: कर्मचारी से क्या अपेक्षित है (अपने शब्दों में)
+    field_type: textarea
+  - key: response_deadline_days
+    label: Days Given to Respond
+    hindi_label: उत्तर देने हेतु दिए गए दिन
+    field_type: number
+    required: false
+  - key: place
+    label: Place
+    hindi_label: स्थान
+optional_fields:
+  - key: available_documents
+    label: Available Documents / Evidence
+    hindi_label: उपलब्ध दस्तावेज़/साक्ष्य
+    field_type: textarea
+    required: false
+field_synonyms:
+  employer: applicant_name
+  employee: respondent_name
+  allegation: allegation
+  place: place
+document_family: notice
+domain: employment
+subcategory: show_cause
+supported_issues:
+  - disciplinary_action
+user_roles:
+  - employer
+opposite_party_roles:
+  - employee
+desired_reliefs:
+  - explanation_from_employee
+case_stages: []
+forums: []
+jurisdiction:
+  country: IN
+  level: central
+  states:
+    - all
+aliases:
+  english:
+    - show cause notice
+    - explanation notice
+  hindi:
+    - कारण बताओ सूचना
+  hinglish:
+    - show cause notice banao
+supporting_documents:
+  - evidence relating to the alleged conduct
+review_requirements:
+  jurisdiction_check: false
+  limitation_check: false
+  court_fee_check: false
+  advocate_review_recommended: true
+template_status: production
+template_version: "1.0"

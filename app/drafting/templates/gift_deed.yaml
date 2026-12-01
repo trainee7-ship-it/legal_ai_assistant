@@ -1,0 +1,106 @@
+draft_id: gift_deed
+name: Gift Deed
+hindi_name: उपहार विलेख
+category: Contract
+description: >-
+  A deed by which the donor voluntarily transfers immovable property to the
+  donee without consideration, out of natural love and affection.
+authority_label: "N/A — agreement between the parties named below."
+subject_template: "Gift Deed for property at {property_address}"
+applicable_acts_hint:
+  - Transfer of Property Act, 1882
+  - Registration Act, 1908
+applicable_sections_hint: []
+drafting_notes: >-
+  Draft a gift deed between the donor (Party of the First Part) and donee
+  (Party of the Second Part) covering the property and the terms given,
+  based strictly on the facts stated. State that the transfer is without
+  consideration, out of natural love and affection, since that is what
+  distinguishes a gift deed from a sale deed -- never state or imply any
+  consideration was paid. Note that the actual transfer of title requires
+  registration of this deed.
+legal_enrichment_hints:
+  - transfer without consideration
+  - natural love and affection
+  - acceptance of gift by the donee during the donor's lifetime
+trigger_phrases:
+  - gift deed
+  - deed of gift
+  - उपहार विलेख
+  - दान विलेख
+required_fields:
+  - key: party_a_name
+    label: Donor Name
+    hindi_label: दाता का नाम
+  - key: party_a_address
+    label: Donor Address
+    hindi_label: दाता का पता
+    field_type: textarea
+  - key: party_b_name
+    label: Donee Name
+    hindi_label: प्रतिग्रहीता (प्राप्तकर्ता) का नाम
+  - key: party_b_address
+    label: Donee Address
+    hindi_label: प्रतिग्रहीता का पता
+    field_type: textarea
+  - key: property_address
+    label: Property Address / Description
+    hindi_label: संपत्ति का पता / विवरण
+    field_type: textarea
+  - key: terms
+    label: Terms and Conditions of the Gift (in your own words)
+    hindi_label: उपहार की शर्तें (अपने शब्दों में)
+    field_type: textarea
+  - key: place
+    label: Place
+    hindi_label: स्थान
+optional_fields:
+  - key: relationship_to_donee
+    label: Relationship of Donee to Donor
+    hindi_label: दाता से प्रतिग्रहीता का संबंध
+    required: false
+  - key: governing_law_state
+    label: Governing State/Jurisdiction
+    hindi_label: शासी राज्य/क्षेत्राधिकार
+    required: false
+field_synonyms:
+  donor: party_a_name
+  donee: party_b_name
+  property: property_address
+  place: place
+document_family: deed
+domain: property
+subcategory: gift_deed
+supported_issues:
+  - transfer_of_property
+user_roles:
+  - donor
+opposite_party_roles:
+  - donee
+desired_reliefs:
+  - gift_transfer
+case_stages: []
+forums: []
+jurisdiction:
+  country: IN
+  level: central
+  states:
+    - all
+aliases:
+  english:
+    - gift deed
+    - deed of gift
+  hindi:
+    - उपहार विलेख
+  hinglish:
+    - gift deed banao
+supporting_documents:
+  - identity proof of donor and donee
+  - original title documents for the property
+review_requirements:
+  jurisdiction_check: false
+  limitation_check: false
+  court_fee_check: true
+  advocate_review_recommended: true
+template_status: production
+template_version: "1.0"

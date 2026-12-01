@@ -1,0 +1,119 @@
+draft_id: content_takedown_notice
+name: Content Takedown Notice
+hindi_name: सामग्री हटाने हेतु सूचना
+category: Notice
+description: >-
+  A notice to a website/platform/host demanding removal of specific
+  content that infringes the sender's rights (defamatory, infringing
+  copyright, or otherwise unlawful).
+authority_label: "N/A — Notice addressed directly to the recipient."
+applicable_acts_hint:
+  - Information Technology Act, 2000
+  - Copyright Act, 1957
+applicable_sections_hint: []
+drafting_notes: >-
+  Draft a takedown notice based strictly on the facts, the specific
+  content/URL concerned, and the basis on which it is unlawful as stated by
+  the sender -- never invent a fact about the content or assert a legal
+  conclusion (e.g. "this is defamatory") as already established; state it
+  as the sender's position. Request removal/disabling of access within the
+  period stated, if any.
+legal_enrichment_hints:
+  - specific content/URL identified
+  - basis for unlawfulness as stated by the sender
+trigger_phrases:
+  - takedown notice
+  - content takedown notice
+  - remove content notice
+  - सामग्री हटाने की सूचना
+particulars_fields:
+  - content_url
+required_fields:
+  - key: applicant_name
+    label: Sender Name
+    hindi_label: भेजने वाले का नाम
+  - key: applicant_address
+    label: Sender Address
+    hindi_label: भेजने वाले का पता
+    field_type: textarea
+  - key: applicant_mobile
+    label: Mobile Number
+    hindi_label: मोबाइल नंबर
+    field_type: tel
+  - key: respondent_name
+    label: Recipient (Platform/Host) Name
+    hindi_label: प्राप्तकर्ता (प्लेटफॉर्म/होस्ट) का नाम
+  - key: respondent_address
+    label: Recipient Address
+    hindi_label: प्राप्तकर्ता का पता
+    field_type: textarea
+  - key: content_url
+    label: URL / Link of the Content Concerned
+    hindi_label: संबंधित सामग्री का URL / लिंक
+  - key: facts
+    label: Facts and Basis for Removal (in your own words)
+    hindi_label: तथ्य एवं हटाने का आधार (अपने शब्दों में)
+    field_type: textarea
+  - key: expected_relief
+    label: What you want (in your own words)
+    hindi_label: आप क्या चाहते हैं (अपने शब्दों में)
+    field_type: textarea
+  - key: response_deadline_days
+    label: Days Given to Remove the Content
+    hindi_label: सामग्री हटाने हेतु दिए गए दिन
+    field_type: number
+    required: false
+  - key: place
+    label: Place
+    hindi_label: स्थान
+optional_fields:
+  - key: available_documents
+    label: Available Documents / Evidence
+    hindi_label: उपलब्ध दस्तावेज़/साक्ष्य
+    field_type: textarea
+    required: false
+field_synonyms:
+  sender: applicant_name
+  platform: respondent_name
+  host: respondent_name
+  url: content_url
+  link: content_url
+  place: place
+document_family: notice
+domain: cyber
+subcategory: content_takedown
+supported_issues:
+  - unlawful_content
+  - copyright_infringement
+user_roles:
+  - sender
+opposite_party_roles:
+  - platform
+desired_reliefs:
+  - content_removal
+case_stages:
+  - pre_litigation
+forums: []
+jurisdiction:
+  country: IN
+  level: central
+  states:
+    - all
+aliases:
+  english:
+    - takedown notice
+    - content takedown notice
+  hindi:
+    - सामग्री हटाने की सूचना
+  hinglish:
+    - takedown notice banao
+supporting_documents:
+  - screenshots of the content concerned
+  - proof of the sender's right being infringed
+review_requirements:
+  jurisdiction_check: false
+  limitation_check: false
+  court_fee_check: false
+  advocate_review_recommended: false
+template_status: production
+template_version: "1.0"

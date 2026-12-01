@@ -1,0 +1,102 @@
+draft_id: employment_termination_notice
+name: Employment Termination Notice
+hindi_name: सेवा समाप्ति सूचना
+category: Notice
+description: >-
+  A notice from an employer to an employee terminating their employment,
+  stating the reason and the effective date, with notice pay/period as
+  applicable.
+authority_label: "N/A — Notice addressed directly to the recipient."
+applicable_acts_hint:
+  - Industrial Disputes Act, 1947
+  - Indian Contract Act, 1872
+applicable_sections_hint: []
+drafting_notes: >-
+  Draft a termination notice based strictly on the facts and reason for
+  termination stated by the employer -- never invent a performance issue,
+  misconduct, or ground not actually stated. State the effective date and
+  notice period/pay only as given.
+legal_enrichment_hints:
+  - reason for termination
+  - notice period or pay in lieu of notice
+trigger_phrases:
+  - termination notice
+  - termination letter
+  - employment termination
+  - सेवा समाप्ति सूचना
+required_fields:
+  - key: applicant_name
+    label: Employer (Company) Name
+    hindi_label: नियोक्ता (कंपनी) का नाम
+  - key: applicant_address
+    label: Employer Address
+    hindi_label: नियोक्ता का पता
+    field_type: textarea
+  - key: applicant_mobile
+    label: Mobile Number
+    hindi_label: मोबाइल नंबर
+    field_type: tel
+  - key: respondent_name
+    label: Employee Name
+    hindi_label: कर्मचारी का नाम
+  - key: respondent_address
+    label: Employee Address
+    hindi_label: कर्मचारी का पता
+    field_type: textarea
+  - key: facts
+    label: Reason for Termination (in your own words)
+    hindi_label: सेवा समाप्ति का कारण (अपने शब्दों में)
+    field_type: textarea
+  - key: expected_relief
+    label: Effective Date and Notice Pay/Period (in your own words)
+    hindi_label: प्रभावी तिथि एवं सूचना वेतन/अवधि (अपने शब्दों में)
+    field_type: textarea
+  - key: place
+    label: Place
+    hindi_label: स्थान
+optional_fields:
+  - key: available_documents
+    label: Available Documents / Evidence
+    hindi_label: उपलब्ध दस्तावेज़/साक्ष्य
+    field_type: textarea
+    required: false
+field_synonyms:
+  employer: applicant_name
+  employee: respondent_name
+  place: place
+document_family: notice
+domain: employment
+subcategory: termination
+supported_issues:
+  - employment_termination
+user_roles:
+  - employer
+opposite_party_roles:
+  - employee
+desired_reliefs:
+  - termination_of_employment
+case_stages: []
+forums: []
+jurisdiction:
+  country: IN
+  level: central
+  states:
+    - all
+aliases:
+  english:
+    - termination notice
+    - termination letter
+  hindi:
+    - सेवा समाप्ति सूचना
+  hinglish:
+    - termination notice banao
+supporting_documents:
+  - employment/appointment letter
+  - performance records, if cited as the reason
+review_requirements:
+  jurisdiction_check: false
+  limitation_check: false
+  court_fee_check: false
+  advocate_review_recommended: true
+template_status: production
+template_version: "1.0"

@@ -1,0 +1,62 @@
+name: RAG evaluation (manual)
+
+# Live evaluation against a deployed API. Manual on purpose: it spends LLM quota,
+# needs a representative knowledge base, and is paced below the API's per-IP
+# rate limit, so it is neither fast nor free. Point it at STAGING, never at a
+# production deployment with real user data.
+#
+# The offline halves of the framework (metrics, checkers, runner, reporting,
+# dataset validity) already run in the normal CI test job via
+# tests/test_eval_framework.py.
+
+on:
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: "Staging API base URL, e.g. https://staging.example"
+        required: true
+      concurrency:
+        description: "Parallel requests (keep low: LLM quota)"
+        default: "2"
+      tags:
+        description: "Optional comma-separated tags to run (empty = all cases)"
+        default: ""
+
+permissions:
+  contents: read
+
+env:
+  UV_VERSION: "0.10.0"
+  PYTHON_VERSION: "3.12"
+
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: astral-sh/setup-uv@d0d8abe699bfb85fec6de9f7adb5ae17292296ff # v6
+        with:
+          version: ${{ env.UV_VERSION }}
+          python-version: ${{ env.PYTHON_VERSION }}
+          enable-cache: true
+      - run: uv sync --locked --all-extras
+      - name: Run the evaluation dataset (fails on NEW regressions vs the committed baseline)
+        env:
+          BASE_URL: ${{ inputs.base_url }}
+          CONCURRENCY: ${{ inputs.concurrency }}
+          TAGS: ${{ inputs.tags }}
+        run: |
+          args=(--base-url "$BASE_URL" --label ci-${{ github.run_id }} --concurrency "$CONCURRENCY")
+          # The regression gate exists only once a baseline was recorded from a
+          # healthy-quota run (see evaluation/README.md) - never from a degraded one.
+          if [ -f evaluation/baselines/core_v1_pass_map.json ]; then
+            args+=(--baseline-map evaluation/baselines/core_v1_pass_map.json)
+          fi
+          if [ -n "$TAGS" ]; then args+=(--tags "$TAGS"); fi
+          uv run python scripts/run_rag_eval.py "${args[@]}"
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: rag-eval-reports
+          path: reports/eval/

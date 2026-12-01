@@ -1,0 +1,116 @@
+draft_id: private_complaint
+name: Private Complaint to Magistrate
+hindi_name: मजिस्ट्रेट के समक्ष परिवाद
+category: Complaint
+description: >-
+  A complaint filed directly before a Magistrate (bypassing the police),
+  requesting that the Magistrate take cognizance of an offence and examine
+  the complainant and witnesses.
+authority_label: The Chief Judicial Magistrate,
+applicable_acts_hint:
+  - Bharatiya Nagarik Suraksha Sanhita, 2023
+applicable_sections_hint: []
+drafting_notes: >-
+  Draft a private complaint based strictly on the complainant's own facts,
+  witnesses, and evidence -- never invent an allegation or name an accused
+  beyond what the complainant has stated. State that the complainant is
+  approaching the Magistrate directly because the police did not register
+  an FIR or for the specific reason the complainant gave, where one was
+  given; otherwise state the complaint without that qualification.
+legal_enrichment_hints:
+  - cognizance by Magistrate
+  - examination of complainant on oath
+trigger_phrases:
+  - private complaint
+  - complaint to magistrate
+  - 200 crpc complaint
+  - private parivad
+  - निजी परिवाद
+  - मजिस्ट्रेट परिवाद
+required_fields:
+  - key: applicant_name
+    label: Complainant Name
+    hindi_label: परिवादी का नाम
+  - key: applicant_address
+    label: Complainant Address
+    hindi_label: परिवादी का पता
+    field_type: textarea
+  - key: applicant_mobile
+    label: Mobile Number
+    hindi_label: मोबाइल नंबर
+    field_type: tel
+  - key: accused_details
+    label: Accused Details
+    hindi_label: अभियुक्त का विवरण
+    field_type: textarea
+  - key: facts
+    label: Facts of the Case (in your own words)
+    hindi_label: मामले के तथ्य (अपने शब्दों में)
+    field_type: textarea
+  - key: expected_relief
+    label: Expected Relief / What you want
+    hindi_label: अपेक्षित राहत
+    field_type: textarea
+  - key: place
+    label: Place
+    hindi_label: स्थान
+optional_fields:
+  - key: applicant_father_name
+    label: Father's / Husband's Name
+    hindi_label: पिता/पति का नाम
+    required: false
+  - key: witnesses
+    label: Witnesses (if any)
+    hindi_label: गवाह (यदि कोई हो)
+    field_type: textarea
+    required: false
+  - key: available_documents
+    label: Available Documents / Evidence
+    hindi_label: उपलब्ध दस्तावेज़/साक्ष्य
+    field_type: textarea
+    required: false
+field_synonyms:
+  complainant: applicant_name
+  accused: accused_details
+  witness: witnesses
+  place: place
+document_family: complaint
+domain: criminal
+subcategory: private_complaint
+supported_issues:
+  - cognizable_offence
+  - non_cognizable_offence
+user_roles:
+  - complainant
+opposite_party_roles:
+  - accused
+desired_reliefs:
+  - cognizance_of_offence
+case_stages:
+  - pre_litigation
+forums:
+  - magistrate_court
+jurisdiction:
+  country: IN
+  level: central
+  states:
+    - all
+aliases:
+  english:
+    - private complaint
+    - complaint to magistrate
+  hindi:
+    - निजी परिवाद
+  hinglish:
+    - private complaint banao
+supporting_documents:
+  - identity proof
+  - evidence supporting the allegation
+  - proof that police did not act, if applicable
+review_requirements:
+  jurisdiction_check: true
+  limitation_check: true
+  court_fee_check: false
+  advocate_review_recommended: true
+template_status: production
+template_version: "1.0"

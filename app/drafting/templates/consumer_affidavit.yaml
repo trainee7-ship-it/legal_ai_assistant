@@ -1,0 +1,92 @@
+draft_id: consumer_affidavit
+name: Affidavit in Support of Consumer Complaint
+hindi_name: उपभोक्ता परिवाद के समर्थन में शपथपत्र
+category: Affidavit
+description: >-
+  An affidavit verifying the facts stated in a consumer complaint, filed
+  along with the complaint before a Consumer Commission.
+authority_label: "Before the Notary Public / Competent Authority,"
+applicable_acts_hint:
+  - Consumer Protection Act, 2019
+applicable_sections_hint: []
+drafting_notes: >-
+  Draft an affidavit verifying the facts of the consumer complaint based
+  strictly on what the deponent states -- never invent a transaction detail,
+  date, or amount not given.
+legal_enrichment_hints:
+  - verification of facts stated in the complaint
+trigger_phrases:
+  - consumer affidavit
+  - affidavit for consumer complaint
+  - उपभोक्ता शपथपत्र
+required_fields:
+  - key: applicant_name
+    label: Deponent Name
+    hindi_label: शपथकर्ता का नाम
+  - key: applicant_address
+    label: Deponent Address
+    hindi_label: शपथकर्ता का पता
+    field_type: textarea
+  - key: affidavit_purpose
+    label: Purpose of This Affidavit
+    hindi_label: इस शपथपत्र का प्रयोजन
+    help_text: "e.g. verifying the facts of my consumer complaint regarding a defective product"
+  - key: facts
+    label: Facts Being Verified (in your own words)
+    hindi_label: सत्यापित किए जा रहे तथ्य (अपने शब्दों में)
+    field_type: textarea
+  - key: place
+    label: Place
+    hindi_label: स्थान
+optional_fields:
+  - key: applicant_age
+    label: Age
+    hindi_label: आयु
+    field_type: number
+    required: false
+  - key: applicant_father_name
+    label: Father's / Husband's Name
+    hindi_label: पिता/पति का नाम
+    required: false
+  - key: available_documents
+    label: Available Documents / Evidence
+    hindi_label: उपलब्ध दस्तावेज़/साक्ष्य
+    field_type: textarea
+    required: false
+field_synonyms:
+  deponent: applicant_name
+  place: place
+document_family: affidavit
+domain: consumer
+subcategory: supporting_affidavit
+supported_issues:
+  - verification_of_complaint
+user_roles:
+  - complainant
+opposite_party_roles: []
+desired_reliefs: []
+case_stages:
+  - pre_litigation
+forums:
+  - consumer_commission
+jurisdiction:
+  country: IN
+  level: central
+  states:
+    - all
+aliases:
+  english:
+    - consumer affidavit
+  hindi:
+    - उपभोक्ता शपथपत्र
+  hinglish:
+    - consumer affidavit banao
+supporting_documents:
+  - copy of the consumer complaint
+review_requirements:
+  jurisdiction_check: false
+  limitation_check: false
+  court_fee_check: false
+  advocate_review_recommended: true
+template_status: production
+template_version: "1.0"

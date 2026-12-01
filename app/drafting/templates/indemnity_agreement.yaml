@@ -1,0 +1,94 @@
+draft_id: indemnity_agreement
+name: Indemnity Agreement
+hindi_name: क्षतिपूर्ति अनुबंध
+category: Contract
+description: >-
+  An agreement by which the indemnifier agrees to compensate the
+  indemnified party for specified loss or damage arising from a stated
+  act, event, or transaction.
+authority_label: "N/A — agreement between the parties named below."
+subject_template: "Indemnity Agreement with {party_b_name}"
+applicable_acts_hint:
+  - Indian Contract Act, 1872
+applicable_sections_hint: []
+drafting_notes: >-
+  Draft an indemnity agreement between the indemnifier (Party of the First
+  Part, who agrees to make good the loss) and the indemnified party (Party
+  of the Second Part) covering the specific act/event/transaction and the
+  scope of indemnity given, based strictly on the facts stated. State the
+  scope of indemnity only as given -- never invent a category of loss or a
+  cap/amount not stated.
+legal_enrichment_hints:
+  - scope of indemnified loss
+  - triggering event or transaction
+trigger_phrases:
+  - indemnity agreement
+  - indemnity bond
+  - kshatipurti anubandh
+  - क्षतिपूर्ति अनुबंध
+required_fields:
+  - key: party_a_name
+    label: Indemnifier Name
+    hindi_label: क्षतिपूर्तिकर्ता का नाम
+  - key: party_a_address
+    label: Indemnifier Address
+    hindi_label: क्षतिपूर्तिकर्ता का पता
+    field_type: textarea
+  - key: party_b_name
+    label: Indemnified Party Name
+    hindi_label: क्षतिपूर्ति प्राप्तकर्ता का नाम
+  - key: party_b_address
+    label: Indemnified Party Address
+    hindi_label: क्षतिपूर्ति प्राप्तकर्ता का पता
+    field_type: textarea
+  - key: terms
+    label: Act/Event Covered and Scope of Indemnity (in your own words)
+    hindi_label: संबंधित कार्य/घटना एवं क्षतिपूर्ति का दायरा (अपने शब्दों में)
+    field_type: textarea
+  - key: place
+    label: Place
+    hindi_label: स्थान
+optional_fields:
+  - key: governing_law_state
+    label: Governing State/Jurisdiction
+    hindi_label: शासी राज्य/क्षेत्राधिकार
+    required: false
+field_synonyms:
+  indemnifier: party_a_name
+  indemnified: party_b_name
+  place: place
+document_family: contract
+domain: business
+subcategory: indemnity_agreement
+supported_issues:
+  - indemnification
+user_roles:
+  - indemnifier
+opposite_party_roles:
+  - indemnified_party
+desired_reliefs:
+  - contractual_agreement
+case_stages: []
+forums: []
+jurisdiction:
+  country: IN
+  level: central
+  states:
+    - all
+aliases:
+  english:
+    - indemnity agreement
+    - indemnity bond
+  hindi:
+    - क्षतिपूर्ति अनुबंध
+  hinglish:
+    - indemnity agreement banao
+supporting_documents:
+  - documents relating to the underlying transaction being indemnified
+review_requirements:
+  jurisdiction_check: false
+  limitation_check: false
+  court_fee_check: false
+  advocate_review_recommended: true
+template_status: production
+template_version: "1.0"

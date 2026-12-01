@@ -1,0 +1,104 @@
+draft_id: partition_deed
+name: Partition Deed
+hindi_name: बंटवारा विलेख
+category: Contract
+description: >-
+  A deed by which co-owners of joint property divide it by metes and bounds,
+  converting their undivided shares into separately held, specifically
+  demarcated portions.
+authority_label: "N/A — agreement between the parties named below."
+subject_template: "Partition Deed for property at {property_address}"
+applicable_acts_hint:
+  - Transfer of Property Act, 1882
+  - Registration Act, 1908
+  - Hindu Succession Act, 1956
+applicable_sections_hint: []
+drafting_notes: >-
+  Draft a partition deed between the co-owners based strictly on the
+  property and the division of shares/portions stated -- never invent a
+  share, a portion, or a co-owner not named. State each party's allotted
+  portion as specifically as the facts given allow, and that each party
+  henceforth holds their allotted portion in severalty, free of the others'
+  claims over that specific portion.
+legal_enrichment_hints:
+  - division by metes and bounds
+  - conversion of undivided share into separate holding
+  - mutual relinquishment of claims over the other's allotted portion
+trigger_phrases:
+  - partition deed
+  - deed of partition
+  - bantwara vilekh
+  - बंटवारा विलेख
+required_fields:
+  - key: party_a_name
+    label: First Co-owner Name
+    hindi_label: प्रथम सह-स्वामी का नाम
+  - key: party_a_address
+    label: First Co-owner Address
+    hindi_label: प्रथम सह-स्वामी का पता
+    field_type: textarea
+  - key: party_b_name
+    label: Second Co-owner Name
+    hindi_label: द्वितीय सह-स्वामी का नाम
+  - key: party_b_address
+    label: Second Co-owner Address
+    hindi_label: द्वितीय सह-स्वामी का पता
+    field_type: textarea
+  - key: property_address
+    label: Joint Property Address / Description
+    hindi_label: संयुक्त संपत्ति का पता / विवरण
+    field_type: textarea
+  - key: terms
+    label: Division of Shares / Allotted Portions (in your own words)
+    hindi_label: हिस्सों का बंटवारा / आवंटित भाग (अपने शब्दों में)
+    field_type: textarea
+  - key: place
+    label: Place
+    hindi_label: स्थान
+optional_fields:
+  - key: governing_law_state
+    label: Governing State/Jurisdiction
+    hindi_label: शासी राज्य/क्षेत्राधिकार
+    required: false
+field_synonyms:
+  co-owner: party_a_name
+  property: property_address
+  shares: terms
+  place: place
+document_family: deed
+domain: property
+subcategory: partition_deed
+supported_issues:
+  - division_of_joint_property
+user_roles:
+  - co_owner
+opposite_party_roles:
+  - co_owner
+desired_reliefs:
+  - partition_of_property
+case_stages: []
+forums: []
+jurisdiction:
+  country: IN
+  level: central
+  states:
+    - all
+aliases:
+  english:
+    - partition deed
+    - deed of partition
+  hindi:
+    - बंटवारा विलेख
+  hinglish:
+    - partition deed banao
+supporting_documents:
+  - identity proof of all co-owners
+  - original title documents for the joint property
+  - site plan/survey showing the proposed division, if available
+review_requirements:
+  jurisdiction_check: false
+  limitation_check: false
+  court_fee_check: true
+  advocate_review_recommended: true
+template_status: production
+template_version: "1.0"

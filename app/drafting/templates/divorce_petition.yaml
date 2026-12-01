@@ -1,0 +1,208 @@
+draft_id: divorce_petition
+name: Divorce Petition
+hindi_name: तलाक याचिका
+category: Pleading
+description: >-
+  A petition seeking dissolution of marriage, filed before the Family
+  Court, stating the grounds for divorce and the relief sought.
+authority_label: "In the Court of the Principal Judge, Family Court,"
+applicable_acts_hint:
+  - Hindu Marriage Act, 1955
+  - Special Marriage Act, 1954
+  - Family Courts Act, 1984
+applicable_sections_hint: []
+drafting_notes: >-
+  Draft a divorce petition based strictly on the marriage particulars and
+  the grounds for divorce stated by the petitioner (e.g. cruelty, desertion,
+  mutual consent) -- only the ground actually stated, never an invented
+  allegation. Select a joint mutual-consent petition only when both spouses explicitly
+  consent; use a contested petition only when opposition is explicit. Unknown consent
+  must stay pending, never be inferred from a relief request. Record both petitioners
+  in joint pleadings and both verification/signature blocks. Do not assume settlement
+  of maintenance, children, property, stridhan or pending proceedings. A district
+  selection alone does not establish court jurisdiction. Never describe the marriage
+  date itself as the automatic cause of action. Name the specific personal law the marriage was solemnized
+  under where the petitioner stated it (Hindu Marriage Act, Special Marriage
+  Act, or another), and if none was stated, reference the Family Courts Act,
+  1984 procedurally without asserting a specific personal statute. Never
+  state the petitioner's grounds as already proven; they are the petitioner's
+  account, to be established before the court.
+legal_enrichment_hints:
+  - solemnization of marriage
+  - matrimonial ground for divorce
+  - attempts at reconciliation, if any
+trigger_phrases:
+  - divorce petition
+  - divorce application
+  - talaq petition
+  - divorce draft
+  - तलाक याचिका
+  - विवाह विच्छेद
+particulars_fields:
+  - marriage_date
+  - marriage_place
+required_fields:
+  - key: applicant_name
+    label: Petitioner Name
+    hindi_label: याचिकाकर्ता का नाम
+  - key: applicant_address
+    label: Petitioner Address
+    hindi_label: याचिकाकर्ता का पता
+    field_type: textarea
+  - key: applicant_mobile
+    label: Mobile Number
+    hindi_label: मोबाइल नंबर
+    field_type: tel
+  - key: respondent_name
+    label: Respondent (Spouse) Name
+    hindi_label: प्रत्यर्थी (जीवनसाथी) का नाम
+  - key: respondent_address
+    label: Respondent Address
+    hindi_label: प्रत्यर्थी का पता
+    field_type: textarea
+  - key: marriage_date
+    label: Date of Marriage
+    hindi_label: विवाह की तिथि
+    field_type: date
+  - key: marriage_place
+    label: Place of Marriage
+    hindi_label: विवाह का स्थान
+  - key: facts
+    label: Facts and Grounds for Divorce (in your own words)
+    hindi_label: तथ्य एवं तलाक के आधार (अपने शब्दों में)
+    field_type: textarea
+  - key: expected_relief
+    label: Relief Sought
+    hindi_label: मांगी गई राहत
+    field_type: textarea
+  - key: place
+    label: Place
+    hindi_label: स्थान
+optional_fields:
+  - key: divorce_consent
+    label: "Consent: both agree, contested, or not confirmed"
+    hindi_label: "सहमति: दोनों सहमत, विवादित, या पुष्टि नहीं"
+    field_type: textarea
+    required: false
+  - key: marriage_law
+    label: "Law under which marriage was solemnized or registered (or not confirmed)"
+    hindi_label: "विवाह का लागू कानून (या पुष्टि नहीं)"
+    field_type: textarea
+    required: false
+  - key: separation_date
+    label: "Date living separately began (or not confirmed)"
+    hindi_label: "अलग रहने की शुरुआत की तारीख (या पुष्टि नहीं)"
+    field_type: textarea
+    required: false
+  - key: last_shared_residence
+    label: "Last shared residence (or not confirmed)"
+    hindi_label: "अंतिम साझा निवास (या पुष्टि नहीं)"
+    field_type: textarea
+    required: false
+  - key: maintenance_settlement
+    label: "Maintenance/alimony arrangements: details, none, or not decided"
+    hindi_label: "भरण-पोषण समझौता: विवरण, कोई नहीं, या तय नहीं"
+    field_type: textarea
+    required: false
+  - key: property_settlement
+    label: "Property/stridhan arrangements: details, none, or not decided"
+    hindi_label: "संपत्ति/स्त्रीधन समझौता: विवरण, कोई नहीं, या तय नहीं"
+    field_type: textarea
+    required: false
+  - key: pending_proceedings
+    label: "Pending proceedings and agreed handling: details, none, or not decided"
+    hindi_label: "लंबित मामले और उनका निपटारा: विवरण, कोई नहीं, या तय नहीं"
+    field_type: textarea
+    required: false
+  - key: settlement_agreement
+    label: "Settlement agreement: details, none, or not decided"
+    hindi_label: "समझौता: विवरण, कोई नहीं, या तय नहीं"
+    field_type: textarea
+    required: false
+  - key: court_name
+    label: "Proposed competent court (or not confirmed)"
+    hindi_label: "प्रस्तावित सक्षम न्यायालय (या पुष्टि नहीं)"
+    field_type: textarea
+    required: false
+  - key: jurisdiction_basis
+    label: "Facts supporting court jurisdiction (or not confirmed)"
+    hindi_label: "न्यायालय के क्षेत्राधिकार का तथ्यात्मक आधार (या पुष्टि नहीं)"
+    field_type: textarea
+    required: false
+  - key: court_fee_details
+    label: "Court fee and payment status (or not confirmed)"
+    hindi_label: "न्यायालय शुल्क और भुगतान स्थिति (या पुष्टि नहीं)"
+    field_type: textarea
+    required: false
+  - key: execution_date
+    label: "Intended signing date (or not decided)"
+    hindi_label: "प्रस्तावित हस्ताक्षर तारीख (या तय नहीं)"
+    field_type: textarea
+    required: false
+  - key: children_details
+    label: Details of Children from the Marriage (if any)
+    hindi_label: विवाह से संतान का विवरण (यदि कोई हो)
+    field_type: textarea
+    required: false
+  - key: available_documents
+    label: Available Documents / Evidence
+    hindi_label: उपलब्ध दस्तावेज़/साक्ष्य
+    field_type: textarea
+    required: false
+field_synonyms:
+  consent: divorce_consent
+  marriage law: marriage_law
+  separation date: separation_date
+  last shared residence: last_shared_residence
+  alimony: maintenance_settlement
+  maintenance settlement: maintenance_settlement
+  stridhan: property_settlement
+  property settlement: property_settlement
+  pending proceedings: pending_proceedings
+  settlement agreement: settlement_agreement
+  court name: court_name
+  jurisdiction basis: jurisdiction_basis
+  court fee: court_fee_details
+  signing date: execution_date
+  petitioner: applicant_name
+  respondent: respondent_name
+  spouse: respondent_name
+  place: place
+document_family: petition
+domain: family
+subcategory: divorce
+supported_issues:
+  - dissolution_of_marriage
+user_roles:
+  - petitioner
+opposite_party_roles:
+  - respondent_spouse
+desired_reliefs:
+  - decree_of_divorce
+case_stages:
+  - pre_litigation
+forums:
+  - family_court
+jurisdiction:
+  country: IN
+  level: central
+  states:
+    - all
+aliases:
+  english:
+    - divorce petition
+    - divorce application
+  hindi:
+    - तलाक याचिका
+  hinglish:
+    - divorce petition banao
+supporting_documents:
+  - marriage certificate
+  - evidence supporting the stated grounds
+review_requirements:
+  jurisdiction_check: true
+  limitation_check: false
+  court_fee_check: true
+  advocate_review_recommended: true
+template_status: production
+template_version: "1.1"

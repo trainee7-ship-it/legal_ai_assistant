@@ -1,0 +1,117 @@
+draft_id: child_custody_petition
+name: Child Custody Petition
+hindi_name: बाल अभिरक्षा याचिका
+category: Pleading
+description: >-
+  A petition seeking custody (or visitation rights) of a minor child, filed
+  before the Family Court/Guardian Court, in the best interests of the
+  child.
+authority_label: "In the Court of the Principal Judge, Family Court,"
+applicable_acts_hint:
+  - Guardians and Wards Act, 1890
+  - Hindu Minority and Guardianship Act, 1956
+applicable_sections_hint: []
+drafting_notes: >-
+  Draft a child custody petition based strictly on the child's particulars
+  and the facts the petitioner stated showing why custody (or visitation) in
+  the child's best interests should be granted to the petitioner -- only the
+  facts actually stated, never an invented allegation about the other
+  parent's conduct. The welfare of the child is the paramount consideration
+  this document should frame itself around.
+legal_enrichment_hints:
+  - best interests and welfare of the child
+  - financial and emotional stability of the petitioner
+  - existing arrangement for the child's care
+trigger_phrases:
+  - child custody petition
+  - custody application
+  - bal abhiraksha
+  - बाल अभिरक्षा
+  - कस्टडी याचिका
+particulars_fields:
+  - child_details
+required_fields:
+  - key: applicant_name
+    label: Petitioner (Parent/Guardian) Name
+    hindi_label: याचिकाकर्ता (माता-पिता/संरक्षक) का नाम
+  - key: applicant_address
+    label: Petitioner Address
+    hindi_label: याचिकाकर्ता का पता
+    field_type: textarea
+  - key: applicant_mobile
+    label: Mobile Number
+    hindi_label: मोबाइल नंबर
+    field_type: tel
+  - key: respondent_name
+    label: Respondent (Other Parent/Guardian) Name
+    hindi_label: प्रत्यर्थी (अन्य माता-पिता/संरक्षक) का नाम
+  - key: respondent_address
+    label: Respondent Address
+    hindi_label: प्रत्यर्थी का पता
+    field_type: textarea
+  - key: child_details
+    label: Child's Name, Age and Date of Birth
+    hindi_label: बच्चे का नाम, आयु एवं जन्मतिथि
+  - key: facts
+    label: Facts Showing the Child's Best Interests (in your own words)
+    hindi_label: बच्चे के सर्वोत्तम हित दर्शाने वाले तथ्य (अपने शब्दों में)
+    field_type: textarea
+  - key: expected_relief
+    label: Relief Sought (e.g. custody, visitation rights)
+    hindi_label: मांगी गई राहत (जैसे अभिरक्षा, मिलने का अधिकार)
+    field_type: textarea
+  - key: place
+    label: Place
+    hindi_label: स्थान
+optional_fields:
+  - key: available_documents
+    label: Available Documents / Evidence
+    hindi_label: उपलब्ध दस्तावेज़/साक्ष्य
+    field_type: textarea
+    required: false
+field_synonyms:
+  petitioner: applicant_name
+  respondent: respondent_name
+  child: child_details
+  place: place
+document_family: petition
+domain: family
+subcategory: child_custody
+supported_issues:
+  - child_custody
+  - visitation_rights
+user_roles:
+  - petitioner
+  - parent
+opposite_party_roles:
+  - other_parent
+desired_reliefs:
+  - custody
+  - visitation
+case_stages:
+  - pre_litigation
+forums:
+  - family_court
+jurisdiction:
+  country: IN
+  level: central
+  states:
+    - all
+aliases:
+  english:
+    - child custody petition
+    - custody application
+  hindi:
+    - बाल अभिरक्षा याचिका
+  hinglish:
+    - custody petition banao
+supporting_documents:
+  - child's birth certificate
+  - proof of petitioner's financial/living arrangements
+review_requirements:
+  jurisdiction_check: true
+  limitation_check: false
+  court_fee_check: false
+  advocate_review_recommended: true
+template_status: production
+template_version: "1.0"

@@ -1,0 +1,113 @@
+draft_id: civil_appeal
+name: First Appeal (Civil)
+hindi_name: प्रथम अपील (सिविल)
+category: Pleading
+description: >-
+  A first appeal against a civil court's judgment/decree, filed before the
+  appellate court, challenging the findings and seeking the relief that was
+  refused below.
+authority_label: "In the Court of the District Judge,"
+applicable_acts_hint:
+  - Code of Civil Procedure, 1908 (Section 96)
+  - Limitation Act, 1963
+applicable_sections_hint: []
+drafting_notes: >-
+  Draft a first appeal based strictly on the trial court's judgment/decree
+  and the grounds of appeal stated by the appellant -- never invent a
+  finding the trial court did not make or a ground the appellant did not
+  state. Reference the judgment/decree being appealed from (case number,
+  court, date) using only the particulars given.
+legal_enrichment_hints:
+  - grounds of appeal
+  - misreading or non-consideration of evidence
+  - erroneous application of law
+trigger_phrases:
+  - civil appeal
+  - first appeal
+  - appeal against judgment
+  - appeal draft
+  - सिविल अपील
+  - प्रथम अपील
+particulars_fields:
+  - case_number
+required_fields:
+  - key: applicant_name
+    label: Appellant Name
+    hindi_label: अपीलार्थी का नाम
+  - key: applicant_address
+    label: Appellant Address
+    hindi_label: अपीलार्थी का पता
+    field_type: textarea
+  - key: applicant_mobile
+    label: Mobile Number
+    hindi_label: मोबाइल नंबर
+    field_type: tel
+  - key: respondent_name
+    label: Respondent Name
+    hindi_label: प्रत्यर्थी का नाम
+  - key: respondent_address
+    label: Respondent Address
+    hindi_label: प्रत्यर्थी का पता
+    field_type: textarea
+  - key: case_number
+    label: Trial Court Case Number and Date of Judgment/Decree
+    hindi_label: विचारण न्यायालय का मामला संख्या एवं निर्णय/डिक्री की तिथि
+  - key: facts
+    label: Grounds of Appeal (in your own words)
+    hindi_label: अपील के आधार (अपने शब्दों में)
+    field_type: textarea
+  - key: expected_relief
+    label: Relief Sought in Appeal
+    hindi_label: अपील में मांगी गई राहत
+    field_type: textarea
+  - key: place
+    label: Place
+    hindi_label: स्थान
+optional_fields:
+  - key: available_documents
+    label: Available Documents / Evidence
+    hindi_label: उपलब्ध दस्तावेज़/साक्ष्य
+    field_type: textarea
+    required: false
+field_synonyms:
+  appellant: applicant_name
+  respondent: respondent_name
+  place: place
+document_family: appeal
+domain: civil
+subcategory: first_appeal
+supported_issues:
+  - appeal_against_decree
+user_roles:
+  - appellant
+opposite_party_roles:
+  - respondent
+desired_reliefs:
+  - reversal_or_modification_of_decree
+case_stages:
+  - appeal
+forums:
+  - district_court
+jurisdiction:
+  country: IN
+  level: central
+  states:
+    - all
+aliases:
+  english:
+    - civil appeal
+    - first appeal
+  hindi:
+    - सिविल अपील
+  hinglish:
+    - appeal banao
+supporting_documents:
+  - certified copy of the judgment/decree appealed from
+  - trial court record references
+review_requirements:
+  jurisdiction_check: true
+  limitation_check: true
+  court_fee_check: true
+  advocate_review_recommended: true
+template_status: production
+template_version: "1.0"

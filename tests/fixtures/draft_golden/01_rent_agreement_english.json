@@ -1,0 +1,27 @@
+{
+ "template_id": "rent_agreement",
+ "template_name": "Rent Agreement",
+ "language": "english",
+ "fields": {
+  "party_a_name": "Aarav Mehta",
+  "party_a_address": "12 Sample Lane, Jaipur, Rajasthan",
+  "party_b_name": "Neha Sharma",
+  "party_b_address": "24 Example Road, Jaipur, Rajasthan",
+  "rented_premises_address": "Flat 3, 12 Sample Lane, Jaipur, Rajasthan",
+  "monthly_rent_amount": "15000",
+  "security_deposit_amount": "30000",
+  "tenancy_start_date": "2026-11-01",
+  "term_duration": "11 months",
+  "governing_law_state": "Rajasthan",
+  "place": "Jaipur",
+  "terms": "Residential use only. Term from 1 November 2026 to 30 September 2027. Rent of INR 15,000 payable by the 5th of each month by bank transfer. Refundable security deposit INR 30,000, returned within 15 days after vacant possession, less documented unpaid dues or damage beyond normal wear. Tenant pays electricity and water bills. Landlord handles structural repairs; tenant handles routine upkeep. No subletting. Either party may end the tenancy with 30 days written notice. Both parties agree to these terms."
+ },
+ "sections": {
+  "Title": "RENT AGREEMENT",
+  "Parties": "AARAV MEHTA, residing at 12 Sample Lane, Jaipur, Rajasthan (hereinafter referred to as the LANDLORD, which expression shall, unless repugnant to the context, include his heirs, executors, administrators, and assigns) of the FIRST PART;\n\nAND\n\nNEHA SHARMA, residing at 24 Example Road, Jaipur, Rajasthan (hereinafter referred to as the TENANT, which expression shall, unless repugnant to the context, include her heirs, executors, administrators, and assigns) of the SECOND PART.",
+  "Recitals": "Flat 3, 12 Sample Lane, Jaipur, Rajasthan",
+  "Terms and Conditions": "1. Residential Use: The rented premises shall be used by the Tenant strictly for residential purposes only and for no other purpose.\n\n2. Monthly Rent: The monthly rent for the premises is fixed at Rs. 15,000/- (Rupees Fifteen Thousand only), which shall be paid by the Tenant by the 5th day of each calendar month through bank transfer.\n\n3. Security Deposit: The Tenant shall pay a refundable security deposit of Rs. 30,000/- (Rupees Thirty Thousand only) to the Landlord, which shall be returned to the Tenant within 15 days after vacant possession of the premises is handed over, subject to the deduction of any documented unpaid dues or damage beyond normal wear and tear.\n\n4. Utilities: The Tenant shall bear and pay all charges towards electricity and water consumption directly to the utility providers during the subsistence of the tenancy.\n\n5. Maintenance: The Landlord shall be responsible for undertaking structural repairs of the premises, whereas the Tenant shall handle routine upkeep and minor maintenance.\n\n6. Subletting: The Tenant shall not sublet, assign, or part with the possession of the rented premises or any part thereof to any third party under any circumstances.",
+  "Term and Termination": "7. Duration: This agreement shall remain in force for a duration of 11 months, commencing from 01 November 2026 and ending on 30 September 2027.\n\n8. Termination: Either party may terminate this tenancy by issuing 30 days prior written notice to the other party.\n\n9. Duration: Duration of Agreement: 11 months.",
+  "Signatures": "Place: Jaipur\nDate: ________\n\nSignature: ____________________\n(Aarav Mehta)\nLandlord\nDate: ____________\n\nSignature: ____________________\n(Neha Sharma)\nTenant\nDate: ____________"
+ }
+}

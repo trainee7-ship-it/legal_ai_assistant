@@ -1,0 +1,33 @@
+name: Weekly image rebuild and re-scan
+
+# Debian publishes security fixes continuously; an image built once goes stale.
+# Rebuild from the latest packages every week (no layer cache) and re-run the
+# vulnerability gate, so a newly available fix is picked up and a new
+# Critical/High with a fix fails visibly instead of waiting for the next release.
+on:
+  schedule:
+    - cron: "0 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rescan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Build without cache
+        run: docker build --no-cache --target runtime -t legal-ai-assistant:rescan .
+      - name: Trivy - fail on fixable Critical/High
+        run: |
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy@sha256:af6acf9a6b85dfe389a1941505c0ce9efef52a4719635e1a962f022a3d855daa image \
+            --severity CRITICAL,HIGH --ignore-unfixed --exit-code 1 legal-ai-assistant:rescan
+      - name: Trivy - full report of what is still unfixed (for docs/SECURITY_EXCEPTIONS.md)
+        run: |
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy@sha256:af6acf9a6b85dfe389a1941505c0ce9efef52a4719635e1a962f022a3d855daa image \
+            --severity CRITICAL,HIGH --format table legal-ai-assistant:rescan > trivy-unfixed.txt || true
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: trivy-report
+          path: trivy-unfixed.txt

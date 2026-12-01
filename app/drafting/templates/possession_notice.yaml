@@ -1,0 +1,117 @@
+draft_id: possession_notice
+name: Notice for Handing Over Possession
+hindi_name: कब्ज़ा सुपुर्द करने हेतु सूचना
+category: Notice
+description: >-
+  A notice to a person in occupation of the sender's property (e.g. a
+  tenant after tenancy ends, or a person in unauthorized occupation)
+  demanding that vacant possession be handed over.
+authority_label: "N/A — Notice addressed directly to the recipient."
+applicable_acts_hint:
+  - Transfer of Property Act, 1882
+applicable_sections_hint: []
+drafting_notes: >-
+  Draft a notice demanding possession based strictly on the facts stated --
+  the sender's title/right to possession, the recipient's occupation, and
+  why possession is now due (e.g. tenancy ended, licence revoked, no
+  subsisting right to occupy) -- only what the sender has stated, never an
+  invented date or admission by the recipient.
+legal_enrichment_hints:
+  - sender's title or right to possession
+  - termination of the recipient's right to occupy
+trigger_phrases:
+  - possession notice
+  - notice for possession
+  - vacate notice
+  - kabza notice
+  - कब्ज़ा सूचना
+particulars_fields:
+  - property_address
+required_fields:
+  - key: applicant_name
+    label: Sender Name
+    hindi_label: भेजने वाले का नाम
+  - key: applicant_address
+    label: Sender Address
+    hindi_label: भेजने वाले का पता
+    field_type: textarea
+  - key: applicant_mobile
+    label: Mobile Number
+    hindi_label: मोबाइल नंबर
+    field_type: tel
+  - key: respondent_name
+    label: Recipient Name
+    hindi_label: प्राप्तकर्ता का नाम
+  - key: respondent_address
+    label: Recipient Address
+    hindi_label: प्राप्तकर्ता का पता
+    field_type: textarea
+  - key: property_address
+    label: Property Address / Description
+    hindi_label: संपत्ति का पता / विवरण
+    field_type: textarea
+  - key: facts
+    label: Facts (your title/right to possession and why it is now due) (in your own words)
+    hindi_label: तथ्य (आपका स्वामित्व/अधिकार एवं कब्ज़ा अब क्यों देय है) (अपने शब्दों में)
+    field_type: textarea
+  - key: expected_relief
+    label: What you want (in your own words)
+    hindi_label: आप क्या चाहते हैं (अपने शब्दों में)
+    field_type: textarea
+  - key: response_deadline_days
+    label: Days Given to Vacate
+    hindi_label: कब्ज़ा छोड़ने हेतु दिए गए दिन
+    field_type: number
+    required: false
+  - key: place
+    label: Place
+    hindi_label: स्थान
+optional_fields:
+  - key: available_documents
+    label: Available Documents / Evidence
+    hindi_label: उपलब्ध दस्तावेज़/साक्ष्य
+    field_type: textarea
+    required: false
+field_synonyms:
+  sender: applicant_name
+  recipient: respondent_name
+  occupant: respondent_name
+  property: property_address
+  place: place
+document_family: notice
+domain: property
+subcategory: possession_demand
+supported_issues:
+  - recovery_of_possession
+user_roles:
+  - owner
+opposite_party_roles:
+  - occupant
+desired_reliefs:
+  - handover_of_possession
+case_stages:
+  - pre_litigation
+forums: []
+jurisdiction:
+  country: IN
+  level: central
+  states:
+    - all
+aliases:
+  english:
+    - possession notice
+    - vacate notice
+  hindi:
+    - कब्ज़ा सूचना
+  hinglish:
+    - possession notice banao
+supporting_documents:
+  - title documents for the property
+  - tenancy agreement/licence, if applicable
+review_requirements:
+  jurisdiction_check: false
+  limitation_check: false
+  court_fee_check: false
+  advocate_review_recommended: false
+template_status: production
+template_version: "1.0"

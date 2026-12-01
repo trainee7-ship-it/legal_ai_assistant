@@ -1,0 +1,143 @@
+# syntax=docker/dockerfile:1
+#
+# Targets:
+#   runtime (default) - production image: locked runtime dependencies only, no
+#                       dev/test tooling, no tests, non-root.
+#   test              - runtime + dev extras + tests, for CI (`--target test`).
+#
+# Dependencies come from `uv.lock` (`uv sync --locked`), so the same versions
+# are installed here, in CI and on a developer machine. Linux torch resolves to
+# the CPU-only wheel via [tool.uv.sources] in pyproject.toml.
+#
+# Base images are pinned by digest. Refresh deliberately:
+#   docker pull python:3.12-slim && docker image inspect python:3.12-slim --format '{{index .RepoDigests 0}}'
+
+FROM python:3.12-slim@sha256:ddb0207ae1f0356c2b724d740769b0c5f5f51cc54a0525178f721825f78fe74c AS base
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1
+
+# ---------------------------------------------------------------------------
+# builder: resolves and installs the locked virtualenv.
+# ---------------------------------------------------------------------------
+FROM base AS builder
+
+COPY --from=ghcr.io/astral-sh/uv@sha256:78a7ff97cd27b7124a5f3c2aefe146170793c56a1e03321dd31a289f6d82a04f /uv /usr/local/bin/uv
+
+ENV UV_PROJECT_ENVIRONMENT=/opt/venv \
+    UV_LINK_MODE=copy \
+    UV_COMPILE_BYTECODE=1
+
+# build-essential only matters for the rare dependency without a manylinux
+# wheel; it stays in this stage and never reaches the runtime image.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends build-essential \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /src
+# Dependencies first: this layer is rebuilt only when pyproject.toml/uv.lock change.
+COPY pyproject.toml uv.lock ./
+RUN uv sync --locked --no-dev --no-install-project --no-editable
+
+COPY app ./app
+COPY frontend ./frontend
+RUN uv sync --locked --no-dev --no-editable
+
+# Dev extras on top, for the `test` target only.
+FROM builder AS builder-dev
+RUN uv sync --locked --all-extras --no-editable
+
+# ---------------------------------------------------------------------------
+# runtime
+# ---------------------------------------------------------------------------
+FROM base AS runtime
+
+WORKDIR /app
+
+# Runtime OS packages, grouped by the feature each one enables. Every one of
+# these is exercised by `scripts/validate_environment.py`, which is the way to
+# confirm the image is complete:
+#
+#   docker compose run --rm api python scripts/validate_environment.py
+#
+#   tesseract-ocr    - the OCR engine `pytesseract` shells out to.
+#   (no clamav)      - malware scanning is done by the `clamav` sidecar (clamd) via
+#                      KB_CLAMD_HOST. Keeping the engine out of this image removes
+#                      libclamav and its CVEs from the attack surface; with no
+#                      scanner configured, production uploads fail CLOSED.
+#   poppler-utils   - pdftoppm/pdfinfo, which `pdf2image` shells out to when
+#                      OCR-ing a scanned PDF. Without it OCR returns EMPTY TEXT
+#                      rather than an error, so its absence is silent.
+#   libpango*, libharfbuzz0b, libcairo2, libgdk-pixbuf, libffi8,
+#   shared-mime-info, fontconfig
+#                    - WeasyPrint's native rendering stack. `import weasyprint`
+#                      succeeds without these and fails only at render time.
+#   fonts-*          - glyph coverage for the Indic scripts this app drafts in;
+#                      without them a Hindi PDF renders as tofu boxes.
+RUN apt-get update \
+    && apt-get -y upgrade \
+    && apt-get install -y --no-install-recommends \
+        tesseract-ocr \
+        tesseract-ocr-hin \
+        poppler-utils \
+        libpango-1.0-0 \
+        libpangoft2-1.0-0 \
+        libharfbuzz0b \
+        libcairo2 \
+        libgdk-pixbuf-2.0-0 \
+        libffi8 \
+        shared-mime-info \
+        fontconfig \
+        fonts-noto-core \
+        fonts-deva \
+        fonts-beng \
+        fonts-taml \
+        fonts-telu \
+        fonts-knda \
+        fonts-mlym \
+        fonts-guru \
+        fonts-gujr \
+        fonts-orya \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY --from=builder /opt/venv /opt/venv
+ENV PATH="/opt/venv/bin:$PATH" \
+    HF_HOME=/home/app/.cache/huggingface
+
+COPY scripts ./scripts
+COPY config ./config
+COPY assets ./assets
+COPY database ./database
+COPY frontend ./frontend
+
+RUN groupadd --gid 10001 app \
+    && useradd --uid 10001 --gid app --create-home app \
+    && mkdir -p /app/storage /home/app/.cache/huggingface \
+    && chown -R app:app /app/storage /home/app/.cache
+USER app
+
+EXPOSE 8000
+
+# Readiness (not just liveness): an API that cannot reach its databases is not
+# healthy. Generous start period -- the embedding model loads at startup.
+HEALTHCHECK --interval=30s --timeout=10s --start-period=600s --retries=3 \
+    CMD ["python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health/ready', timeout=5)"]
+
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+
+# ---------------------------------------------------------------------------
+# test: CI only. Never the default target.
+# ---------------------------------------------------------------------------
+FROM runtime AS test
+USER root
+COPY --from=builder-dev /opt/venv /opt/venv
+COPY tests ./tests
+COPY conftest.py pyproject.toml ./
+USER app
+
+# Keep the production image as Docker's default target. The explicit `test`
+# target above still works in CI, but a plain `docker build .` must never try
+# to copy test files (which are intentionally excluded from `.dockerignore`)
+# or ship test/dev dependencies.
+FROM runtime AS final

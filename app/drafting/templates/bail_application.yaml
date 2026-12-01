@@ -1,0 +1,140 @@
+draft_id: bail_application
+name: Regular Bail Application
+hindi_name: नियमित जमानत आवेदन
+category: Pleading
+description: >-
+  A regular bail application filed before the Sessions Court/Magistrate on
+  behalf of an accused in custody, seeking release on bail pending
+  trial.
+authority_label: "In the Court of the Sessions Judge,"
+applicable_acts_hint:
+  - Bharatiya Nagarik Suraksha Sanhita, 2023
+applicable_sections_hint: []
+drafting_notes: >-
+  Draft a bail application based strictly on the facts, the FIR/case
+  particulars, and the grounds for bail stated by the applicant (e.g. no
+  previous criminal record, roots in the community, cooperation with
+  investigation, parity with co-accused already granted bail) -- only the
+  grounds the applicant actually stated, never an invented antecedent or
+  fact about the case. Do not state whether the custody is police or
+  judicial custody, or that the applicant "remains in custody", unless the
+  applicant's own facts say so. Never assert the applicant's innocence as a proven
+  fact; state it as the applicant's position. Jurisdiction, limitation, and
+  valuation/court fee are stated as a hedged structural position (see the
+  Pleading category's general drafting convention) -- a bail application
+  does not in fact carry a limitation period or ad-valorem court fee, so
+  this hedge reads as "not applicable to this proceeding" rather than a
+  computed figure.
+legal_enrichment_hints:
+  - presumption of innocence
+  - right to liberty
+  - triple test for bail (flight risk, tampering with evidence, influencing witnesses)
+trigger_phrases:
+  - bail application
+  - bail application draft
+  - regular bail
+  - jamanat application
+  - जमानत आवेदन
+  - जमानत अर्जी
+particulars_fields:
+  - fir_number
+required_fields:
+  - key: applicant_name
+    label: Applicant (Accused) Name
+    hindi_label: आवेदक (अभियुक्त) का नाम
+  - key: applicant_address
+    label: Applicant Address
+    hindi_label: आवेदक का पता
+    field_type: textarea
+  - key: applicant_mobile
+    label: Mobile Number (of a family member/advocate, if applicant is in custody)
+    hindi_label: मोबाइल नंबर (यदि आवेदक हिरासत में है, तो परिजन/अधिवक्ता का)
+    field_type: tel
+  - key: respondent_name
+    label: Opposite Party (State)
+    hindi_label: प्रतिपक्ष (राज्य)
+    help_text: "e.g. State of Uttar Pradesh"
+  - key: police_station
+    label: Police Station
+    hindi_label: पुलिस थाना
+  - key: fir_number
+    label: FIR Number and Year
+    hindi_label: एफआईआर संख्या एवं वर्ष
+  - key: facts
+    label: Facts of the Case (in your own words)
+    hindi_label: मामले के तथ्य (अपने शब्दों में)
+    field_type: textarea
+  - key: expected_relief
+    label: Grounds for Bail
+    hindi_label: जमानत के आधार
+    field_type: textarea
+  - key: place
+    label: Place
+    hindi_label: स्थान
+optional_fields:
+  - key: applicant_age
+    label: Age
+    hindi_label: आयु
+    field_type: number
+    required: false
+  - key: applicant_father_name
+    label: Father's / Husband's Name
+    hindi_label: पिता/पति का नाम
+    required: false
+  - key: custody_since
+    label: In Custody Since
+    hindi_label: हिरासत में होने की तिथि
+    field_type: date
+    required: false
+  - key: available_documents
+    label: Available Documents / Evidence
+    hindi_label: उपलब्ध दस्तावेज़/साक्ष्य
+    field_type: textarea
+    required: false
+field_synonyms:
+  accused: applicant_name
+  state: respondent_name
+  fir: fir_number
+  police station: police_station
+  thana: police_station
+  place: place
+document_family: petition
+domain: criminal
+subcategory: bail
+supported_issues:
+  - bail
+user_roles:
+  - accused
+  - applicant
+opposite_party_roles:
+  - state
+desired_reliefs:
+  - release_on_bail
+case_stages:
+  - case_pending
+forums:
+  - sessions_court
+jurisdiction:
+  country: IN
+  level: central
+  states:
+    - all
+aliases:
+  english:
+    - bail application
+    - regular bail
+  hindi:
+    - जमानत आवेदन
+  hinglish:
+    - jamanat application banao
+supporting_documents:
+  - FIR copy
+  - identity proof
+  - proof of residence/roots in the community
+review_requirements:
+  jurisdiction_check: true
+  limitation_check: false
+  court_fee_check: false
+  advocate_review_recommended: true
+template_status: production
+template_version: "1.0"

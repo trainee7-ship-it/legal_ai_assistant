@@ -1,0 +1,122 @@
+draft_id: anticipatory_bail_application
+name: Anticipatory Bail Application
+hindi_name: अग्रिम जमानत आवेदन
+category: Pleading
+description: >-
+  An application seeking anticipatory bail (a direction that the applicant,
+  apprehending arrest in a non-bailable offence, be released on bail in the
+  event of arrest) filed before the Sessions Court/High Court.
+authority_label: "In the Court of the Sessions Judge,"
+applicable_acts_hint:
+  - Bharatiya Nagarik Suraksha Sanhita, 2023
+applicable_sections_hint: []
+drafting_notes: >-
+  Draft an anticipatory bail application based strictly on the facts, the
+  FIR/case particulars (if an FIR is already registered) or the apprehended
+  complaint, and the grounds stated by the applicant -- only the grounds
+  actually stated (e.g. false implication, no previous record, willingness
+  to cooperate with investigation), never an invented antecedent. Never
+  assert the applicant's innocence as a proven fact; state it as the
+  applicant's position. Jurisdiction/limitation/valuation are stated as a
+  hedged structural position per the Pleading category's general convention.
+legal_enrichment_hints:
+  - apprehension of arrest
+  - presumption of innocence
+  - triple test for bail (flight risk, tampering with evidence, influencing witnesses)
+trigger_phrases:
+  - anticipatory bail
+  - anticipatory bail application
+  - agrim jamanat
+  - अग्रिम जमानत
+required_fields:
+  - key: applicant_name
+    label: Applicant Name
+    hindi_label: आवेदक का नाम
+  - key: applicant_address
+    label: Applicant Address
+    hindi_label: आवेदक का पता
+    field_type: textarea
+  - key: applicant_mobile
+    label: Mobile Number
+    hindi_label: मोबाइल नंबर
+    field_type: tel
+  - key: respondent_name
+    label: Opposite Party (State)
+    hindi_label: प्रतिपक्ष (राज्य)
+    help_text: "e.g. State of Uttar Pradesh"
+  - key: police_station
+    label: Police Station
+    hindi_label: पुलिस थाना
+  - key: facts
+    label: Facts of the Case (in your own words)
+    hindi_label: मामले के तथ्य (अपने शब्दों में)
+    field_type: textarea
+  - key: expected_relief
+    label: Grounds for Anticipatory Bail
+    hindi_label: अग्रिम जमानत के आधार
+    field_type: textarea
+  - key: place
+    label: Place
+    hindi_label: स्थान
+optional_fields:
+  - key: fir_number
+    label: FIR Number and Year (if already registered)
+    hindi_label: एफआईआर संख्या एवं वर्ष (यदि पंजीकृत हो)
+    required: false
+  - key: applicant_father_name
+    label: Father's / Husband's Name
+    hindi_label: पिता/पति का नाम
+    required: false
+  - key: available_documents
+    label: Available Documents / Evidence
+    hindi_label: उपलब्ध दस्तावेज़/साक्ष्य
+    field_type: textarea
+    required: false
+field_synonyms:
+  accused: applicant_name
+  state: respondent_name
+  fir: fir_number
+  police station: police_station
+  thana: police_station
+  place: place
+document_family: petition
+domain: criminal
+subcategory: anticipatory_bail
+supported_issues:
+  - anticipatory_bail
+user_roles:
+  - accused
+  - applicant
+opposite_party_roles:
+  - state
+desired_reliefs:
+  - anticipatory_bail
+case_stages:
+  - pre_litigation
+  - case_pending
+forums:
+  - sessions_court
+jurisdiction:
+  country: IN
+  level: central
+  states:
+    - all
+aliases:
+  english:
+    - anticipatory bail
+    - anticipatory bail application
+  hindi:
+    - अग्रिम जमानत
+  hinglish:
+    - agrim jamanat application banao
+supporting_documents:
+  - FIR copy, if available
+  - identity proof
+  - proof of residence/roots in the community
+review_requirements:
+  jurisdiction_check: true
+  limitation_check: false
+  court_fee_check: false
+  advocate_review_recommended: true
+template_status: production
+template_version: "1.0"

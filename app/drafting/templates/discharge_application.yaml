@@ -1,0 +1,108 @@
+draft_id: discharge_application
+name: Discharge Application (Criminal)
+hindi_name: उन्मोचन आवेदन (आपराधिक)
+category: Pleading
+description: >-
+  An application by the accused seeking discharge from a criminal case
+  before charges are framed, on the ground that the material on record does
+  not disclose a prima facie case.
+authority_label: "In the Court of the Chief Judicial Magistrate,"
+applicable_acts_hint:
+  - Bharatiya Nagarik Suraksha Sanhita, 2023
+applicable_sections_hint: []
+drafting_notes: >-
+  Draft a discharge application based strictly on the case particulars and
+  the grounds stated by the applicant (e.g. absence of material evidence,
+  contradictions in the prosecution's case, no prima facie offence made
+  out) -- only the grounds actually stated, never an invented defect in the
+  prosecution's material. Never assert a fact about the evidence that the
+  applicant did not state.
+legal_enrichment_hints:
+  - no prima facie case
+  - insufficiency of material on record
+trigger_phrases:
+  - discharge application
+  - discharge petition
+  - unmochan application
+  - उन्मोचन आवेदन
+particulars_fields:
+  - case_number
+required_fields:
+  - key: applicant_name
+    label: Applicant (Accused) Name
+    hindi_label: आवेदक (अभियुक्त) का नाम
+  - key: applicant_address
+    label: Applicant Address
+    hindi_label: आवेदक का पता
+    field_type: textarea
+  - key: applicant_mobile
+    label: Mobile Number
+    hindi_label: मोबाइल नंबर
+    field_type: tel
+  - key: respondent_name
+    label: Opposite Party (State)
+    hindi_label: प्रतिपक्ष (राज्य)
+  - key: case_number
+    label: Case / FIR Number This Application Is Filed In
+    hindi_label: मामला/एफआईआर संख्या जिसमें यह आवेदन दाखिल है
+  - key: facts
+    label: Facts of the Case (in your own words)
+    hindi_label: मामले के तथ्य (अपने शब्दों में)
+    field_type: textarea
+  - key: expected_relief
+    label: Grounds for Discharge
+    hindi_label: उन्मोचन के आधार
+    field_type: textarea
+  - key: place
+    label: Place
+    hindi_label: स्थान
+optional_fields:
+  - key: available_documents
+    label: Available Documents / Evidence
+    hindi_label: उपलब्ध दस्तावेज़/साक्ष्य
+    field_type: textarea
+    required: false
+field_synonyms:
+  accused: applicant_name
+  state: respondent_name
+  case number: case_number
+  place: place
+document_family: petition
+domain: criminal
+subcategory: discharge
+supported_issues:
+  - discharge_from_case
+user_roles:
+  - accused
+  - applicant
+opposite_party_roles:
+  - state
+desired_reliefs:
+  - discharge
+case_stages:
+  - case_pending
+forums:
+  - magistrate_court
+jurisdiction:
+  country: IN
+  level: central
+  states:
+    - all
+aliases:
+  english:
+    - discharge application
+    - discharge petition
+  hindi:
+    - उन्मोचन आवेदन
+  hinglish:
+    - discharge application banao
+supporting_documents:
+  - charge sheet / final report copy
+  - any material relied upon for the discharge grounds
+review_requirements:
+  jurisdiction_check: true
+  limitation_check: false
+  court_fee_check: false
+  advocate_review_recommended: true
+template_status: production
+template_version: "1.0"

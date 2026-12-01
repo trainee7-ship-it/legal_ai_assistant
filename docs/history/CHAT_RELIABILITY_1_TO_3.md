@@ -1,0 +1,7 @@
+# Chat reliability changes
+
+1. A reload opens a fresh chat; saved conversations resume only through history. History is committed to the UI only after a successful authenticated load. The API preserves question/answer order, including unanswered turns. Stale document results and completed chat responses cannot restore a session after New Chat.
+2. The State/UT selector includes the complete supported registry and sends `selected_state_code`. Matter resolution accepts only canonical supported codes/names. An explicit question location wins over the selector; the selector wins over previous context/profile defaults. Shared jurisdiction retrieval and cache rules remain in effect. Verified badges require verified sources; the displayed confidence cannot exceed the overall grounding score.
+3. Requests get a session ID before transport starts, preserving retry scope after a dropped stream. Concurrent send attempts are ignored. Failed requests expose the existing Retry action. A 180-second client timeout releases the composer. Provider calls enforce the ambient server deadline in addition to transport timeouts; existing retry, cooldown and fallback policies remain active. No automatic replay of a partly processed chat turn was added.
+
+Verification uses deterministic provider transports, mocked storage, history API tests, jurisdiction/grounding tests and the real frontend code in a DOM harness. This does not claim live database/provider or browser visual acceptance. Restart the backend and hard refresh the browser to load the changes.

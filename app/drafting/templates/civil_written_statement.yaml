@@ -1,0 +1,111 @@
+draft_id: civil_written_statement
+name: Written Statement (Civil Suit)
+hindi_name: लिखित कथन (सिविल वाद)
+category: Pleading
+description: >-
+  A defendant's written statement in a civil suit, replying paragraph-wise to
+  the plaint, raising preliminary objections, and stating the defence.
+authority_label: "In the Court of the Civil Judge (Junior Division),"
+applicable_acts_hint:
+  - Code of Civil Procedure, 1908
+  - Limitation Act, 1963
+applicable_sections_hint: []
+drafting_notes: >-
+  Draft a written statement based strictly on the defendant's own version of
+  facts, admissions/denials, and defence stated -- never invent an admission
+  the defendant did not make or a defence they did not state. The defendant
+  is the party filing this document (rendered in "Cause Title" as the party
+  opposite the plaintiff named in `respondent_name`, by convention of this
+  template's own fields -- see field_synonyms).
+legal_enrichment_hints:
+  - specific denial of plaint averments
+  - preliminary objections (maintainability, limitation, jurisdiction)
+  - counter-narrative of facts
+trigger_phrases:
+  - written statement
+  - written statement draft
+  - reply to plaint
+  - likhit kathan
+  - लिखित कथन
+required_fields:
+  - key: applicant_name
+    label: Defendant Name
+    hindi_label: प्रतिवादी का नाम
+  - key: applicant_address
+    label: Defendant Address
+    hindi_label: प्रतिवादी का पता
+    field_type: textarea
+  - key: applicant_mobile
+    label: Mobile Number
+    hindi_label: मोबाइल नंबर
+    field_type: tel
+  - key: respondent_name
+    label: Plaintiff Name
+    hindi_label: वादी का नाम
+  - key: respondent_address
+    label: Plaintiff Address
+    hindi_label: वादी का पता
+    field_type: textarea
+  - key: facts
+    label: Defendant's Version of Facts / Reply to the Plaint (in your own words)
+    hindi_label: प्रतिवादी का तथ्यों का विवरण / वाद का उत्तर (अपने शब्दों में)
+    field_type: textarea
+  - key: expected_relief
+    label: Relief Sought (e.g. dismissal of the suit)
+    hindi_label: मांगी गई राहत (जैसे वाद खारिज करना)
+    field_type: textarea
+  - key: place
+    label: Place
+    hindi_label: स्थान
+optional_fields:
+  - key: applicant_father_name
+    label: Father's / Husband's Name
+    hindi_label: पिता/पति का नाम
+    required: false
+  - key: available_documents
+    label: Available Documents / Evidence
+    hindi_label: उपलब्ध दस्तावेज़/साक्ष्य
+    field_type: textarea
+    required: false
+field_synonyms:
+  defendant: applicant_name
+  plaintiff: respondent_name
+  place: place
+document_family: pleading
+domain: civil
+subcategory: written_statement
+supported_issues:
+  - defence_to_civil_suit
+user_roles:
+  - defendant
+opposite_party_roles:
+  - plaintiff
+desired_reliefs:
+  - dismissal_of_suit
+case_stages:
+  - case_pending
+forums:
+  - civil_court
+jurisdiction:
+  country: IN
+  level: central
+  states:
+    - all
+aliases:
+  english:
+    - written statement
+    - reply to plaint
+  hindi:
+    - लिखित कथन
+  hinglish:
+    - written statement banao
+supporting_documents:
+  - copy of the plaint served
+  - documents supporting the defence
+review_requirements:
+  jurisdiction_check: true
+  limitation_check: true
+  court_fee_check: false
+  advocate_review_recommended: true
+template_status: production
+template_version: "1.0"

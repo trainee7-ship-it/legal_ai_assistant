@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "templates": {
+    "bank_fraud_complaint": {
+      "acts": ["Reserve Bank of India (Customer Protection) Directions, 2017", "Information Technology Act, 2000"],
+      "citations": [{"hint": "RBI Limited Liability of Customers circular", "act": "Reserve Bank of India (Customer Protection) Directions, 2017", "status": "verified", "source_url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=11040&Mode=0"}]
+    },
+    "cheque_bounce_notice": {
+      "acts": ["Negotiable Instruments Act, 1881"],
+      "citations": [
+        {"hint": "Section 138", "act": "Negotiable Instruments Act, 1881", "status": "verified", "source_url": "https://www.indiacode.nic.in/bitstream/123456789/2189/1/a1881-26.pdf"},
+        {"hint": "Section 142", "act": "Negotiable Instruments Act, 1881", "status": "verified", "source_url": "https://www.indiacode.nic.in/bitstream/123456789/2189/1/a1881-26.pdf"}
+      ]
+    },
+    "consumer_complaint": {"acts": ["Consumer Protection Act, 2019"], "citations": [{"hint": "Section 35", "act": "Consumer Protection Act, 2019", "status": "verified", "source_url": "https://www.indiacode.nic.in/bitstream/123456789/12808/1/the_consumer_protection_act%2C_2019_no._35_of_2019_date_09.08.2019.pdf"}]},
+    "consumer_notice": {"acts": ["Consumer Protection Act, 2019"], "citations": [{"hint": "Section 2(11), Consumer Protection Act, 2019 (deficiency)", "act": "Consumer Protection Act, 2019", "status": "verified", "source_url": "https://www.indiacode.nic.in/indiacode/handle/123456789/15256"}]},
+    "cyber_crime_complaint": {
+      "acts": ["Information Technology Act, 2000", "Bharatiya Nyaya Sanhita, 2023"],
+      "citations": [
+        {"hint": "Section 66", "act": "Information Technology Act, 2000", "status": "verified", "source_url": "https://www.indiacode.nic.in/indiacode/handle/123456789/1999"},
+        {"hint": "Section 66C", "act": "Information Technology Act, 2000", "status": "verified", "source_url": "https://www.indiacode.nic.in/indiacode/handle/123456789/1999"},
+        {"hint": "Section 66D", "act": "Information Technology Act, 2000", "status": "verified", "source_url": "https://www.indiacode.nic.in/indiacode/handle/123456789/1999"}
+      ]
+    },
+    "defamation_notice": {"acts": ["Bharatiya Nyaya Sanhita, 2023", "Code of Civil Procedure, 1908"], "citations": [{"hint": "Section 356 BNS (defamation)", "act": "Bharatiya Nyaya Sanhita, 2023", "status": "verified", "source_url": "https://www.indiacode.nic.in/bitstream/123456789/20062/1/a2023-45.pdf"}]},
+    "domestic_violence_complaint": {
+      "acts": ["Protection of Women from Domestic Violence Act, 2005", "Bharatiya Nyaya Sanhita, 2023"],
+      "citations": [
+        {"hint": "Section 85 BNS (cruelty by husband or relatives)", "act": "Bharatiya Nyaya Sanhita, 2023", "status": "verified", "source_url": "https://www.indiacode.nic.in/bitstream/123456789/20062/1/a2023-45.pdf"},
+        {"hint": "Section 12, Protection of Women from Domestic Violence Act, 2005", "act": "Protection of Women from Domestic Violence Act, 2005", "status": "verified", "source_url": "https://www.indiacode.nic.in/"}
+      ]
+    },
+    "ecommerce_complaint": {"acts": ["Consumer Protection Act, 2019", "Consumer Protection (E-Commerce) Rules, 2020"], "citations": [{"hint": "Section 35, Consumer Protection Act, 2019", "act": "Consumer Protection Act, 2019", "status": "verified", "source_url": "https://www.indiacode.nic.in/bitstream/123456789/12808/1/the_consumer_protection_act%2C_2019_no._35_of_2019_date_09.08.2019.pdf"}]},
+    "missing_person_report": {"acts": ["Bharatiya Nagarik Suraksha Sanhita, 2023"], "citations": [{"hint": "Section 173 BNSS", "act": "Bharatiya Nagarik Suraksha Sanhita, 2023", "status": "verified", "source_url": "https://www.indiacode.nic.in/bitstream/123456789/21544/1/the_bharatiya_nagarik_suraksha_sanhita%2C_2023.pdf"}]},
+    "mobile_theft_complaint": {"acts": ["Bharatiya Nyaya Sanhita, 2023", "Bharatiya Nagarik Suraksha Sanhita, 2023"], "citations": [{"hint": "Section 303 BNS (theft)", "act": "Bharatiya Nyaya Sanhita, 2023", "status": "verified", "source_url": "https://www.indiacode.nic.in/bitstream/123456789/20062/1/a2023-45.pdf"}, {"hint": "Section 173 BNSS", "act": "Bharatiya Nagarik Suraksha Sanhita, 2023", "status": "verified", "source_url": "https://www.indiacode.nic.in/bitstream/123456789/21544/1/the_bharatiya_nagarik_suraksha_sanhita%2C_2023.pdf"}]},
+    "online_fraud_complaint": {"acts": ["Information Technology Act, 2000", "Bharatiya Nyaya Sanhita, 2023"], "citations": [{"hint": "Section 66D, Information Technology Act, 2000 (cheating by personation using computer resource)", "act": "Information Technology Act, 2000", "status": "verified", "source_url": "https://www.indiacode.nic.in/indiacode/handle/123456789/1999"}, {"hint": "Section 318 BNS (cheating)", "act": "Bharatiya Nyaya Sanhita, 2023", "status": "verified", "source_url": "https://www.indiacode.nic.in/bitstream/123456789/20062/1/a2023-45.pdf"}]},
+    "police_complaint": {"acts": ["Bharatiya Nagarik Suraksha Sanhita, 2023"], "citations": [{"hint": "Section 173", "act": "Bharatiya Nagarik Suraksha Sanhita, 2023", "status": "verified", "source_url": "https://www.indiacode.nic.in/bitstream/123456789/21544/1/the_bharatiya_nagarik_suraksha_sanhita%2C_2023.pdf"}]},
+    "product_return_request": {"acts": ["Consumer Protection Act, 2019"], "citations": [{"hint": "Section 2(11), Consumer Protection Act, 2019 (deficiency)", "act": "Consumer Protection Act, 2019", "status": "verified", "source_url": "https://www.indiacode.nic.in/indiacode/handle/123456789/15256"}]},
+    "rti_application": {"acts": ["Right to Information Act, 2005"], "citations": [{"hint": "Section 6(1)", "act": "Right to Information Act, 2005", "status": "verified", "source_url": "https://www.indiacode.nic.in/bitstream/123456789/2065/1/aA2005-22.pdf"}]},
+    "service_complaint": {"acts": ["Consumer Protection Act, 2019"], "citations": [{"hint": "Section 35, Consumer Protection Act, 2019", "act": "Consumer Protection Act, 2019", "status": "verified", "source_url": "https://www.indiacode.nic.in/bitstream/123456789/12808/1/the_consumer_protection_act%2C_2019_no._35_of_2019_date_09.08.2019.pdf"}]},
+    "sp_complaint": {"acts": ["Bharatiya Nagarik Suraksha Sanhita, 2023"], "citations": [{"hint": "Section 173(4)", "act": "Bharatiya Nagarik Suraksha Sanhita, 2023", "status": "verified", "source_url": "https://www.indiacode.nic.in/bitstream/123456789/21544/1/the_bharatiya_nagarik_suraksha_sanhita%2C_2023.pdf"}]},
+    "tenancy_termination_notice": {"acts": ["Transfer of Property Act, 1882", "Model Tenancy Act, 2021"], "citations": [{"hint": "Section 106, Transfer of Property Act, 1882", "act": "Transfer of Property Act, 1882", "status": "verified", "source_url": "https://www.indiacode.nic.in/bitstream/123456789/2338/1/A1882-04.pdf"}]},
+    "threat_complaint": {"acts": ["Bharatiya Nyaya Sanhita, 2023", "Bharatiya Nagarik Suraksha Sanhita, 2023"], "citations": [{"hint": "Section 351 BNS (criminal intimidation)", "act": "Bharatiya Nyaya Sanhita, 2023", "status": "verified", "source_url": "https://www.indiacode.nic.in/bitstream/123456789/20062/1/a2023-45.pdf"}, {"hint": "Section 173 BNSS", "act": "Bharatiya Nagarik Suraksha Sanhita, 2023", "status": "verified", "source_url": "https://www.indiacode.nic.in/bitstream/123456789/21544/1/the_bharatiya_nagarik_suraksha_sanhita%2C_2023.pdf"}]},
+    "vehicle_theft_complaint": {"acts": ["Bharatiya Nyaya Sanhita, 2023", "Bharatiya Nagarik Suraksha Sanhita, 2023", "Motor Vehicles Act, 1988"], "citations": [{"hint": "Section 303 BNS (theft)", "act": "Bharatiya Nyaya Sanhita, 2023", "status": "verified", "source_url": "https://www.indiacode.nic.in/bitstream/123456789/20062/1/a2023-45.pdf"}, {"hint": "Section 173 BNSS", "act": "Bharatiya Nagarik Suraksha Sanhita, 2023", "status": "verified", "source_url": "https://www.indiacode.nic.in/bitstream/123456789/21544/1/the_bharatiya_nagarik_suraksha_sanhita%2C_2023.pdf"}]}
+  }
+}

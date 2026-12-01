@@ -1,0 +1,115 @@
+draft_id: fir_application
+name: Application to Superintendent of Police for Registration of FIR
+hindi_name: एफआईआर पंजीकरण हेतु पुलिस अधीक्षक को आवेदन
+category: Application
+description: >-
+  An application to the Superintendent of Police (or equivalent senior
+  officer) requesting registration of an FIR where the Station House Officer
+  has refused or failed to register one.
+authority_label: The Superintendent of Police,
+applicable_acts_hint:
+  - Bharatiya Nagarik Suraksha Sanhita, 2023
+applicable_sections_hint: []
+drafting_notes: >-
+  Draft an application based strictly on the facts, the applicant's earlier
+  approach to the police station, and the officer's refusal/inaction as
+  stated -- never invent a date or statement the applicant did not give.
+  Where the facts as narrated describe a cognizable matter, the request may
+  cite the applicant's right to registration of information disclosing a
+  cognizable offence; otherwise request appropriate action without asserting
+  the cognizable classification.
+legal_enrichment_hints:
+  - right to registration of a cognizable offence
+  - escalation after refusal by the Station House Officer
+trigger_phrases:
+  - fir application
+  - application for fir registration
+  - sp application for fir
+  - sho refused fir
+  - एफआईआर आवेदन
+  - पुलिस अधीक्षक आवेदन
+required_fields:
+  - key: applicant_name
+    label: Applicant Name
+    hindi_label: आवेदक का नाम
+  - key: applicant_address
+    label: Applicant Address
+    hindi_label: आवेदक का पता
+    field_type: textarea
+  - key: applicant_mobile
+    label: Mobile Number
+    hindi_label: मोबाइल नंबर
+    field_type: tel
+  - key: police_station
+    label: Police Station Where Complaint Was Made
+    hindi_label: जिस पुलिस थाने में शिकायत की गई
+  - key: facts
+    label: Facts of the Case and Details of Earlier Approach to Police (in your own words)
+    hindi_label: मामले के तथ्य एवं पुलिस से पूर्व संपर्क का विवरण (अपने शब्दों में)
+    field_type: textarea
+  - key: expected_relief
+    label: Expected Relief / What you want
+    hindi_label: अपेक्षित राहत
+    field_type: textarea
+  - key: place
+    label: Place
+    hindi_label: स्थान
+optional_fields:
+  - key: incident_date
+    label: Incident Date
+    hindi_label: घटना की तारीख
+    field_type: date
+    required: false
+  - key: accused_details
+    label: Accused / Opposite Party Details (if known)
+    hindi_label: आरोपी/प्रतिपक्ष का विवरण (यदि ज्ञात हो)
+    field_type: textarea
+    required: false
+  - key: available_documents
+    label: Available Documents / Evidence
+    hindi_label: उपलब्ध दस्तावेज़/साक्ष्य
+    field_type: textarea
+    required: false
+field_synonyms:
+  police station: police_station
+  thana: police_station
+  place: place
+document_family: application
+domain: criminal
+subcategory: fir_registration_escalation
+supported_issues:
+  - fir_refusal
+user_roles:
+  - complainant
+  - applicant
+opposite_party_roles:
+  - accused
+desired_reliefs:
+  - fir_registration
+case_stages:
+  - pre_litigation
+forums:
+  - police_superintendent_office
+jurisdiction:
+  country: IN
+  level: central
+  states:
+    - all
+aliases:
+  english:
+    - fir application
+    - application for fir registration
+  hindi:
+    - एफआईआर आवेदन
+  hinglish:
+    - fir application banao
+supporting_documents:
+  - identity proof
+  - any written acknowledgement of the earlier complaint, if available
+review_requirements:
+  jurisdiction_check: true
+  limitation_check: false
+  court_fee_check: false
+  advocate_review_recommended: false
+template_status: production
+template_version: "1.0"

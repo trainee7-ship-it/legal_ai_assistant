@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#111827" />
+    <meta name="description" content="VakilSetu Legal AI Assistant" />
+    <title>Legal Assistant | VakilSetu</title>
+    <link rel="stylesheet" href="/frontend-assets/styles.css?v=voice-search" />
+    <script src="/frontend-assets/workspace.bundle.js?v=voice-search" defer></script>
+  </head>
+  <body>
+    <div id="workspaceRoot"></div>
+    <template id="workspaceLayout">
+    <a class="skip-link" href="#chatComposer">Skip to chat</a>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="VakilSetu Legal Assistant home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" role="img"><path d="M24 8v29M13 14h22M17 14 10 27h14L17 14Zm14 0-7 13h14l-7-13ZM10 28c2 6 12 6 14 0M24 28c2 6 12 6 14 0M16 39h16"/></svg>
+        </span>
+        <span>Vakil<span>Setu</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="#assistant" class="active">Legal Assistant</a>
+        <a href="#features">Capabilities</a>
+        <a href="#privacy">Privacy</a>
+      </nav>
+      <div class="top-actions">
+        <select id="languageSelect" aria-label="Response language">
+          <option value="">Auto language (Detect)</option>
+          <option value="english">English</option>
+          <option value="hinglish">Hinglish</option>
+          <option value="hindi">हिन्दी (Hindi)</option>
+          <option value="bengali">বাংলা (Bengali)</option>
+          <option value="marathi">मराठी (Marathi)</option>
+          <option value="telugu">తెలుగు (Telugu)</option>
+          <option value="tamil">தமிழ் (Tamil)</option>
+          <option value="gujarati">ગુજરાતી (Gujarati)</option>
+          <option value="urdu">اردو (Urdu)</option>
+          <option value="kannada">ಕನ್ನಡ (Kannada)</option>
+          <option value="odia">ଓଡ଼ିଆ (Odia)</option>
+          <option value="malayalam">മലയാളം (Malayalam)</option>
+          <option value="punjabi">ਪੰਜਾਬੀ (Punjabi)</option>
+          <option value="assamese">অসমীয়া (Assamese)</option>
+          <option value="maithili">मैथिली (Maithili)</option>
+          <option value="santali">ᱥᱟᱱᱛᱟᱲᱤ (Santali)</option>
+          <option value="kashmiri">کٲشُر (Kashmiri)</option>
+          <option value="nepali">नेपाली (Nepali)</option>
+          <option value="konkani">कोंकणी (Konkani)</option>
+          <option value="sindhi">سنڌي (Sindhi)</option>
+          <option value="dogri">डोगरी (Dogri)</option>
+          <option value="bodo">बोडो (Bodo)</option>
+          <option value="manipuri">ꯃꯩꯇꯩꯂꯣꯟ (Manipuri)</option>
+          <option value="sanskrit">संस्कृतम् (Sanskrit)</option>
+        </select>
+        <button id="themeToggle" class="theme-toggle-button" type="button" aria-label="Toggle dark and light theme" title="Toggle theme">
+          <span class="theme-icon" aria-hidden="true">🌙</span>
+        </button>
+        <button id="authButton" class="profile-button" type="button">
+          <span class="profile-icon" aria-hidden="true">●</span>
+          <span id="authButtonText">Sign in</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="assistant" class="app-shell">
+      <aside id="sidebar" class="sidebar" aria-label="Conversation controls">
+        <div class="sidebar-heading">
+          <div>
+            <span class="eyebrow">Legal workspace</span>
+            <h1>Your matters</h1>
+          </div>
+          <button id="closeSidebar" class="icon-button mobile-only" type="button" aria-label="Close sidebar">×</button>
+        </div>
+        <button id="newChatButton" class="new-chat" type="button">
+          <span aria-hidden="true">＋</span> New consultation
+        </button>
+        <div class="history-bar"><span class="history-label">Recent</span><button id="clearHistoryButton" class="quiet-button" type="button">Clear all</button></div>
+        <label class="visually-hidden" for="historySearch">Search conversations</label>
+        <input id="historySearch" class="history-search" type="search" placeholder="Search conversations" autocomplete="off" />
+        <div id="historyList" class="history-list"></div>
+        <details class="documents-panel">
+          <summary>Documents</summary>
+          <div class="history-bar"><strong id="documentsHeading">Documents</strong><button id="refreshDocumentsButton" class="quiet-button" type="button">Refresh</button></div>
+          <div id="documentList" class="document-list"><span class="empty-note">No private documents in this chat.</span></div>
+        </details>
+        <div class="sidebar-trust" id="privacy">
+          <span class="shield" aria-hidden="true">✓</span>
+          <div><strong>Private by design</strong><small>Your legal questions are handled securely.</small></div>
+        </div>
+      </aside>
+
+      <section class="chat-panel" aria-label="Legal assistant conversation">
+        <div class="chat-toolbar">
+          <button id="openSidebar" class="icon-button mobile-only" type="button" aria-label="Open conversations">☰</button>
+          <div class="assistant-identity">
+            <span class="assistant-avatar" aria-hidden="true">§</span>
+            <div><strong>VakilSetu Legal AI</strong><span><i></i> Official-source assistant</span></div>
+          </div>
+          <details class="chat-settings">
+            <summary>Chat settings</summary>
+            <div class="chat-settings-controls">
+          <label class="mode-control">
+            <span>Explanation</span>
+            <select id="explanationMode">
+              <option value="simple">Simple</option>
+              <option value="detailed">Detailed</option>
+              <option value="advocate">Advocate</option>
+            </select>
+          </label>
+          <label class="state-control" for="stateSelect"><span>State/UT</span><select id="stateSelect"><option value="">India / not selected</option><option value="AN">Andaman and Nicobar Islands</option><option value="AP">Andhra Pradesh</option><option value="AR">Arunachal Pradesh</option><option value="AS">Assam</option><option value="BR">Bihar</option><option value="CH">Chandigarh</option><option value="CT">Chhattisgarh</option><option value="DH">Dadra and Nagar Haveli and Daman and Diu</option><option value="DL">Delhi</option><option value="GA">Goa</option><option value="GJ">Gujarat</option><option value="HR">Haryana</option><option value="HP">Himachal Pradesh</option><option value="JK">Jammu and Kashmir</option><option value="JH">Jharkhand</option><option value="KA">Karnataka</option><option value="KL">Kerala</option><option value="LA">Ladakh</option><option value="LD">Lakshadweep</option><option value="MP">Madhya Pradesh</option><option value="MH">Maharashtra</option><option value="MN">Manipur</option><option value="ML">Meghalaya</option><option value="MZ">Mizoram</option><option value="NL">Nagaland</option><option value="OR">Odisha</option><option value="PY">Puducherry</option><option value="PB">Punjab</option><option value="RJ">Rajasthan</option><option value="SK">Sikkim</option><option value="TN">Tamil Nadu</option><option value="TG">Telangana</option><option value="TR">Tripura</option><option value="UP">Uttar Pradesh</option><option value="UT">Uttarakhand</option><option value="WB">West Bengal</option></select></label>
+          <button id="fontSizeButton" class="toolbar-button" type="button" aria-pressed="false" title="Increase reading size">A+</button>
+            </div>
+          </details>
+          <button id="stopButton" class="toolbar-button hidden" type="button">Stop</button>
+        </div>
+
+        <div id="messageViewport" class="message-viewport" aria-live="polite">
+          <section id="welcomeState" class="welcome-state">
+            <div class="welcome-seal" aria-hidden="true">⚖</div>
+            <span class="eyebrow gold">Justice accessible</span>
+            <h2>Indian legal information,<br /><em>grounded in official sources.</em></h2>
+            <p>Ask about Indian laws, procedures, notices, forms or your next legal step. AI-generated answers require verification; qualified legal review is pending.</p>
+            <details class="support-scope"><summary>Drafting language support</summary><p>Fully localized: English, Hinglish, Hindi, Marathi, Gujarati, Bengali, Punjabi, Tamil, Telugu, Kannada, Malayalam, Odia and Urdu. Partial/body-only: Assamese, Nepali, Konkani, Maithili, Sanskrit, Dogri, Bodo, Sindhi, Kashmiri, Santali and Manipuri; fixed wording may remain English. Drafts require review before use.</p></details>
+            <div class="prompt-grid" id="promptGrid">
+              <button type="button" data-prompt="What should I do if my cheque bounced due to insufficient funds?">
+                <span>Cheque bounce</span><small>Understand notice timelines and next steps</small>
+              </button>
+              <button type="button" data-prompt="Explain the BNSS bail process in simple language.">
+                <span>Bail procedure</span><small>Get a plain-language process overview</small>
+              </button>
+              <button type="button" data-prompt="Which court tries section 103 offences per the BNSS First Schedule?">
+                <span>Find the right court</span><small>Search verified Schedule classifications</small>
+              </button>
+              <button type="button" data-prompt="Help me understand the legal steps for recovering an unpaid security deposit.">
+                <span>Recover money</span><small>Explore practical legal remedies</small>
+              </button>
+            </div>
+            <div id="features" class="trust-row">
+              <span>✓ Verified sources</span><span>✓ Private sessions</span><span>✓ Multilingual</span>
+            </div>
+          </section>
+          <div id="messageList" class="message-list"></div>
+        </div>
+
+        <div class="composer-wrap">
+          <div id="connectionStatus" class="connection-status" role="status"></div>
+          <div id="progressSteps" class="progress-steps hidden" aria-live="polite"><span data-step="search">1. Searching sources</span><span data-step="review">2. Checking law</span><span data-step="answer">3. Preparing answer</span></div>
+          <form id="chatComposer" class="composer">
+            <textarea id="questionInput" rows="1" maxlength="8000" placeholder="Describe your legal question..." aria-label="Legal question" required></textarea>
+            <div class="composer-footer">
+              <div class="composer-tools">
+                <input id="documentInput" class="hidden" type="file" accept=".pdf,.docx,.txt,.md,.markdown,.html,.htm,.json,.csv,.rtf,.odt,.png,.jpg,.jpeg,.tiff,.tif,.bmp" />
+                <button id="uploadButton" class="upload-button" type="button" aria-label="Upload a private document" title="Upload document">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg>
+                  <span>Upload document</span>
+                </button>
+                <button id="micButton" class="mic-button" type="button" aria-label="Voice search" aria-pressed="false" title="Speak a question">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2Z"/></svg>
+                  <span class="mic-label">Voice search</span>
+                </button>
+                <button id="openDraftWorkspaceBtn" class="workspace-chip-button hidden" type="button" title="Open live document workspace">
+                  <span>Workspace ↗</span>
+                </button>
+                <span id="uploadStatus" class="upload-status"></span>
+                <div id="uploadProgress" class="upload-progress" role="status" aria-live="polite" hidden>
+                  <progress id="uploadProgressBar" max="100" value="0"></progress>
+                  <span id="uploadProgressText"></span>
+                  <button id="uploadCancelButton" class="quiet-button" type="button">Cancel</button>
+                  <button id="uploadRetryButton" class="quiet-button" type="button" hidden>Retry</button>
+                </div>
+              </div>
+              <button id="sendButton" class="send-button" type="submit" aria-label="Send question">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 4 16 8-16 8 3-8-3-8Zm3 8h13"/></svg>
+              </button>
+            </div>
+          </form>
+          <p class="legal-note">AI-generated legal information, not a substitute for advice from a qualified advocate.</p>
+        </div>
+      </section>
+
+      <aside id="draftWorkspace" class="draft-workspace hidden" aria-label="Live Draft & Document Workspace">
+        <div class="draft-workspace-header">
+          <div class="draft-workspace-title-box">
+            <span class="eyebrow gold">Live Legal Document</span>
+            <h3 id="draftWorkspaceTitle">Document Workspace</h3>
+          </div>
+          <div class="draft-workspace-actions">
+            <button id="copyDraftBtn" class="workspace-action-btn" type="button" title="Copy document text">Copy</button>
+            <button id="downloadDraftBtn" class="workspace-action-btn primary" type="button" title="Download draft file">Download</button>
+            <button id="closeDraftWorkspace" class="icon-button" type="button" aria-label="Close workspace">×</button>
+          </div>
+        </div>
+        <div id="draftUrgencyBanner" class="draft-urgency-banner hidden" role="status"></div>
+        <div class="draft-workspace-body">
+          <div id="draftMetaSection" class="draft-meta-tags"></div>
+          <div id="draftLiveEditor" class="draft-live-editor" contenteditable="true" spellcheck="false" aria-label="Document editor" placeholder="Legal document preview and editor..."></div>
+        </div>
+      </aside>
+    </main>
+    </template>
+
+    <dialog id="authDialog" class="auth-dialog">
+      <form method="dialog" class="auth-card" id="authForm">
+        <button class="dialog-close" value="cancel" aria-label="Close">×</button>
+        <span class="eyebrow gold">Secure workspace</span>
+        <h2 id="authTitle">Sign in to VakilSetu</h2>
+        <p id="authSubtitle">Keep your legal conversations connected to your account.</p>
+        <label>Email<input id="emailInput" type="email" autocomplete="email" required /></label>
+        <label>Password<input id="passwordInput" type="password" autocomplete="current-password" minlength="8" required /></label>
+        <div id="nameField" class="hidden"><label>Full name<input id="nameInput" type="text" autocomplete="name" /></label></div>
+        <p id="authError" class="form-error" role="alert"></p>
+        <button id="authSubmit" class="primary-button" type="submit">Sign in</button>
+        <button id="authSwitch" class="text-button" type="button">New here? Create an account</button>
+      </form>
+    </dialog>
+
+    <dialog id="feedbackDialog" class="auth-dialog compact-dialog">
+      <form method="dialog" class="auth-card" id="feedbackForm">
+        <button class="dialog-close" value="cancel" aria-label="Close">×</button>
+        <span class="eyebrow gold">Improve VakilSetu</span>
+        <h2>What needs improvement?</h2>
+        <label><select id="feedbackCategory"><option value="wrong_law">Incorrect legal information</option><option value="missing_source">Missing verification</option><option value="wrong_language">Wrong language</option><option value="unsafe_draft">Unsafe or unclear advice</option></select></label>
+        <label>Optional comment<textarea id="feedbackComment" rows="3" maxlength="500" placeholder="Tell us what was wrong or unclear"></textarea></label>
+        <button id="feedbackSubmit" class="primary-button" type="submit">Send feedback</button>
+      </form>
+    </dialog>
+
+    <dialog id="accountDialog" class="auth-dialog compact-dialog">
+      <section class="auth-card">
+        <button id="accountClose" class="dialog-close" type="button" aria-label="Close">×</button>
+        <span class="eyebrow gold">Private workspace</span>
+        <h2>Account & data</h2>
+        <p>Your chat access token is kept only for this browser session. Uploaded documents remain private to your session or account.</p>
+        <button id="exportChatButton" class="secondary-button" type="button">Export current chat</button>
+        <button id="deleteMyDataButton" class="danger-button" type="button">Delete my account data</button>
+        <button id="signOutButton" class="text-button" type="button">Sign out</button>
+      </section>
+    </dialog>
+
+    <dialog id="detailsDialog" class="auth-dialog compact-dialog">
+      <form class="auth-card" id="detailsForm">
+        <button id="detailsClose" class="dialog-close" type="button" aria-label="Close">×</button>
+        <span class="eyebrow gold">Draft details</span>
+        <h2>Fill the remaining details</h2>
+        <p>You can complete these at once, or continue in chat. Only share details needed for your document.</p>
+        <div id="detailsFields" class="details-fields"></div>
+        <button class="primary-button" type="submit">Continue with these details</button>
+      </form>
+    </dialog>
+
+
+    <template id="messageTemplate">
+      <article class="message">
+        <div class="message-avatar"></div>
+        <div class="message-body">
+        <div class="message-meta"><strong></strong><span></span></div>
+          <div class="urgency-meter-card hidden" role="status"></div>
+          <div class="message-content"></div>
+          <div class="answer-structure"></div>
+          <div class="citation-pills-row hidden"></div>
+          <div class="answer-warning hidden" role="note"></div>
+          <button class="details-form-button hidden" type="button">Fill all details</button>
+          <button class="artifact-download-button hidden" type="button">Download file</button>
+          <button class="workspace-open-button hidden" type="button">Preview in Document Workspace ↗</button>
+          <div class="answer-meta"></div>
+          <div class="message-actions hidden">
+            <button class="answer-action speak-answer" type="button" aria-label="Suniye">🔊 Suniye</button>
+            <button class="answer-action copy-answer" type="button">Copy</button>
+            <button class="answer-action retry-answer" type="button">Retry</button>
+            <button class="answer-action feedback-up" type="button" aria-label="Helpful answer">Helpful</button>
+            <button class="answer-action feedback-down" type="button" aria-label="Answer needs improvement">Needs improvement</button>
+          </div>
+        </div>
+      </article>
+    </template>
+  </body>
+</html>

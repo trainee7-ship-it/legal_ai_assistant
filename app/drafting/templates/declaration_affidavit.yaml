@@ -1,0 +1,92 @@
+draft_id: declaration_affidavit
+name: Declaration Affidavit
+hindi_name: घोषणा शपथपत्र
+category: Affidavit
+description: >-
+  A sworn declaration of a specific fact or status (e.g. single name, date
+  of birth, non-encumbrance), for use before a government authority or
+  institution requiring such a declaration.
+authority_label: "Before the Notary Public / Competent Authority,"
+applicable_acts_hint: []
+applicable_sections_hint: []
+drafting_notes: >-
+  Draft a declaration affidavit based strictly on the specific fact or
+  status the deponent wants to declare, as stated -- never invent a detail
+  or circumstance not given.
+legal_enrichment_hints:
+  - sworn declaration of a specific fact
+trigger_phrases:
+  - declaration affidavit
+  - affidavit of declaration
+  - ghoshna shapath patra
+  - घोषणा शपथपत्र
+required_fields:
+  - key: applicant_name
+    label: Deponent Name
+    hindi_label: शपथकर्ता का नाम
+  - key: applicant_address
+    label: Deponent Address
+    hindi_label: शपथकर्ता का पता
+    field_type: textarea
+  - key: affidavit_purpose
+    label: What You Are Declaring
+    hindi_label: आप क्या घोषित कर रहे हैं
+    help_text: "e.g. declaring that I have only one name, John Kumar, used across all my documents"
+  - key: facts
+    label: Facts Supporting the Declaration (in your own words)
+    hindi_label: घोषणा के समर्थन में तथ्य (अपने शब्दों में)
+    field_type: textarea
+  - key: place
+    label: Place
+    hindi_label: स्थान
+optional_fields:
+  - key: applicant_age
+    label: Age
+    hindi_label: आयु
+    field_type: number
+    required: false
+  - key: applicant_father_name
+    label: Father's / Husband's Name
+    hindi_label: पिता/पति का नाम
+    required: false
+  - key: available_documents
+    label: Available Documents / Evidence
+    hindi_label: उपलब्ध दस्तावेज़/साक्ष्य
+    field_type: textarea
+    required: false
+field_synonyms:
+  deponent: applicant_name
+  place: place
+document_family: affidavit
+domain: personal
+subcategory: declaration
+supported_issues:
+  - declaration_of_fact
+user_roles:
+  - deponent
+opposite_party_roles: []
+desired_reliefs: []
+case_stages: []
+forums: []
+jurisdiction:
+  country: IN
+  level: central
+  states:
+    - all
+aliases:
+  english:
+    - declaration affidavit
+  hindi:
+    - घोषणा शपथपत्र
+  hinglish:
+    - declaration affidavit banao
+supporting_documents:
+  - identity proof
+  - documents supporting the declared fact
+review_requirements:
+  jurisdiction_check: false
+  limitation_check: false
+  court_fee_check: false
+  advocate_review_recommended: true
+template_status: production
+template_version: "1.0"

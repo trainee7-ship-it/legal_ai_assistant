@@ -1,0 +1,92 @@
+draft_id: undertaking_affidavit
+name: Undertaking Affidavit
+hindi_name: वचनबद्धता शपथपत्र
+category: Affidavit
+description: >-
+  A sworn undertaking by the deponent to do, or refrain from doing, a
+  specific act, for submission before a government authority, institution,
+  or the other party to a matter.
+authority_label: "Before the Notary Public / Competent Authority,"
+applicable_acts_hint: []
+applicable_sections_hint: []
+drafting_notes: >-
+  Draft an undertaking affidavit based strictly on the specific act the
+  deponent is undertaking to do or not do, as stated -- never invent a
+  condition or commitment not given.
+legal_enrichment_hints:
+  - sworn undertaking to a specific authority or party
+trigger_phrases:
+  - undertaking affidavit
+  - affidavit of undertaking
+  - vachanbaddhata shapath patra
+  - वचनबद्धता शपथपत्र
+required_fields:
+  - key: applicant_name
+    label: Deponent Name
+    hindi_label: शपथकर्ता का नाम
+  - key: applicant_address
+    label: Deponent Address
+    hindi_label: शपथकर्ता का पता
+    field_type: textarea
+  - key: affidavit_purpose
+    label: What You Are Undertaking
+    hindi_label: आप क्या वचन दे रहे हैं
+    help_text: "e.g. undertaking to vacate the premises by 31 March 2027"
+  - key: facts
+    label: Facts and Terms of the Undertaking (in your own words)
+    hindi_label: वचनबद्धता के तथ्य एवं शर्तें (अपने शब्दों में)
+    field_type: textarea
+  - key: place
+    label: Place
+    hindi_label: स्थान
+optional_fields:
+  - key: applicant_age
+    label: Age
+    hindi_label: आयु
+    field_type: number
+    required: false
+  - key: applicant_father_name
+    label: Father's / Husband's Name
+    hindi_label: पिता/पति का नाम
+    required: false
+  - key: available_documents
+    label: Available Documents / Evidence
+    hindi_label: उपलब्ध दस्तावेज़/साक्ष्य
+    field_type: textarea
+    required: false
+field_synonyms:
+  deponent: applicant_name
+  place: place
+document_family: affidavit
+domain: personal
+subcategory: undertaking
+supported_issues:
+  - sworn_undertaking
+user_roles:
+  - deponent
+opposite_party_roles: []
+desired_reliefs: []
+case_stages: []
+forums: []
+jurisdiction:
+  country: IN
+  level: central
+  states:
+    - all
+aliases:
+  english:
+    - undertaking affidavit
+  hindi:
+    - वचनबद्धता शपथपत्र
+  hinglish:
+    - undertaking affidavit banao
+supporting_documents:
+  - identity proof
+  - documents relating to the matter the undertaking is given in
+review_requirements:
+  jurisdiction_check: false
+  limitation_check: false
+  court_fee_check: false
+  advocate_review_recommended: true
+template_status: production
+template_version: "1.0"

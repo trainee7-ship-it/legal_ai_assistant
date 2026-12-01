@@ -1,0 +1,113 @@
+draft_id: writ_petition
+name: Writ Petition
+hindi_name: रिट याचिका
+category: Pleading
+description: >-
+  A petition invoking a High Court's writ jurisdiction under Article 226 of
+  the Constitution, seeking an appropriate writ against a State
+  authority's action or inaction.
+authority_label: "In the High Court (Writ Jurisdiction),"
+applicable_acts_hint:
+  - Constitution of India, 1950 (Article 226)
+applicable_sections_hint: []
+drafting_notes: >-
+  Draft a writ petition based strictly on the facts, the State/public
+  authority's action or inaction complained of, and the nature of writ
+  sought (e.g. mandamus, certiorari, habeas corpus, prohibition, quo
+  warranto) as stated by the petitioner -- only the facts actually given,
+  never an invented fact about the authority's conduct. State the
+  constitutional/legal right alleged to be violated only as the
+  petitioner's own case, never as already established. Name the specific
+  writ only where the petitioner's own facts and request clearly call for
+  that species of writ; otherwise frame the prayer as "an appropriate writ,
+  order or direction".
+legal_enrichment_hints:
+  - violation of a fundamental or legal right
+  - action or inaction of a State/public authority
+  - absence of an efficacious alternative remedy
+trigger_phrases:
+  - writ petition
+  - article 226 petition
+  - mandamus petition
+  - rit yachika
+  - रिट याचिका
+required_fields:
+  - key: applicant_name
+    label: Petitioner Name
+    hindi_label: याचिकाकर्ता का नाम
+  - key: applicant_address
+    label: Petitioner Address
+    hindi_label: याचिकाकर्ता का पता
+    field_type: textarea
+  - key: applicant_mobile
+    label: Mobile Number
+    hindi_label: मोबाइल नंबर
+    field_type: tel
+  - key: respondent_name
+    label: Respondent (State/Authority) Name
+    hindi_label: प्रत्यर्थी (राज्य/प्राधिकरण) का नाम
+  - key: respondent_address
+    label: Respondent Address
+    hindi_label: प्रत्यर्थी का पता
+    field_type: textarea
+  - key: facts
+    label: Facts of the Case (in your own words)
+    hindi_label: मामले के तथ्य (अपने शब्दों में)
+    field_type: textarea
+  - key: expected_relief
+    label: Writ/Relief Sought
+    hindi_label: मांगी गई रिट/राहत
+    field_type: textarea
+  - key: place
+    label: Place
+    hindi_label: स्थान
+optional_fields:
+  - key: available_documents
+    label: Available Documents / Evidence
+    hindi_label: उपलब्ध दस्तावेज़/साक्ष्य
+    field_type: textarea
+    required: false
+field_synonyms:
+  petitioner: applicant_name
+  respondent: respondent_name
+  place: place
+document_family: petition
+domain: constitutional
+subcategory: writ_petition
+supported_issues:
+  - violation_of_fundamental_rights
+  - administrative_action_challenge
+user_roles:
+  - petitioner
+opposite_party_roles:
+  - state_authority
+desired_reliefs:
+  - writ_of_mandamus
+  - writ_of_certiorari
+case_stages:
+  - pre_litigation
+forums:
+  - high_court
+jurisdiction:
+  country: IN
+  level: central
+  states:
+    - all
+aliases:
+  english:
+    - writ petition
+    - article 226 petition
+  hindi:
+    - रिट याचिका
+  hinglish:
+    - writ petition banao
+supporting_documents:
+  - representation made to the authority, if any, and its reply/non-reply
+  - documents evidencing the impugned action
+review_requirements:
+  jurisdiction_check: true
+  limitation_check: true
+  court_fee_check: true
+  advocate_review_recommended: true
+template_status: production
+template_version: "1.0"

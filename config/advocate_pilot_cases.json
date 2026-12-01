@@ -1,0 +1,101 @@
+{
+  "legal_notice": {
+    "applicant_name": "Aarav Traders Private Limited",
+    "applicant_address": "14 Market Road, New Delhi - 110001",
+    "applicant_mobile": "9876543210",
+    "respondent_name": "Beacon Retail LLP",
+    "respondent_address": "22 Industrial Area, Gurugram, Haryana - 122001",
+    "facts": "Under purchase order PO-104 dated 10 January 2026, the respondent received goods invoiced under INV-778 for Rs. 450000 on 18 January 2026. Delivery was acknowledged without a written quality objection. Payment fell due on 17 February 2026 but remains unpaid.",
+    "expected_relief": "Payment of Rs. 450000 with contractually agreed interest and documented notice costs within 15 days.",
+    "place": "New Delhi",
+    "obligation_basis": "Purchase order PO-104, invoice INV-778 and acknowledged delivery created the payment obligation.",
+    "breach_details": "Payment due on 17 February 2026 was not made despite acknowledged delivery.",
+    "prior_demand_response": "Email reminders dated 20 February and 5 March 2026 were delivered. The respondent requested time but made no payment.",
+    "loss_consequences": "The unpaid receivable has blocked working capital; no separate consequential-loss amount is presently claimed.",
+    "anticipated_defence": "A possible quality objection is answered by the signed delivery acknowledgement and absence of any contemporaneous rejection.",
+    "available_documents": "PO-104; INV-778; delivery acknowledgement; reminder emails"
+  },
+  "civil_plaint": {
+    "applicant_name": "Aarav Traders Private Limited",
+    "applicant_address": "14 Market Road, New Delhi - 110001",
+    "applicant_mobile": "9876543210",
+    "respondent_name": "Beacon Retail LLP",
+    "respondent_address": "22 Industrial Area, Gurugram, Haryana - 122001",
+    "facts": "The defendant ordered and accepted goods worth Rs. 450000 under PO-104 and INV-778. The agreed payment date was 17 February 2026. Written demands were delivered but the amount remains unpaid.",
+    "expected_relief": "Decree for Rs. 450000, supported interest, costs and any other lawful relief.",
+    "claim_amount": "450000",
+    "place": "New Delhi",
+    "cause_of_action_date": "17 February 2026 and the later dates on which written demands were refused or ignored.",
+    "jurisdiction_basis": "The order was accepted, goods delivered and payment agreed to be made in New Delhi; the asserted basis requires advocate verification.",
+    "limitation_basis": "The payment first became due on 17 February 2026; no exclusion or acknowledgment is presently relied upon.",
+    "court_fee_details": "Suit valued at Rs. 450000 for recovery; exact court fee requires verification under the applicable local court-fee law.",
+    "prior_demand_response": "Demand emails dated 20 February and 5 March 2026; defendant requested time but did not dispute delivery.",
+    "anticipated_defence": "Potential quality objection; signed delivery record and absence of timely rejection are available.",
+    "available_documents": "PO-104; INV-778; delivery acknowledgement; account statement; demand emails"
+  },
+  "bail_application": {
+    "applicant_name": "Rohan Mehta",
+    "applicant_address": "18 Lake View, Jaipur, Rajasthan - 302001",
+    "applicant_mobile": "9876543210",
+    "respondent_name": "State of Rajasthan",
+    "police_station": "Central Police Station, Jaipur",
+    "fir_number": "FIR 118/2026",
+    "facts": "The applicant was arrested on 4 April 2026. The FIR attributes presence near the alleged incident but no specific recovery or overt act to the applicant. The applicant states that relevant CCTV and location records have been supplied to the investigating officer.",
+    "expected_relief": "Regular bail on appropriate conditions without commenting on the merits of the trial.",
+    "place": "Jaipur",
+    "custody_since": "4 April 2026",
+    "offences_alleged": "Sections stated in FIR 118/2026 must be copied from the certified FIR before filing.",
+    "prosecution_allegations": "Alleged presence and association; no specific recovery or overt act is presently attributed in the supplied FIR summary.",
+    "criminal_antecedents": "No previous case or conviction disclosed; this statement requires record verification.",
+    "investigation_status": "Applicant has been questioned; charge-sheet and recovery status require confirmation from the latest case record.",
+    "flight_tampering_facts": "Permanent Jaipur residence, family ties and willingness to obey attendance and non-contact conditions.",
+    "prior_bail_history": "No earlier bail application disclosed; filing counsel must verify the court record.",
+    "available_documents": "FIR copy; arrest memo; remand order; residence proof; CCTV preservation request"
+  },
+  "service_agreement": {
+    "party_a_name": "Nimbus Technology Services Private Limited",
+    "party_a_address": "9 Technology Park, Bengaluru, Karnataka - 560001",
+    "party_b_name": "Orchid Retail Limited",
+    "party_b_address": "31 Commercial Street, Mumbai, Maharashtra - 400001",
+    "contract_purpose": "Design, implementation and support of an inventory-management platform.",
+    "terms": "Project fee Rs. 1800000 plus applicable taxes; payments linked to accepted milestones; twelve-month support after go-live.",
+    "place": "Bengaluru",
+    "term_duration": "Eighteen months from execution unless terminated earlier under the agreement.",
+    "governing_law_state": "Karnataka",
+    "deliverables_milestones": "Discovery report, configured platform, data migration, user testing, go-live and support; written acceptance within ten business days of each delivery.",
+    "fees_payment_schedule": "20 percent on signing, 30 percent after configuration, 30 percent after user acceptance and 20 percent after go-live; GST extra; invoices payable in 30 days.",
+    "service_levels_remedies": "Severity-based response targets, service credits for repeated failure, and cure obligations before termination.",
+    "ip_data_confidentiality": "Client owns its data; provider retains pre-existing tools; client receives a licence to embedded tools; mutual confidentiality and documented security controls apply.",
+    "liability_indemnity": "Direct-loss cap tied to fees paid, with negotiated exclusions for fraud, confidentiality breach, IP infringement and non-waivable liability.",
+    "termination_exit": "Termination for uncured material breach, insolvency or prolonged force majeure; transition assistance, data return and deletion certification required."
+  },
+  "rent_agreement": {
+    "party_a_name": "Ananya Sharma",
+    "party_a_address": "11 Green Avenue, New Delhi - 110016",
+    "party_b_name": "Kabir Verma",
+    "party_b_address": "44 Park Lane, Noida, Uttar Pradesh - 201301",
+    "rented_premises_address": "Flat 7B, Sunrise Residency, New Delhi - 110016",
+    "monthly_rent_amount": "45000",
+    "security_deposit_amount": "90000",
+    "terms": "Residential use only; rent payable by bank transfer by the fifth day of each month; no structural alteration or subletting without written consent.",
+    "place": "New Delhi",
+    "tenancy_start_date": "1 December 2026",
+    "term_duration": "Eleven months",
+    "governing_law_state": "Delhi",
+    "premises_description": "Two-bedroom flat 7B with one parking space, listed fixtures, electricity meter 88210 and two access-card sets.",
+    "permitted_use_occupants": "Residential use by the tenant, spouse and one child; no commercial use or paying guests without written consent.",
+    "rent_escalation_payment": "Rent due by the fifth day by bank transfer; no escalation during the eleven-month term; documented late-payment consequence subject to law.",
+    "maintenance_utilities": "Tenant pays consumption utilities and routine minor upkeep; landlord bears structural repairs and property tax; society charges allocated as recorded.",
+    "lockin_termination": "No lock-in; either party may terminate on thirty days' written notice; immediate remedies remain for serious unlawful use subject to law.",
+    "deposit_refund_deductions": "Refund within seven business days after vacant possession and meter reconciliation, less documented unpaid dues or damage beyond normal wear.",
+    "registration_stamp_costs": "Stamping and registration requirements and allocation of charges must be confirmed under the law applicable in Delhi before execution."
+    ,"notices_communication": "Notices must be sent by email and registered post to the addresses stated in the agreement; receipt is recorded on delivery confirmation."
+    ,"force_majeure": "Flood, fire, government restriction and other events beyond reasonable control excuse delayed performance only during the event; prompt written notice and mitigation are required."
+    ,"dispute_resolution": "The parties will first attempt good-faith negotiation for fifteen days; unresolved disputes will be referred to arbitration seated in New Delhi, subject to advocate verification of the final clause."
+    ,"entire_agreement_amendment": "This document records the entire agreement; any amendment must be in writing and signed by both parties."
+    ,"severability_waiver": "Invalid provisions are severed to the minimum extent necessary; delay in enforcing a right is not a waiver."
+    ,"inspection_access": "The landlord may inspect the premises on at least twenty-four hours' prior written notice at a reasonable time, except in a genuine emergency."
+    ,"damage_restoration": "The tenant must not make structural alterations without written consent and must restore unauthorised alterations; normal wear and tear is excluded from damage liability."
+    ,"insurance_risk": "No tenant contents insurance obligation is presently agreed; each party remains responsible for its own belongings and risks except as otherwise recorded in the agreement."
+  }
+}

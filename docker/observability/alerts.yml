@@ -1,0 +1,181 @@
+# Prometheus alert rules for the Legal AI Assistant.
+#
+# Metric names are what app/observability/metrics.py actually exports:
+#   http_status_<code>              counter per HTTP status
+#   http_unhandled_errors           counter of exceptions escaping a request
+#   http_request_duration_seconds   histogram{method,route} -> histogram_quantile() percentiles
+#   http_<METHOD>_<route>_max_ms    gauge: max of the last <=500 requests
+# The store keeps no histograms, so latency alerts use avg/max over the window,
+# not percentiles. "Readiness", "DB/Redis down", worker backlog and storage
+# capacity are NOT in the in-process store: they need the blackbox exporter
+# (probe_success on /health/ready), the database exporters, and node/cAdvisor;
+# the rules below assume those jobs exist and are labelled as documented.
+groups:
+  - name: legal-ai-availability
+    rules:
+      - alert: ApiScrapeDown
+        expr: up{job="legal-ai-assistant"} == 0
+        for: 2m
+        labels: {severity: critical}
+        annotations:
+          summary: "API metrics endpoint is not scrapable"
+          runbook: "docs/OPERATIONS.md#api-down"
+      - alert: ReadinessProbeFailing
+        # Needs the blackbox exporter probing https://<host>/health/ready.
+        expr: probe_success{job="legal-ai-readiness"} == 0
+        for: 2m
+        labels: {severity: critical}
+        annotations:
+          summary: "/health/ready is failing (a required dependency is down)"
+          runbook: "docs/OPERATIONS.md#readiness-failing"
+      - alert: DependencyDown
+        # Needs mongodb/postgres/redis exporters (`up` per job).
+        expr: up{job=~"mongodb|postgres|redis"} == 0
+        for: 2m
+        labels: {severity: critical}
+        annotations:
+          summary: "{{ $labels.job }} is unreachable"
+          runbook: "docs/OPERATIONS.md#dependency-down"
+  - name: legal-ai-errors-and-latency
+    rules:
+      - alert: Elevated5xxRate
+        expr: |
+          sum(rate({__name__=~"http_status_5.."}[5m]))
+            / clamp_min(sum(rate({__name__=~"http_status_.."}[5m])), 1) > 0.05
+        for: 10m
+        labels: {severity: critical}
+        annotations:
+          summary: ">5% of responses are 5xx for 10 minutes"
+          runbook: "docs/OPERATIONS.md#elevated-5xx"
+      - alert: UnhandledExceptions
+        expr: increase(http_unhandled_errors[10m]) > 0
+        for: 0m
+        labels: {severity: warning}
+        annotations:
+          summary: "Exceptions escaped a request handler"
+      - alert: ChatLatencyBreach
+        # LLM-backed endpoint: the application's own request budget is
+        # `chat_request_budget_seconds`; sustained averages near it mean provider trouble.
+        expr: |
+          histogram_quantile(0.95,
+            sum by (le) (rate(http_request_duration_seconds_bucket{route="/chat"}[10m]))) > 20
+        for: 10m
+        labels: {severity: warning}
+        annotations:
+          summary: "p95 /chat latency exceeds 20s for 10 minutes"
+          runbook: "docs/OPERATIONS.md#llm-provider-outage"
+      - alert: LlmProviderFailures
+        # Counters from app/llm/resilient.py: a provider gave up (failed over), or all did.
+        expr: increase(llm_provider_failed_over[15m]) > 5 or increase(llm_all_providers_failed[15m]) > 0
+        for: 0m
+        labels: {severity: warning}
+        annotations:
+          summary: "LLM primary provider is failing over repeatedly"
+          runbook: "docs/OPERATIONS.md#llm-provider-outage"
+  - name: legal-ai-capacity
+    rules:
+      - alert: StorageNearlyFull
+        # Needs node_exporter with the volume mounted at /app/storage.
+        expr: node_filesystem_avail_bytes{mountpoint="/app/storage"} / node_filesystem_size_bytes{mountpoint="/app/storage"} < 0.15
+        for: 15m
+        labels: {severity: warning}
+        annotations:
+          summary: "Less than 15% free on the storage volume"
+      - alert: WorkerBacklog
+        # Needs the worker to export a gauge; see OPERATIONS.md "Known gaps".
+        expr: legal_ai_background_jobs_pending > 100
+        for: 15m
+        labels: {severity: warning}
+        annotations:
+          summary: "Background job backlog is growing"
+  # --- Legal-correctness and degradation signals (added 2026-10 production-readiness work) ---
+  # Metric names are the in-process counters with "." -> "_" (see metrics.py).
+  # Runbooks: docs/OBSERVABILITY_RUNBOOK.md.
+  - name: legal-ai-wrong-source-prevention
+    rules:
+      - alert: CrossStatuteCacheRejection
+        # The cache's second line of defence refused an entry whose statute/scope did not
+        # match the question. Users were NOT served a wrong-statute answer, but an entry
+        # was mis-keyed: find out how (docs/CACHE_ISOLATION.md).
+        expr: increase(cross_statute_cache_rejection[15m]) > 0
+        for: 0m
+        labels: {severity: warning}
+        annotations:
+          summary: "Cache refused a cross-statute entry"
+          runbook: "docs/OBSERVABILITY_RUNBOOK.md#cross-statute-cache-rejection"
+      - alert: CachedAnswerCitedInactiveSource
+        # Expected briefly after a KB archive/supersede; sustained = generation not bumped.
+        expr: increase(response_cache_rejected_source_status[30m]) > 5
+        for: 0m
+        labels: {severity: warning}
+        annotations:
+          summary: "Cached answers cite documents that are no longer active/approved/verified"
+          runbook: "docs/OBSERVABILITY_RUNBOOK.md#cached-answer-cited-inactive-source"
+      - alert: CitationValidationFailures
+        expr: increase(citation_validation_failure[30m]) > 5
+        for: 0m
+        labels: {severity: warning}
+        annotations:
+          summary: "Generated answers repeatedly fail citation/grounding validation"
+          runbook: "docs/OBSERVABILITY_RUNBOOK.md#citation-validation-failures"
+      - alert: ZeroResultRetrievalSpike
+        expr: increase(retrieval_zero_results[30m]) > 20
+        for: 0m
+        labels: {severity: warning}
+        annotations:
+          summary: "Many questions retrieved no verified context (index/KB problem?)"
+          runbook: "docs/OBSERVABILITY_RUNBOOK.md#zero-result-retrieval-spike"
+      - alert: RetrievalIndexNotLoaded
+        expr: index_loaded == 0
+        for: 5m
+        labels: {severity: critical}
+        annotations:
+          summary: "BM25/ANN retrieval index is not loaded"
+          runbook: "docs/OBSERVABILITY_RUNBOOK.md#retrieval-index-not-loaded"
+  - name: legal-ai-provider-degradation
+    rules:
+      - alert: LlmRateLimited
+        expr: increase(llm_rate_limited[10m]) > 10
+        for: 0m
+        labels: {severity: warning}
+        annotations:
+          summary: "LLM provider is rate limiting us"
+          runbook: "docs/LLM_RESILIENCE.md"
+      - alert: LlmProviderCoolingDown
+        # 0 closed, 1 half-open, 2 open.
+        expr: max(llm_breaker_state_gemini) == 2
+        for: 5m
+        labels: {severity: warning}
+        annotations:
+          summary: "Primary LLM provider has been on cooldown for 5 minutes"
+          runbook: "docs/LLM_RESILIENCE.md"
+      - alert: ExtractiveFallbackActive
+        # Answers are quoted source text, not explanations: correct and cited, but degraded.
+        expr: increase(chat_extractive_fallback[15m]) > 10
+        for: 0m
+        labels: {severity: warning}
+        annotations:
+          summary: "Many answers are served from the deterministic extractive fallback"
+          runbook: "docs/LLM_RESILIENCE.md"
+      - alert: AllLlmProvidersFailed
+        expr: increase(llm_all_providers_failed[10m]) > 0
+        for: 0m
+        labels: {severity: critical}
+        annotations:
+          summary: "Every configured LLM provider failed"
+          runbook: "docs/LLM_RESILIENCE.md"
+  - name: legal-ai-abuse-and-limits
+    rules:
+      - alert: RequestRejectionSpike
+        expr: increase(request_rejected_body_too_large[10m]) > 20 or increase(rate_limited_expensive[10m]) > 100
+        for: 0m
+        labels: {severity: info}
+        annotations:
+          summary: "Unusual volume of oversized or over-limit requests"
+      - alert: KbGenerationChanged
+        # Informational: marks KB content/status changes (ingest, archive, rollback) on dashboards.
+        expr: changes(kb_generation[10m]) > 0
+        for: 0m
+        labels: {severity: info}
+        annotations:
+          summary: "Knowledge-base generation changed"

@@ -1,0 +1,117 @@
+draft_id: general_power_of_attorney
+name: General Power of Attorney
+hindi_name: सामान्य मुख्तारनामा
+category: Testamentary
+description: >-
+  A general power of attorney by which the executant (principal) authorizes
+  a named agent to act on their behalf for the specific powers stated,
+  attested by two witnesses.
+authority_label: "N/A — a unilateral declaration, not addressed to any authority."
+applicable_acts_hint:
+  - Powers of Attorney Act, 1882
+  - Registration Act, 1908
+applicable_sections_hint: []
+drafting_notes: >-
+  Draft a power of attorney based strictly on the agent's identity and the
+  powers stated by the executant -- never invent a power, an asset, or a
+  scope of authority not given. State the agent's name/address exactly as
+  given. If the executant stated the authority is limited to specific acts
+  (e.g. a single property transaction) rather than general, reflect that
+  limitation rather than drafting it as unconditionally general.
+legal_enrichment_hints:
+  - principal-agent relationship
+  - ratification of agent's acts
+  - revocability
+trigger_phrases:
+  - power of attorney
+  - general power of attorney
+  - mukhtarnama
+  - mukhtyarnama
+  - मुख्तारनामा
+  - पावर ऑफ अटार्नी
+required_fields:
+  - key: applicant_name
+    label: Executant (Principal) Name
+    hindi_label: निष्पादक (मुख्य व्यक्ति) का नाम
+  - key: applicant_address
+    label: Executant Address
+    hindi_label: निष्पादक का पता
+    field_type: textarea
+  - key: respondent_name
+    label: Agent (Attorney) Name
+    hindi_label: अभिकर्ता (मुख्तार) का नाम
+  - key: respondent_address
+    label: Agent Address
+    hindi_label: अभिकर्ता का पता
+    field_type: textarea
+  - key: facts
+    label: Powers Granted (in your own words, one per line)
+    hindi_label: प्रदत्त अधिकार (अपने शब्दों में, प्रति पंक्ति एक)
+    field_type: textarea
+  - key: witness1_name
+    label: First Witness Name
+    hindi_label: प्रथम साक्षी का नाम
+  - key: witness1_address
+    label: First Witness Address
+    hindi_label: प्रथम साक्षी का पता
+  - key: witness2_name
+    label: Second Witness Name
+    hindi_label: द्वितीय साक्षी का नाम
+  - key: witness2_address
+    label: Second Witness Address
+    hindi_label: द्वितीय साक्षी का पता
+  - key: place
+    label: Place
+    hindi_label: स्थान
+optional_fields:
+  - key: applicant_father_name
+    label: Father's / Husband's Name
+    hindi_label: पिता/पति का नाम
+    required: false
+  - key: affidavit_purpose
+    label: Purpose / Transaction This Authority Is Limited To (if any)
+    hindi_label: प्रयोजन / यह अधिकार किस लेन-देन तक सीमित है (यदि कोई हो)
+    field_type: textarea
+    required: false
+field_synonyms:
+  principal: applicant_name
+  agent: respondent_name
+  attorney: respondent_name
+  place: place
+document_family: will
+domain: personal
+subcategory: power_of_attorney
+supported_issues:
+  - authorization_of_agent
+user_roles:
+  - principal
+  - executant
+opposite_party_roles:
+  - agent
+desired_reliefs:
+  - grant_of_authority
+case_stages: []
+forums: []
+jurisdiction:
+  country: IN
+  level: central
+  states:
+    - all
+aliases:
+  english:
+    - power of attorney
+    - general power of attorney
+  hindi:
+    - मुख्तारनामा
+  hinglish:
+    - power of attorney banao
+supporting_documents:
+  - identity proof of executant and agent
+  - property documents, if the authority relates to specific property
+review_requirements:
+  jurisdiction_check: false
+  limitation_check: false
+  court_fee_check: false
+  advocate_review_recommended: true
+template_status: production
+template_version: "1.0"

@@ -1,0 +1,104 @@
+draft_id: employment_reply_notice
+name: Employee's Reply to Show-Cause Notice
+hindi_name: कारण बताओ सूचना का कर्मचारी द्वारा उत्तर
+category: Notice
+description: >-
+  An employee's written reply to an employer's show-cause notice, responding
+  to the specific allegations made.
+authority_label: "N/A — Notice addressed directly to the recipient."
+applicable_acts_hint:
+  - Indian Contract Act, 1872
+applicable_sections_hint: []
+drafting_notes: >-
+  Draft a reply based strictly on the employee's own version of facts and
+  response to the allegation stated -- admitting only what the employee
+  actually admits, denying only what the employee actually denies, never
+  inventing a fact about the incident.
+legal_enrichment_hints:
+  - employee's version of the incident
+  - specific response to each allegation
+trigger_phrases:
+  - reply to show cause notice
+  - show cause notice reply
+  - कारण बताओ सूचना का उत्तर
+particulars_fields:
+  - allegation
+required_fields:
+  - key: applicant_name
+    label: Employee Name
+    hindi_label: कर्मचारी का नाम
+  - key: applicant_address
+    label: Employee Address
+    hindi_label: कर्मचारी का पता
+    field_type: textarea
+  - key: applicant_mobile
+    label: Mobile Number
+    hindi_label: मोबाइल नंबर
+    field_type: tel
+  - key: respondent_name
+    label: Employer (Company) Name
+    hindi_label: नियोक्ता (कंपनी) का नाम
+  - key: respondent_address
+    label: Employer Address
+    hindi_label: नियोक्ता का पता
+    field_type: textarea
+  - key: allegation
+    label: Allegation Being Replied To
+    hindi_label: जिस आरोप का उत्तर दिया जा रहा है
+  - key: facts
+    label: Employee's Version of Facts and Reply (in your own words)
+    hindi_label: कर्मचारी का तथ्यों का विवरण एवं उत्तर (अपने शब्दों में)
+    field_type: textarea
+  - key: expected_relief
+    label: What you are requesting (e.g. closure of the matter) (in your own words)
+    hindi_label: आप क्या चाहते हैं (जैसे मामले का निस्तारण)
+    field_type: textarea
+  - key: place
+    label: Place
+    hindi_label: स्थान
+optional_fields:
+  - key: available_documents
+    label: Available Documents / Evidence
+    hindi_label: उपलब्ध दस्तावेज़/साक्ष्य
+    field_type: textarea
+    required: false
+field_synonyms:
+  employee: applicant_name
+  employer: respondent_name
+  place: place
+document_family: reply
+domain: employment
+subcategory: reply_to_show_cause
+supported_issues:
+  - disciplinary_action_reply
+user_roles:
+  - employee
+opposite_party_roles:
+  - employer
+desired_reliefs:
+  - closure_of_disciplinary_matter
+case_stages:
+  - notice_sent
+forums: []
+jurisdiction:
+  country: IN
+  level: central
+  states:
+    - all
+aliases:
+  english:
+    - reply to show cause notice
+  hindi:
+    - कारण बताओ सूचना का उत्तर
+  hinglish:
+    - show cause reply banao
+supporting_documents:
+  - original show-cause notice received
+  - evidence supporting the employee's version
+review_requirements:
+  jurisdiction_check: false
+  limitation_check: false
+  court_fee_check: false
+  advocate_review_recommended: false
+template_status: production
+template_version: "1.0"

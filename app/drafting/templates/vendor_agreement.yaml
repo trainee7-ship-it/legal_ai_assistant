@@ -1,0 +1,101 @@
+draft_id: vendor_agreement
+name: Vendor Agreement
+hindi_name: विक्रेता अनुबंध
+category: Contract
+description: >-
+  An agreement between a business and a vendor/supplier for the supply of
+  goods or services, setting out scope, pricing, delivery, and payment terms.
+authority_label: "N/A — agreement between the parties named below."
+subject_template: "Vendor Agreement with {party_b_name}"
+applicable_acts_hint:
+  - Indian Contract Act, 1872
+  - Sale of Goods Act, 1930
+applicable_sections_hint: []
+drafting_notes: >-
+  Draft a vendor agreement between the business (Party of the First Part)
+  and the vendor/supplier (Party of the Second Part) covering the scope of
+  supply, pricing, delivery, and payment terms given, based strictly on the
+  facts stated. Never invent a price, quantity, or delivery date not given.
+legal_enrichment_hints:
+  - scope of supply
+  - payment and delivery terms
+  - quality/acceptance of goods or services
+trigger_phrases:
+  - vendor agreement
+  - supplier agreement
+  - vendor contract
+  - विक्रेता अनुबंध
+  - आपूर्तिकर्ता अनुबंध
+required_fields:
+  - key: party_a_name
+    label: Business (Purchaser) Name
+    hindi_label: व्यवसाय (क्रेता) का नाम
+  - key: party_a_address
+    label: Business Address
+    hindi_label: व्यवसाय का पता
+    field_type: textarea
+  - key: party_b_name
+    label: Vendor Name
+    hindi_label: विक्रेता का नाम
+  - key: party_b_address
+    label: Vendor Address
+    hindi_label: विक्रेता का पता
+    field_type: textarea
+  - key: terms
+    label: Scope of Supply, Pricing, Delivery and Payment Terms (in your own words)
+    hindi_label: आपूर्ति का दायरा, मूल्य, डिलीवरी एवं भुगतान शर्तें (अपने शब्दों में)
+    field_type: textarea
+  - key: place
+    label: Place
+    hindi_label: स्थान
+optional_fields:
+  - key: term_duration
+    label: Agreement Duration
+    hindi_label: अनुबंध की अवधि
+    required: false
+  - key: governing_law_state
+    label: Governing State/Jurisdiction
+    hindi_label: शासी राज्य/क्षेत्राधिकार
+    required: false
+field_synonyms:
+  business: party_a_name
+  purchaser: party_a_name
+  vendor: party_b_name
+  supplier: party_b_name
+  place: place
+document_family: contract
+domain: business
+subcategory: vendor_agreement
+supported_issues:
+  - supply_of_goods_or_services
+user_roles:
+  - purchaser
+opposite_party_roles:
+  - vendor
+desired_reliefs:
+  - contractual_agreement
+case_stages: []
+forums: []
+jurisdiction:
+  country: IN
+  level: central
+  states:
+    - all
+aliases:
+  english:
+    - vendor agreement
+    - supplier agreement
+  hindi:
+    - विक्रेता अनुबंध
+  hinglish:
+    - vendor agreement banao
+supporting_documents:
+  - business registration documents
+  - quotation or proforma invoice from the vendor
+review_requirements:
+  jurisdiction_check: false
+  limitation_check: false
+  court_fee_check: false
+  advocate_review_recommended: false
+template_status: production
+template_version: "1.0"

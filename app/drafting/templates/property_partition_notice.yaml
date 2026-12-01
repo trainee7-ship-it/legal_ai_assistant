@@ -1,0 +1,140 @@
+draft_id: property_partition_notice
+name: Legal Notice for Property Share / Partition
+hindi_name: संपत्ति में हिस्से / बंटवारे के लिए कानूनी नोटिस
+category: Notice
+description: >-
+  A pre-litigation notice by an heir or co-owner seeking acknowledgement of
+  their claimed share in inherited or jointly held property and a fair
+  partition/settlement discussion.
+authority_label: "To,"
+subject_template: "Legal notice seeking share and partition of property"
+applicable_acts_hint:
+  - Hindu Succession Act, 1956 (where applicable)
+  - Code of Civil Procedure, 1908
+applicable_sections_hint: []
+drafting_notes: >-
+  State only the claimant's stated relationship, the deceased/joint owner's
+  details, property details, and the stated basis for claiming a share. Ask
+  the recipient to acknowledge the claim and participate in an amicable
+  partition/settlement. Do not state that any person is the exclusive owner,
+  that a will is invalid, or that a particular succession law applies unless
+  the user has supplied those facts and they have been reviewed.
+legal_enrichment_hints:
+  - succession and co-ownership
+  - partition and settlement
+  - preservation of property records
+trigger_phrases:
+  - property share notice
+  - partition notice
+  - inheritance property notice
+  - property mein hissa chahiye
+  - property ka bantwara
+  - संपत्ति में हिस्सा
+  - बंटवारा नोटिस
+required_fields:
+  - key: applicant_name
+    label: Claimant Name
+    hindi_label: हिस्से का दावा करने वाले का नाम
+  - key: applicant_address
+    label: Claimant Address
+    hindi_label: हिस्से का दावा करने वाले का पता
+    field_type: textarea
+  - key: respondent_name
+    label: Other Heir / Person in Possession Name
+    hindi_label: दूसरे वारिस / कब्जे वाले व्यक्ति का नाम
+  - key: respondent_address
+    label: Other Heir / Person in Possession Address
+    hindi_label: दूसरे वारिस / कब्जे वाले व्यक्ति का पता
+    field_type: textarea
+  - key: deceased_or_joint_owner
+    label: Deceased or Joint Owner's Name
+    hindi_label: मृतक या संयुक्त स्वामी का नाम
+  - key: relationship_to_owner
+    label: Your Relationship to the Deceased / Owner
+    hindi_label: मृतक / स्वामी से आपका संबंध
+  - key: property_description
+    label: Property Address / Description
+    hindi_label: संपत्ति का पता / विवरण
+    field_type: textarea
+  - key: facts
+    label: Facts of the Property Share Dispute
+    hindi_label: संपत्ति हिस्से के विवाद के तथ्य
+    field_type: textarea
+  - key: expected_relief
+    label: Relief Sought (share, partition, records, or settlement)
+    hindi_label: मांगी गई राहत (हिस्सा, बंटवारा, अभिलेख या समझौता)
+    field_type: textarea
+  - key: place
+    label: Place
+    hindi_label: स्थान
+optional_fields:
+  - key: death_date
+    label: Date of Death (if applicable)
+    hindi_label: मृत्यु की तारीख (यदि लागू हो)
+    field_type: date
+    required: false
+  - key: property_documents
+    label: Available Property / Succession Documents
+    hindi_label: उपलब्ध संपत्ति / उत्तराधिकार दस्तावेज़
+    field_type: textarea
+    required: false
+  - key: response_deadline_days
+    label: Days given to respond
+    hindi_label: जवाब देने के लिए दिन
+    field_type: number
+    required: false
+particulars_fields:
+  - deceased_or_joint_owner
+  - relationship_to_owner
+  - property_description
+  - death_date
+  - property_documents
+field_synonyms:
+  claimant: applicant_name
+  heir: applicant_name
+  other heir: respondent_name
+  deceased: deceased_or_joint_owner
+  owner: deceased_or_joint_owner
+  relationship: relationship_to_owner
+  property: property_description
+  property address: property_description
+  facts: facts
+  relief: expected_relief
+  share: expected_relief
+  place: place
+document_family: notice
+domain: property
+subcategory: inheritance_partition
+supported_issues:
+  - inheritance_property_share
+user_roles:
+  - claimant_heir
+opposite_party_roles:
+  - person_in_possession
+desired_reliefs:
+  - partition_or_share
+case_stages:
+  - pre_litigation
+forums: []
+jurisdiction:
+  country: IN
+aliases:
+  english:
+    - property share notice
+    - partition notice
+    - inheritance property notice
+  hindi:
+    - संपत्ति बंटवारा नोटिस
+    - संपत्ति में हिस्से का नोटिस
+  hinglish:
+    - property mein hissa notice
+    - property partition notice
+supporting_documents:
+  - death certificate, if succession is relied on
+  - title/revenue/property records available to the claimant
+  - family tree or other relationship proof, if available
+review_requirements:
+  jurisdiction_check: true
+  limitation_check: true
+  court_fee_check: true
+  advocate_review_recommended: true

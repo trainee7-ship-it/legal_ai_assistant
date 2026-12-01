@@ -1,0 +1,111 @@
+draft_id: restitution_conjugal_rights_petition
+name: Petition for Restitution of Conjugal Rights
+hindi_name: दांपत्य अधिकारों की पुनर्स्थापना हेतु याचिका
+category: Pleading
+description: >-
+  A petition by a spouse seeking a decree directing the other spouse, who
+  has withdrawn from their society without reasonable cause, to resume
+  cohabitation.
+authority_label: "In the Court of the Principal Judge, Family Court,"
+applicable_acts_hint:
+  - Hindu Marriage Act, 1955 (Section 9)
+applicable_sections_hint: []
+drafting_notes: >-
+  Draft a restitution of conjugal rights petition based strictly on the
+  marriage particulars and the facts of the respondent's withdrawal from
+  the petitioner's society, as stated -- only the facts actually given,
+  never an invented reason for the separation. State the petitioner's
+  willingness to cohabit; never assert that the respondent's withdrawal was
+  without reasonable cause as an already-proven fact -- that determination
+  is for the court.
+legal_enrichment_hints:
+  - withdrawal from society without reasonable excuse
+  - willingness of the petitioner to cohabit
+trigger_phrases:
+  - restitution of conjugal rights
+  - conjugal rights petition
+  - दांपत्य अधिकार पुनर्स्थापना
+particulars_fields:
+  - marriage_date
+required_fields:
+  - key: applicant_name
+    label: Petitioner Name
+    hindi_label: याचिकाकर्ता का नाम
+  - key: applicant_address
+    label: Petitioner Address
+    hindi_label: याचिकाकर्ता का पता
+    field_type: textarea
+  - key: applicant_mobile
+    label: Mobile Number
+    hindi_label: मोबाइल नंबर
+    field_type: tel
+  - key: respondent_name
+    label: Respondent (Spouse) Name
+    hindi_label: प्रत्यर्थी (जीवनसाथी) का नाम
+  - key: respondent_address
+    label: Respondent Address
+    hindi_label: प्रत्यर्थी का पता
+    field_type: textarea
+  - key: marriage_date
+    label: Date of Marriage
+    hindi_label: विवाह की तिथि
+    field_type: date
+  - key: facts
+    label: Facts of the Withdrawal from Cohabitation (in your own words)
+    hindi_label: सहवास से पृथक होने के तथ्य (अपने शब्दों में)
+    field_type: textarea
+  - key: expected_relief
+    label: Relief Sought
+    hindi_label: मांगी गई राहत
+    field_type: textarea
+  - key: place
+    label: Place
+    hindi_label: स्थान
+optional_fields:
+  - key: available_documents
+    label: Available Documents / Evidence
+    hindi_label: उपलब्ध दस्तावेज़/साक्ष्य
+    field_type: textarea
+    required: false
+field_synonyms:
+  petitioner: applicant_name
+  respondent: respondent_name
+  spouse: respondent_name
+  place: place
+document_family: petition
+domain: family
+subcategory: restitution_of_conjugal_rights
+supported_issues:
+  - restitution_of_conjugal_rights
+user_roles:
+  - petitioner
+opposite_party_roles:
+  - respondent_spouse
+desired_reliefs:
+  - decree_of_restitution
+case_stages:
+  - pre_litigation
+forums:
+  - family_court
+jurisdiction:
+  country: IN
+  level: central
+  states:
+    - all
+aliases:
+  english:
+    - restitution of conjugal rights
+  hindi:
+    - दांपत्य अधिकार पुनर्स्थापना
+  hinglish:
+    - restitution petition banao
+supporting_documents:
+  - marriage certificate
+  - correspondence showing attempts at reconciliation
+review_requirements:
+  jurisdiction_check: true
+  limitation_check: false
+  court_fee_check: true
+  advocate_review_recommended: true
+template_status: production
+template_version: "1.0"

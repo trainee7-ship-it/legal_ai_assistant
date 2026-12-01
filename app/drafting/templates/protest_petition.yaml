@@ -1,0 +1,117 @@
+draft_id: protest_petition
+name: Protest Petition
+hindi_name: प्रतिवाद याचिका
+category: Pleading
+description: >-
+  A petition by the original complainant objecting to a police closure/final
+  report (B-report) and requesting the Magistrate to take cognizance of the
+  offence notwithstanding the police's conclusion.
+authority_label: "In the Court of the Chief Judicial Magistrate,"
+applicable_acts_hint:
+  - Bharatiya Nagarik Suraksha Sanhita, 2023
+applicable_sections_hint: []
+drafting_notes: >-
+  Draft a protest petition based strictly on the complainant's own facts and
+  the specific grounds on which the police's closure report is objected to,
+  as stated -- only the grounds actually stated, never an invented defect in
+  the investigation. Reference the FIR/case particulars and the closure
+  report using only the details given.
+legal_enrichment_hints:
+  - objection to closure report
+  - request to take cognizance
+trigger_phrases:
+  - protest petition
+  - against closure report
+  - against final report
+  - B report protest
+  - प्रतिवाद याचिका
+particulars_fields:
+  - fir_number
+required_fields:
+  - key: applicant_name
+    label: Complainant Name
+    hindi_label: परिवादी का नाम
+  - key: applicant_address
+    label: Complainant Address
+    hindi_label: परिवादी का पता
+    field_type: textarea
+  - key: applicant_mobile
+    label: Mobile Number
+    hindi_label: मोबाइल नंबर
+    field_type: tel
+  - key: respondent_name
+    label: Accused Name
+    hindi_label: अभियुक्त का नाम
+  - key: fir_number
+    label: FIR Number and Year
+    hindi_label: एफआईआर संख्या एवं वर्ष
+  - key: police_station
+    label: Police Station
+    hindi_label: पुलिस थाना
+  - key: facts
+    label: Facts of the Case and Grounds of Objection to the Closure Report
+    hindi_label: मामले के तथ्य एवं समाप्ति रिपोर्ट पर आपत्ति के आधार
+    field_type: textarea
+  - key: expected_relief
+    label: Relief Sought (e.g. cognizance of the offence)
+    hindi_label: मांगी गई राहत (जैसे अपराध का संज्ञान लेना)
+    field_type: textarea
+  - key: place
+    label: Place
+    hindi_label: स्थान
+optional_fields:
+  - key: respondent_address
+    label: Accused Address (if known)
+    hindi_label: अभियुक्त का पता (यदि ज्ञात हो)
+    field_type: textarea
+    required: false
+  - key: available_documents
+    label: Available Documents / Evidence
+    hindi_label: उपलब्ध दस्तावेज़/साक्ष्य
+    field_type: textarea
+    required: false
+field_synonyms:
+  complainant: applicant_name
+  accused: respondent_name
+  fir: fir_number
+  police station: police_station
+  thana: police_station
+  place: place
+document_family: petition
+domain: criminal
+subcategory: protest_petition
+supported_issues:
+  - closure_report_objection
+user_roles:
+  - complainant
+opposite_party_roles:
+  - accused
+desired_reliefs:
+  - cognizance_of_offence
+case_stages:
+  - case_pending
+forums:
+  - magistrate_court
+jurisdiction:
+  country: IN
+  level: central
+  states:
+    - all
+aliases:
+  english:
+    - protest petition
+  hindi:
+    - प्रतिवाद याचिका
+  hinglish:
+    - protest petition banao
+supporting_documents:
+  - copy of the closure/final report
+  - original FIR copy
+  - evidence supporting the objection
+review_requirements:
+  jurisdiction_check: true
+  limitation_check: false
+  court_fee_check: false
+  advocate_review_recommended: true
+template_status: production
+template_version: "1.0"

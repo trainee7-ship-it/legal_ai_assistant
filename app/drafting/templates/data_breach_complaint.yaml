@@ -1,0 +1,116 @@
+draft_id: data_breach_complaint
+name: Data Breach Complaint
+hindi_name: डेटा उल्लंघन परिवाद
+category: Complaint
+description: >-
+  A complaint regarding a data breach that exposed the complainant's
+  personal data, filed with the data fiduciary and/or the Data Protection
+  Board seeking remedial action.
+authority_label: The Grievance Officer / Data Protection Officer,
+applicable_acts_hint:
+  - Digital Personal Data Protection Act, 2023
+  - Information Technology Act, 2000
+applicable_sections_hint: []
+drafting_notes: >-
+  Draft a data breach complaint based strictly on the facts, how the
+  complainant learned of the breach, and the personal data believed
+  exposed, as stated -- never invent a detail about the breach's cause or
+  scale beyond what the complainant has stated. Request the specific relief
+  sought (e.g. notification of the breach's extent, remedial steps taken,
+  compensation for resulting harm) only as the complainant actually asked
+  for.
+legal_enrichment_hints:
+  - exposure of personal data
+  - data fiduciary's obligation to notify and remediate a breach
+trigger_phrases:
+  - data breach complaint
+  - breach of data complaint
+  - डेटा उल्लंघन परिवाद
+particulars_fields:
+  - platform_name
+required_fields:
+  - key: applicant_name
+    label: Complainant Name
+    hindi_label: परिवादी का नाम
+  - key: applicant_address
+    label: Complainant Address
+    hindi_label: परिवादी का पता
+    field_type: textarea
+  - key: applicant_mobile
+    label: Mobile Number
+    hindi_label: मोबाइल नंबर
+    field_type: tel
+  - key: platform_name
+    label: Data Fiduciary (Company/App) Name
+    hindi_label: डेटा न्यासी (कंपनी/ऐप) का नाम
+  - key: facts
+    label: Facts of the Breach (what happened, what data was exposed) (in your own words)
+    hindi_label: उल्लंघन के तथ्य (क्या हुआ, कौन सा डेटा उजागर हुआ) (अपने शब्दों में)
+    field_type: textarea
+  - key: expected_relief
+    label: Expected Relief / What you want
+    hindi_label: अपेक्षित राहत
+    field_type: textarea
+  - key: place
+    label: Place
+    hindi_label: स्थान
+optional_fields:
+  - key: applicant_email
+    label: Email
+    hindi_label: ईमेल
+    field_type: email
+    required: false
+  - key: incident_date
+    label: Date You Learned of the Breach
+    hindi_label: उल्लंघन की जानकारी मिलने की तिथि
+    field_type: date
+    required: false
+  - key: available_documents
+    label: Available Documents / Evidence
+    hindi_label: उपलब्ध दस्तावेज़/साक्ष्य
+    field_type: textarea
+    required: false
+field_synonyms:
+  fiduciary: platform_name
+  company: platform_name
+  app: platform_name
+  place: place
+document_family: complaint
+domain: cyber
+subcategory: data_breach
+supported_issues:
+  - data_breach
+user_roles:
+  - complainant
+  - data_principal
+opposite_party_roles:
+  - data_fiduciary
+desired_reliefs:
+  - breach_notification
+  - remedial_action
+case_stages:
+  - pre_litigation
+forums:
+  - data_protection_board
+jurisdiction:
+  country: IN
+  level: central
+  states:
+    - all
+aliases:
+  english:
+    - data breach complaint
+  hindi:
+    - डेटा उल्लंघन परिवाद
+  hinglish:
+    - data breach complaint banao
+supporting_documents:
+  - evidence of the breach (notification received, screenshots, etc.)
+  - prior correspondence with the data fiduciary, if any
+review_requirements:
+  jurisdiction_check: false
+  limitation_check: false
+  court_fee_check: false
+  advocate_review_recommended: false
+template_status: production
+template_version: "1.0"

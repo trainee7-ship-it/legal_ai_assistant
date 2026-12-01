@@ -1,0 +1,103 @@
+draft_id: loan_agreement
+name: Loan Agreement
+hindi_name: ऋण अनुबंध
+category: Contract
+description: >-
+  An agreement recording a loan between a lender and a borrower, setting
+  out the principal amount, interest, and repayment terms.
+authority_label: "N/A — agreement between the parties named below."
+subject_template: "Loan Agreement with {party_b_name}"
+applicable_acts_hint:
+  - Indian Contract Act, 1872
+applicable_sections_hint: []
+drafting_notes: >-
+  Draft a loan agreement between the lender (Party of the First Part) and
+  the borrower (Party of the Second Part) covering the principal amount,
+  interest rate, and repayment schedule given, based strictly on the facts
+  stated. Never invent a principal amount, interest rate, or repayment date
+  not given.
+legal_enrichment_hints:
+  - principal amount and interest
+  - repayment schedule
+  - consequence of default
+trigger_phrases:
+  - loan agreement
+  - money lending agreement
+  - rin anubandh
+  - ऋण अनुबंध
+required_fields:
+  - key: party_a_name
+    label: Lender Name
+    hindi_label: ऋणदाता का नाम
+  - key: party_a_address
+    label: Lender Address
+    hindi_label: ऋणदाता का पता
+    field_type: textarea
+  - key: party_b_name
+    label: Borrower Name
+    hindi_label: ऋणी का नाम
+  - key: party_b_address
+    label: Borrower Address
+    hindi_label: ऋणी का पता
+    field_type: textarea
+  - key: loan_amount
+    label: Principal Loan Amount (Rs.)
+    hindi_label: मूल ऋण राशि (रु.)
+    must_appear_verbatim: true
+  - key: terms
+    label: Interest Rate and Repayment Terms (in your own words)
+    hindi_label: ब्याज दर एवं पुनर्भुगतान शर्तें (अपने शब्दों में)
+    field_type: textarea
+  - key: place
+    label: Place
+    hindi_label: स्थान
+optional_fields:
+  - key: term_duration
+    label: Repayment Period
+    hindi_label: पुनर्भुगतान अवधि
+    required: false
+  - key: governing_law_state
+    label: Governing State/Jurisdiction
+    hindi_label: शासी राज्य/क्षेत्राधिकार
+    required: false
+field_synonyms:
+  lender: party_a_name
+  borrower: party_b_name
+  loan: loan_amount
+  principal: loan_amount
+  place: place
+document_family: contract
+domain: business
+subcategory: loan_agreement
+supported_issues:
+  - loan_documentation
+user_roles:
+  - lender
+opposite_party_roles:
+  - borrower
+desired_reliefs:
+  - contractual_agreement
+case_stages: []
+forums: []
+jurisdiction:
+  country: IN
+  level: central
+  states:
+    - all
+aliases:
+  english:
+    - loan agreement
+    - money lending agreement
+  hindi:
+    - ऋण अनुबंध
+  hinglish:
+    - loan agreement banao
+supporting_documents:
+  - identity proof of lender and borrower
+review_requirements:
+  jurisdiction_check: false
+  limitation_check: false
+  court_fee_check: true
+  advocate_review_recommended: false
+template_status: production
+template_version: "1.0"

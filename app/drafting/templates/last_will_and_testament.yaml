@@ -1,0 +1,108 @@
+draft_id: last_will_and_testament
+name: Last Will and Testament
+hindi_name: वसीयतनामा
+category: Testamentary
+description: >-
+  A will by which the testator bequeaths their property to the named
+  beneficiaries, to take effect on the testator's death, attested by two
+  witnesses.
+authority_label: "N/A — a unilateral declaration, not addressed to any authority."
+applicable_acts_hint:
+  - Indian Succession Act, 1925
+applicable_sections_hint: []
+drafting_notes: >-
+  Draft a will based strictly on the beneficiaries, property/assets, and
+  bequests stated by the testator -- never invent a beneficiary, an asset,
+  or a share not given. If the testator named an executor, state that
+  appointment; otherwise do not invent one. State that this will revokes all
+  prior wills and codicils only if the testator said so.
+legal_enrichment_hints:
+  - testamentary capacity (sound mind, free will)
+  - appointment of executor
+  - revocation of prior wills
+trigger_phrases:
+  - will
+  - last will and testament
+  - vasiyat
+  - vasiyatnama
+  - वसीयत
+  - वसीयतनामा
+required_fields:
+  - key: applicant_name
+    label: Testator Name
+    hindi_label: वसीयतकर्ता का नाम
+  - key: applicant_address
+    label: Testator Address
+    hindi_label: वसीयतकर्ता का पता
+    field_type: textarea
+  - key: deponent_age
+    label: Testator Age
+    hindi_label: वसीयतकर्ता की आयु
+    field_type: number
+  - key: facts
+    label: Bequests (who receives what -- in your own words, one per line)
+    hindi_label: वसीयत (किसे क्या मिलेगा -- अपने शब्दों में, प्रति पंक्ति एक)
+    field_type: textarea
+  - key: witness1_name
+    label: First Witness Name
+    hindi_label: प्रथम साक्षी का नाम
+  - key: witness1_address
+    label: First Witness Address
+    hindi_label: प्रथम साक्षी का पता
+  - key: witness2_name
+    label: Second Witness Name
+    hindi_label: द्वितीय साक्षी का नाम
+  - key: witness2_address
+    label: Second Witness Address
+    hindi_label: द्वितीय साक्षी का पता
+  - key: place
+    label: Place
+    hindi_label: स्थान
+optional_fields:
+  - key: applicant_father_name
+    label: Father's / Husband's Name
+    hindi_label: पिता/पति का नाम
+    required: false
+  - key: affidavit_purpose
+    label: Executor / Revocation Note (e.g. "appointing X as executor and revoking all prior wills")
+    hindi_label: निष्पादक/पूर्व वसीयत निरस्तीकरण संबंधी टिप्पणी
+    field_type: textarea
+    required: false
+field_synonyms:
+  testator: applicant_name
+  beneficiary: facts
+  place: place
+document_family: will
+domain: personal
+subcategory: testamentary
+supported_issues:
+  - succession_planning
+user_roles:
+  - testator
+desired_reliefs:
+  - testamentary_bequest
+case_stages: []
+forums: []
+jurisdiction:
+  country: IN
+  level: central
+  states:
+    - all
+aliases:
+  english:
+    - will
+    - last will and testament
+  hindi:
+    - वसीयतनामा
+  hinglish:
+    - vasiyat banao
+supporting_documents:
+  - identity proof
+  - property documents for the bequeathed assets
+review_requirements:
+  jurisdiction_check: false
+  limitation_check: false
+  court_fee_check: false
+  advocate_review_recommended: true
+template_status: production
+template_version: "1.0"

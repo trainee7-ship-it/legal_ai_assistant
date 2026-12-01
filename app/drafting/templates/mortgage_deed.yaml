@@ -1,0 +1,112 @@
+draft_id: mortgage_deed
+name: Mortgage Deed
+hindi_name: बंधक विलेख
+category: Contract
+description: >-
+  A deed by which the mortgagor transfers an interest in specific immovable
+  property to the mortgagee as security for a loan, redeemable on repayment.
+authority_label: "N/A — agreement between the parties named below."
+subject_template: "Mortgage Deed for property at {property_address}"
+applicable_acts_hint:
+  - Transfer of Property Act, 1882
+  - Registration Act, 1908
+applicable_sections_hint: []
+drafting_notes: >-
+  Draft a mortgage deed between the mortgagor (Party of the First Part) and
+  mortgagee (Party of the Second Part) covering the property, the loan
+  amount secured, and the terms of repayment/redemption given, based
+  strictly on the facts stated. State that the property stands as security
+  for the stated loan and is redeemable on repayment of the full amount
+  with interest as agreed. Never invent a loan amount, interest rate, or
+  repayment term not given.
+legal_enrichment_hints:
+  - security for a loan
+  - mortgagor's equity of redemption
+  - interest and repayment schedule
+trigger_phrases:
+  - mortgage deed
+  - deed of mortgage
+  - bandhak vilekh
+  - बंधक विलेख
+required_fields:
+  - key: party_a_name
+    label: Mortgagor Name
+    hindi_label: बंधककर्ता का नाम
+  - key: party_a_address
+    label: Mortgagor Address
+    hindi_label: बंधककर्ता का पता
+    field_type: textarea
+  - key: party_b_name
+    label: Mortgagee Name
+    hindi_label: बंधकदार का नाम
+  - key: party_b_address
+    label: Mortgagee Address
+    hindi_label: बंधकदार का पता
+    field_type: textarea
+  - key: property_address
+    label: Mortgaged Property Address / Description
+    hindi_label: बंधक संपत्ति का पता / विवरण
+    field_type: textarea
+  - key: loan_amount
+    label: Loan Amount Secured (Rs.)
+    hindi_label: सुरक्षित ऋण राशि (रु.)
+    must_appear_verbatim: true
+  - key: terms
+    label: Interest Rate, Repayment Terms and Redemption Conditions (in your own words)
+    hindi_label: ब्याज दर, पुनर्भुगतान शर्तें एवं मोचन की शर्तें (अपने शब्दों में)
+    field_type: textarea
+  - key: place
+    label: Place
+    hindi_label: स्थान
+optional_fields:
+  - key: term_duration
+    label: Repayment Period
+    hindi_label: पुनर्भुगतान अवधि
+    required: false
+  - key: governing_law_state
+    label: Governing State/Jurisdiction
+    hindi_label: शासी राज्य/क्षेत्राधिकार
+    required: false
+field_synonyms:
+  mortgagor: party_a_name
+  mortgagee: party_b_name
+  property: property_address
+  loan: loan_amount
+  place: place
+document_family: deed
+domain: property
+subcategory: mortgage_deed
+supported_issues:
+  - security_for_loan
+user_roles:
+  - mortgagor
+opposite_party_roles:
+  - mortgagee
+desired_reliefs:
+  - creation_of_mortgage
+case_stages: []
+forums: []
+jurisdiction:
+  country: IN
+  level: central
+  states:
+    - all
+aliases:
+  english:
+    - mortgage deed
+    - deed of mortgage
+  hindi:
+    - बंधक विलेख
+  hinglish:
+    - mortgage deed banao
+supporting_documents:
+  - identity proof of mortgagor and mortgagee
+  - original title documents for the mortgaged property
+  - loan agreement/sanction letter, if any
+review_requirements:
+  jurisdiction_check: false
+  limitation_check: false
+  court_fee_check: true
+  advocate_review_recommended: true
+template_status: production
+template_version: "1.0"

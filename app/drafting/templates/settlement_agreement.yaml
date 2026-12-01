@@ -1,0 +1,100 @@
+draft_id: settlement_agreement
+name: Settlement Agreement
+hindi_name: समझौता अनुबंध
+category: Contract
+description: >-
+  An agreement recording the terms on which the parties have settled an
+  existing dispute between them, including the consideration (if any) and
+  mutual release of further claims.
+authority_label: "N/A — agreement between the parties named below."
+subject_template: "Settlement Agreement with {party_b_name}"
+applicable_acts_hint:
+  - Indian Contract Act, 1872
+applicable_sections_hint: []
+drafting_notes: >-
+  Draft a settlement agreement between the two parties covering the dispute
+  being settled, the settlement terms/amount, and the mutual release of
+  claims given, based strictly on the facts stated. State that both parties
+  release each other from further claims arising from the dispute described,
+  only to the extent the facts say so. Never invent a settlement amount or
+  term not given.
+legal_enrichment_hints:
+  - full and final settlement
+  - mutual release of claims
+  - no admission of liability, unless stated otherwise
+trigger_phrases:
+  - settlement agreement
+  - deed of settlement
+  - samjhauta anubandh
+  - समझौता अनुबंध
+required_fields:
+  - key: party_a_name
+    label: First Party Name
+    hindi_label: प्रथम पक्ष का नाम
+  - key: party_a_address
+    label: First Party Address
+    hindi_label: प्रथम पक्ष का पता
+    field_type: textarea
+  - key: party_b_name
+    label: Second Party Name
+    hindi_label: द्वितीय पक्ष का नाम
+  - key: party_b_address
+    label: Second Party Address
+    hindi_label: द्वितीय पक्ष का पता
+    field_type: textarea
+  - key: terms
+    label: Nature of the Dispute and Settlement Terms (in your own words)
+    hindi_label: विवाद की प्रकृति एवं समझौते की शर्तें (अपने शब्दों में)
+    field_type: textarea
+  - key: place
+    label: Place
+    hindi_label: स्थान
+optional_fields:
+  - key: settlement_amount
+    label: Settlement Amount (Rs.), if any
+    hindi_label: समझौता राशि (रु.), यदि कोई हो
+    required: false
+  - key: governing_law_state
+    label: Governing State/Jurisdiction
+    hindi_label: शासी राज्य/क्षेत्राधिकार
+    required: false
+field_synonyms:
+  first party: party_a_name
+  second party: party_b_name
+  settlement amount: settlement_amount
+  place: place
+document_family: contract
+domain: business
+subcategory: settlement_agreement
+supported_issues:
+  - dispute_settlement
+user_roles:
+  - party
+opposite_party_roles:
+  - party
+desired_reliefs:
+  - settlement_of_dispute
+case_stages: []
+forums: []
+jurisdiction:
+  country: IN
+  level: central
+  states:
+    - all
+aliases:
+  english:
+    - settlement agreement
+    - deed of settlement
+  hindi:
+    - समझौता अनुबंध
+  hinglish:
+    - settlement agreement banao
+supporting_documents:
+  - correspondence/documents relating to the original dispute
+review_requirements:
+  jurisdiction_check: false
+  limitation_check: false
+  court_fee_check: false
+  advocate_review_recommended: true
+template_status: production
+template_version: "1.0"

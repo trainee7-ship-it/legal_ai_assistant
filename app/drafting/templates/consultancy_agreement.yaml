@@ -1,0 +1,99 @@
+draft_id: consultancy_agreement
+name: Consultancy Agreement
+hindi_name: परामर्श अनुबंध
+category: Contract
+description: >-
+  An agreement engaging a consultant to provide specified professional
+  services to a client on an independent-contractor basis, setting out
+  scope, fees, and terms.
+authority_label: "N/A — agreement between the parties named below."
+subject_template: "Consultancy Agreement with {party_b_name}"
+applicable_acts_hint:
+  - Indian Contract Act, 1872
+applicable_sections_hint: []
+drafting_notes: >-
+  Draft a consultancy agreement between the client (Party of the First
+  Part) and the consultant (Party of the Second Part) covering the scope of
+  services, fees, and terms given, based strictly on the facts stated.
+  State that the consultant is an independent contractor, not an employee,
+  where that is the arrangement described. Never invent a fee, deliverable,
+  or timeline not given.
+legal_enrichment_hints:
+  - independent-contractor relationship, not employment
+  - scope of services and deliverables
+  - confidentiality of client information
+trigger_phrases:
+  - consultancy agreement
+  - consulting agreement
+  - परामर्श अनुबंध
+required_fields:
+  - key: party_a_name
+    label: Client Name
+    hindi_label: ग्राहक का नाम
+  - key: party_a_address
+    label: Client Address
+    hindi_label: ग्राहक का पता
+    field_type: textarea
+  - key: party_b_name
+    label: Consultant Name
+    hindi_label: परामर्शदाता का नाम
+  - key: party_b_address
+    label: Consultant Address
+    hindi_label: परामर्शदाता का पता
+    field_type: textarea
+  - key: terms
+    label: Scope of Services, Fees and Payment Terms (in your own words)
+    hindi_label: सेवाओं का दायरा, शुल्क एवं भुगतान शर्तें (अपने शब्दों में)
+    field_type: textarea
+  - key: place
+    label: Place
+    hindi_label: स्थान
+optional_fields:
+  - key: term_duration
+    label: Engagement Duration
+    hindi_label: सेवा अवधि
+    required: false
+  - key: governing_law_state
+    label: Governing State/Jurisdiction
+    hindi_label: शासी राज्य/क्षेत्राधिकार
+    required: false
+field_synonyms:
+  client: party_a_name
+  consultant: party_b_name
+  fees: terms
+  place: place
+document_family: contract
+domain: business
+subcategory: consultancy_agreement
+supported_issues:
+  - engagement_of_consultant
+user_roles:
+  - client
+opposite_party_roles:
+  - consultant
+desired_reliefs:
+  - contractual_agreement
+case_stages: []
+forums: []
+jurisdiction:
+  country: IN
+  level: central
+  states:
+    - all
+aliases:
+  english:
+    - consultancy agreement
+    - consulting agreement
+  hindi:
+    - परामर्श अनुबंध
+  hinglish:
+    - consultancy agreement banao
+supporting_documents:
+  - consultant's proposal/scope of work document
+review_requirements:
+  jurisdiction_check: false
+  limitation_check: false
+  court_fee_check: false
+  advocate_review_recommended: false
+template_status: production
+template_version: "1.0"

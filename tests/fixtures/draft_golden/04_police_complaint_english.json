@@ -1,0 +1,26 @@
+{
+ "template_id": "police_complaint",
+ "template_name": "Police Complaint (Application to SHO)",
+ "language": "english",
+ "fields": {
+  "applicant_name": "Aarav Sharma",
+  "applicant_address": "12 Sample Road, Jaipur, Rajasthan",
+  "applicant_mobile": "9000000003",
+  "police_station": "Sample Police Station, Jaipur",
+  "incident_location": "Sample Market bus stop, Jaipur",
+  "facts": "On 8 October 2026 at 6 PM an unknown person took my Sample Phone X from my bag at the bus stop. IMEI 123456789012345. Purchase receipt is available. I cannot identify any suspect.",
+  "expected_relief": "Receive the complaint, investigate according to law, take steps to recover the phone and provide written acknowledgement.",
+  "place": "Jaipur"
+ },
+ "sections": {
+  "Recipient": "The Station House Officer,\nSample Police Station,\nJaipur, Rajasthan.",
+  "Subject": "Complaint regarding the theft of a mobile phone from the Sample Market bus stop.",
+  "Complainant Details": "I, Aarav Sharma, residing at 12 Sample Road, Jaipur, Rajasthan, and holding Mobile Number 9000000003, do hereby state as under:-",
+  "Introduction": "Respected Sir/Madam,\n\nI am writing this complaint to bring to your immediate notice an incident of theft that occurred with me, necessitating the registration of this complaint and appropriate police action in accordance with the law.",
+  "Facts of the Case": "On 8 October 2026 at approximately 6 PM, I was present at the Sample Market bus stop, Jaipur.\n\nWhile I was at the said location, an unknown person took my Sample Phone X from my bag.\n\nThe mobile phone bearing IMEI number 123456789012345 was inside my bag at the time of the incident, and the purchase receipt for the same is available with me.\n\nI am unable to identify any suspect in relation to this incident.",
+  "Request": "It is therefore respectfully requested that you kindly take action on the above under Section 173, and:\n\nReceive the complaint, investigate according to law, take steps to recover the phone and provide written acknowledgement.\n\nThe applicant remains willing to extend every necessary cooperation in the inquiry and to appear and record a statement whenever required.\n\nThe applicant further requests that an acknowledgement of this document, bearing its receipt number and date, be issued to the applicant.",
+  "Verification": "Verified that the contents of this complaint/application are true and correct to the best of my knowledge and belief, and that nothing material has been concealed therefrom.",
+  "Signature Block": "Place: Jaipur\nDate: 28 October 2026\n\nYours faithfully,\n\n(Aarav Sharma)\nComplainant",
+  "Annexures": "1. Purchase receipt for Sample Phone X (IMEI 123456789012345)"
+ }
+}

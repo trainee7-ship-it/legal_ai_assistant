@@ -1,0 +1,133 @@
+# Standalone deployment definition; do NOT merge with the development compose.
+# Supply authenticated private MongoDB/Redis endpoints and secrets via the environment.
+services:
+  api:
+    build: .
+    # Immutable tag (the commit SHA of the release), never `latest`, so a rollback
+    # is `IMAGE_TAG=<previous sha> docker compose ... up -d`.
+    image: legal-ai-assistant:${IMAGE_TAG:?Set IMAGE_TAG to the release commit SHA}
+    environment: &runtime
+      ENVIRONMENT: ${ENVIRONMENT:-production}
+      MONGODB_URI: ${MONGODB_URI:?Set an authenticated private MongoDB URI}
+      POSTGRESQL_URL: ${POSTGRESQL_URL:?Set a TLS-enabled PostgreSQL URL}
+      POSTGRESQL_ENABLED: "true"
+      REDIS_URL: ${REDIS_URL:?Set an authenticated private Redis URL}
+      VECTOR_SEARCH_BACKEND: atlas
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:?Set a random JWT secret}
+      WEBSITE_AUTH_SECRET: ${WEBSITE_AUTH_SECRET:?Set a distinct website-to-chatbot signing secret}
+      WEBSITE_AUTH_ISSUER: ${WEBSITE_AUTH_ISSUER:-main-website}
+      WEBSITE_AUTH_AUDIENCE: ${WEBSITE_AUTH_AUDIENCE:-legal-ai}
+      LOCAL_AUTH_ENABLED: ${LOCAL_AUTH_ENABLED:-false}
+      REQUIRE_AUTHENTICATION: "true"
+      CHAT_DAILY_LIMIT_PER_USER: ${CHAT_DAILY_LIMIT_PER_USER:-10}
+      DRAFT_DAILY_LIMIT_PER_USER: ${DRAFT_DAILY_LIMIT_PER_USER:-2}
+      LLM_DAILY_TOKEN_BUDGET: ${LLM_DAILY_TOKEN_BUDGET:?Set the app-wide daily model token budget}
+      LLM_MAX_TOKENS: ${LLM_MAX_TOKENS:-4096}
+      TESTING_FRONTEND_MODE: "off"
+      SECRETS_ENCRYPTION_KEY: ${SECRETS_ENCRYPTION_KEY:?Set an encryption secret}
+      API_CORS_ORIGINS: ${API_CORS_ORIGINS:?Set a JSON array of exact HTTPS origins}
+      LLM_PROVIDER: ${LLM_PROVIDER:?Set the tested LLM provider}
+      LLM_FALLBACK_PROVIDERS: ${LLM_FALLBACK_PROVIDERS:-}
+      # Per-call provider timeout; the request-wide deadline still bounds the total.
+      # 15s (a dev value) starved long First-Schedule/Act contexts into the extractive fallback.
+      LLM_TIMEOUT: ${LLM_TIMEOUT:-45}
+      # Unverified, uncited "General Legal Knowledge" answers are OFF unless the legal owner enables them.
+      GENERAL_KNOWLEDGE_FALLBACK_ENABLED: ${GENERAL_KNOWLEDGE_FALLBACK_ENABLED:-false}
+      # /internal/metrics answers 403 in production unless this bearer token is set.
+      METRICS_SCRAPE_TOKEN: ${METRICS_SCRAPE_TOKEN:-}
+      API_DOCS_MODE: ${API_DOCS_MODE:-auto}
+      LOG_QUERY_TEXT_MODE: ${LOG_QUERY_TEXT_MODE:-auto}
+      TRUSTED_PROXY_IPS: ${TRUSTED_PROXY_IPS:-[]}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.0-flash}
+      GROQ_MODEL: ${GROQ_MODEL:-llama-3.3-70b-versatile}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4o-mini}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      OPENROUTER_MODEL: ${OPENROUTER_MODEL:-google/gemma-4-26b-a4b-it:free}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-BAAI/bge-m3}
+      EMBEDDING_DIMENSIONS: ${EMBEDDING_DIMENSIONS:-1024}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      CLAUDE_API_KEY: ${CLAUDE_API_KEY:-}
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      MONGODB_DATABASE: ${MONGODB_DATABASE:-legal_ai_assistant}
+      KB_AUTOMATION_ENABLED: ${KB_AUTOMATION_ENABLED:-false}
+      KB_AUTOMATION_INTERVAL_MINUTES: ${KB_AUTOMATION_INTERVAL_MINUTES:-60}
+      KB_AUTOMATION_MANIFEST: ${KB_AUTOMATION_MANIFEST:-./config/kb_sources.json}
+      KB_AUTOMATION_MAX_DOWNLOAD_MB: ${KB_AUTOMATION_MAX_DOWNLOAD_MB:-25}
+      KB_AUTOMATION_MAX_ATTEMPTS: ${KB_AUTOMATION_MAX_ATTEMPTS:-4}
+      KB_AUTOMATION_SOURCE_REFRESH_HOURS: ${KB_AUTOMATION_SOURCE_REFRESH_HOURS:-24}
+      KB_AUTOMATION_ADAPTER_ALLOWLIST: ${KB_AUTOMATION_ADAPTER_ALLOWLIST:-}
+      KB_PRODUCTION_REQUIRED_JURISDICTIONS: ${KB_PRODUCTION_REQUIRED_JURISDICTIONS:-UP,DL,MH,GA,DH}
+      KB_RELEASE_EVALUATION_MAX_AGE_HOURS: ${KB_RELEASE_EVALUATION_MAX_AGE_HOURS:-168}
+      KB_RELEASE_MIN_EVALUATION_SCORE: ${KB_RELEASE_MIN_EVALUATION_SCORE:-0.95}
+      KB_REVIEW_SLA_HOURS: ${KB_REVIEW_SLA_HOURS:-72}
+      KB_CANARY_RECHECK_HOURS: ${KB_CANARY_RECHECK_HOURS:-24}
+      KB_MALWARE_SCAN_COMMAND: ${KB_MALWARE_SCAN_COMMAND:-clamscan}
+      # Scan uploads with the clamd sidecar below (ms/file); `clamscan` costs ~30s/file.
+      KB_CLAMD_HOST: ${KB_CLAMD_HOST:-clamav}
+    # One API process until distributed KB job claiming is deployed and tested.
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1"]
+    # TLS terminates at the reverse proxy / load balancer in front of this host;
+    # the API itself speaks plain HTTP and is bound to loopback only.
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      clamav:
+        condition: service_healthy
+    volumes: &storage
+      - storage:/app/storage
+      - models:/home/app/.cache/huggingface
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health/ready', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 600s
+  worker:
+    build: .
+    image: legal-ai-assistant:${IMAGE_TAG:?Set IMAGE_TAG to the release commit SHA}
+    command: ["python", "scripts/run_phase3_worker.py"]
+    # HTTP health belongs to the API; this process is restarted if it exits.
+    healthcheck:
+      disable: true
+    environment: *runtime
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    volumes: *storage
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+  # One-shot, idempotent, advisory-locked schema migration. API and worker wait
+  # for it to finish successfully.
+  migrate:
+    build: .
+    image: legal-ai-assistant:${IMAGE_TAG:?Set IMAGE_TAG to the release commit SHA}
+    command: ["python", "scripts/apply_postgres_migrations.py"]
+    environment: *runtime
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: "no"
+  # Virus scanner daemon. Signatures persist in a volume and self-update.
+  clamav:
+    image: clamav/clamav:1.4@sha256:57deb108fc4c72778aa83eafbca7bb7153e28c3f57c005afd38d31f16da86f23
+    volumes:
+      - clamav_db:/var/lib/clamav
+    healthcheck:
+      test: ["CMD", "clamdcheck.sh"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 180s
+    restart: unless-stopped
+volumes:
+  storage:
+  models:
+  clamav_db:

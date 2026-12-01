@@ -1,0 +1,113 @@
+draft_id: injunction_application
+name: Application for Temporary Injunction
+hindi_name: अस्थायी व्यादेश हेतु आवेदन
+category: Pleading
+description: >-
+  An interlocutory application in a pending civil suit seeking a temporary
+  injunction restraining the defendant from a specific act pending the
+  suit's disposal.
+authority_label: "In the Court of the Civil Judge (Junior Division),"
+applicable_acts_hint:
+  - Code of Civil Procedure, 1908 (Order XXXIX, Rules 1 and 2)
+applicable_sections_hint: []
+drafting_notes: >-
+  Draft an application for temporary injunction based strictly on the
+  pending suit's facts and the act the applicant wants restrained, as
+  stated. The classical three-part test (prima facie case, balance of
+  convenience, irreparable injury) may be referenced as the legal standard
+  being invoked, but never asserted as already satisfied by this document --
+  that is for the court to determine. Never invent a fact about the main
+  suit beyond what the applicant has stated here.
+legal_enrichment_hints:
+  - prima facie case
+  - balance of convenience
+  - irreparable injury
+trigger_phrases:
+  - injunction application
+  - temporary injunction
+  - stay application
+  - vyadesh application
+  - व्यादेश आवेदन
+particulars_fields:
+  - case_number
+required_fields:
+  - key: applicant_name
+    label: Applicant Name
+    hindi_label: आवेदक का नाम
+  - key: applicant_address
+    label: Applicant Address
+    hindi_label: आवेदक का पता
+    field_type: textarea
+  - key: applicant_mobile
+    label: Mobile Number
+    hindi_label: मोबाइल नंबर
+    field_type: tel
+  - key: respondent_name
+    label: Opposite Party Name
+    hindi_label: प्रतिपक्ष का नाम
+  - key: respondent_address
+    label: Opposite Party Address
+    hindi_label: प्रतिपक्ष का पता
+    field_type: textarea
+  - key: case_number
+    label: Suit / Case Number This Application Is Filed In
+    hindi_label: वाद/मामला संख्या जिसमें यह आवेदन दाखिल है
+  - key: facts
+    label: Facts Showing the Need for Injunction (in your own words)
+    hindi_label: व्यादेश की आवश्यकता दर्शाने वाले तथ्य (अपने शब्दों में)
+    field_type: textarea
+  - key: expected_relief
+    label: Act Sought to Be Restrained
+    hindi_label: जिस कार्य को रोका जाना है
+    field_type: textarea
+  - key: place
+    label: Place
+    hindi_label: स्थान
+optional_fields:
+  - key: available_documents
+    label: Available Documents / Evidence
+    hindi_label: उपलब्ध दस्तावेज़/साक्ष्य
+    field_type: textarea
+    required: false
+field_synonyms:
+  case number: case_number
+  suit number: case_number
+  place: place
+document_family: pleading
+domain: civil
+subcategory: interlocutory_application
+supported_issues:
+  - interim_relief
+user_roles:
+  - applicant
+opposite_party_roles:
+  - opposite_party
+desired_reliefs:
+  - temporary_injunction
+case_stages:
+  - case_pending
+forums:
+  - civil_court
+jurisdiction:
+  country: IN
+  level: central
+  states:
+    - all
+aliases:
+  english:
+    - injunction application
+    - stay application
+  hindi:
+    - व्यादेश आवेदन
+  hinglish:
+    - injunction application banao
+supporting_documents:
+  - copy of the plaint in the main suit
+  - evidence supporting the apprehended act
+review_requirements:
+  jurisdiction_check: true
+  limitation_check: false
+  court_fee_check: true
+  advocate_review_recommended: true
+template_status: production
+template_version: "1.0"

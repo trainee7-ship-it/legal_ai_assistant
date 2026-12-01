@@ -1,0 +1,112 @@
+draft_id: sale_deed
+name: Sale Deed
+hindi_name: विक्रय विलेख
+category: Contract
+description: >-
+  A deed by which the seller conveys absolute ownership of immovable
+  property to the buyer for the sale consideration received, the operative
+  conveyance instrument requiring registration.
+authority_label: "N/A — agreement between the parties named below."
+subject_template: "Sale Deed for property at {property_address}"
+applicable_acts_hint:
+  - Transfer of Property Act, 1882
+  - Registration Act, 1908
+  - Indian Stamp Act, 1899
+applicable_sections_hint: []
+drafting_notes: >-
+  Draft a sale deed between the seller (Party of the First Part) and buyer
+  (Party of the Second Part) covering the property, sale consideration
+  received, and the terms given, based strictly on the facts stated. Unlike
+  an agreement to sell, a sale deed is the operative conveyance -- state
+  that consideration has been received and possession handed over (only if
+  the facts say so), and that absolute title now vests in the buyer subject
+  to registration. Never state or imply a consideration amount not given.
+legal_enrichment_hints:
+  - absolute conveyance of title
+  - receipt of full sale consideration
+  - handover of vacant possession
+trigger_phrases:
+  - sale deed
+  - deed of sale
+  - vikray vilekh
+  - विक्रय विलेख
+  - बिक्री विलेख
+required_fields:
+  - key: party_a_name
+    label: Seller Name
+    hindi_label: विक्रेता का नाम
+  - key: party_a_address
+    label: Seller Address
+    hindi_label: विक्रेता का पता
+    field_type: textarea
+  - key: party_b_name
+    label: Buyer Name
+    hindi_label: क्रेता का नाम
+  - key: party_b_address
+    label: Buyer Address
+    hindi_label: क्रेता का पता
+    field_type: textarea
+  - key: property_address
+    label: Property Address / Description
+    hindi_label: संपत्ति का पता / विवरण
+    field_type: textarea
+  - key: sale_consideration_amount
+    label: Total Sale Consideration (Rs.)
+    hindi_label: कुल विक्रय प्रतिफल (रु.)
+    must_appear_verbatim: true
+  - key: terms
+    label: Terms and Conditions / Possession Handover (in your own words)
+    hindi_label: नियम और शर्तें / कब्ज़ा हस्तांतरण (अपने शब्दों में)
+    field_type: textarea
+  - key: place
+    label: Place
+    hindi_label: स्थान
+optional_fields:
+  - key: governing_law_state
+    label: Governing State/Jurisdiction
+    hindi_label: शासी राज्य/क्षेत्राधिकार
+    required: false
+field_synonyms:
+  seller: party_a_name
+  buyer: party_b_name
+  property: property_address
+  consideration: sale_consideration_amount
+  sale price: sale_consideration_amount
+  place: place
+document_family: deed
+domain: property
+subcategory: sale_deed
+supported_issues:
+  - transfer_of_property
+user_roles:
+  - seller
+opposite_party_roles:
+  - buyer
+desired_reliefs:
+  - conveyance_of_title
+case_stages: []
+forums: []
+jurisdiction:
+  country: IN
+  level: central
+  states:
+    - all
+aliases:
+  english:
+    - sale deed
+    - deed of sale
+  hindi:
+    - विक्रय विलेख
+  hinglish:
+    - sale deed banao
+supporting_documents:
+  - identity proof of seller and buyer
+  - original title documents for the property
+  - prior agreement to sell, if any
+review_requirements:
+  jurisdiction_check: false
+  limitation_check: false
+  court_fee_check: true
+  advocate_review_recommended: true
+template_status: production
+template_version: "1.0"

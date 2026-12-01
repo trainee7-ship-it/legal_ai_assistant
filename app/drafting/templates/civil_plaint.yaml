@@ -1,0 +1,127 @@
+draft_id: civil_plaint
+name: Civil Plaint (Suit for Recovery)
+hindi_name: सिविल वाद (वसूली हेतु)
+category: Pleading
+description: >-
+  A plaint instituting a civil suit for recovery of money due from the
+  defendant, filed before the court having pecuniary and territorial
+  jurisdiction over the matter.
+authority_label: "In the Court of the Civil Judge (Junior Division),"
+applicable_acts_hint:
+  - Code of Civil Procedure, 1908
+  - Limitation Act, 1963
+applicable_sections_hint: []
+drafting_notes: >-
+  Draft a plaint for recovery of money based strictly on the facts, the
+  amount claimed, and the relief stated by the plaintiff. Never invent a
+  transaction, date, amount, or admission by the defendant beyond what the
+  plaintiff has stated. Jurisdiction, limitation, and valuation/court fee are
+  stated as a hedged structural position citing the governing Act -- never a
+  computed day-count or rupee figure (see `drafting_notes` conventions for
+  the Pleading category generally).
+legal_enrichment_hints:
+  - privity of contract or dealing between the parties
+  - demand prior to suit
+  - cause of action arising within jurisdiction
+trigger_phrases:
+  - civil plaint
+  - plaint for recovery
+  - suit for recovery
+  - civil suit
+  - recovery suit draft
+  - सिविल वाद
+  - वसूली का वाद
+required_fields:
+  - key: applicant_name
+    label: Plaintiff Name
+    hindi_label: वादी का नाम
+  - key: applicant_address
+    label: Plaintiff Address
+    hindi_label: वादी का पता
+    field_type: textarea
+  - key: applicant_mobile
+    label: Mobile Number
+    hindi_label: मोबाइल नंबर
+    field_type: tel
+  - key: respondent_name
+    label: Defendant Name
+    hindi_label: प्रतिवादी का नाम
+  - key: respondent_address
+    label: Defendant Address
+    hindi_label: प्रतिवादी का पता
+    field_type: textarea
+  - key: facts
+    label: Facts of the Case (in your own words)
+    hindi_label: मामले के तथ्य (अपने शब्दों में)
+    field_type: textarea
+  - key: expected_relief
+    label: Relief Claimed
+    hindi_label: मांगी गई राहत
+    field_type: textarea
+  - key: claim_amount
+    label: Amount Claimed (Rs.)
+    hindi_label: दावा राशि (रु.)
+    must_appear_verbatim: true
+  - key: place
+    label: Place
+    hindi_label: स्थान
+optional_fields:
+  - key: applicant_email
+    label: Email
+    hindi_label: ईमेल
+    field_type: email
+    required: false
+  - key: applicant_father_name
+    label: Father's / Husband's Name
+    hindi_label: पिता/पति का नाम
+    required: false
+  - key: available_documents
+    label: Available Documents / Evidence
+    hindi_label: उपलब्ध दस्तावेज़/साक्ष्य
+    field_type: textarea
+    required: false
+field_synonyms:
+  plaintiff: applicant_name
+  defendant: respondent_name
+  amount: claim_amount
+  place: place
+document_family: pleading
+domain: civil
+subcategory: suit_for_recovery
+supported_issues:
+  - money_recovery
+  - breach_of_contract
+user_roles:
+  - plaintiff
+opposite_party_roles:
+  - defendant
+desired_reliefs:
+  - recovery_of_money
+case_stages:
+  - case_pending
+forums:
+  - civil_court
+jurisdiction:
+  country: IN
+  level: central
+  states:
+    - all
+aliases:
+  english:
+    - civil plaint
+    - suit for recovery
+  hindi:
+    - सिविल वाद
+  hinglish:
+    - recovery suit banao
+supporting_documents:
+  - agreement or invoice evidencing the debt
+  - demand notice sent, if any
+  - correspondence with the defendant
+review_requirements:
+  jurisdiction_check: true
+  limitation_check: true
+  court_fee_check: true
+  advocate_review_recommended: true
+template_status: production
+template_version: "1.0"

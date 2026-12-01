@@ -1,0 +1,115 @@
+draft_id: intermediary_grievance_complaint
+name: Complaint to Intermediary Grievance Officer
+hindi_name: मध्यस्थ शिकायत अधिकारी को परिवाद
+category: Complaint
+description: >-
+  A complaint to a social media platform's/intermediary's Grievance Officer
+  regarding objectionable content or account-related harm, as required
+  under the Information Technology Rules.
+authority_label: The Grievance Officer,
+applicable_acts_hint:
+  - Information Technology Act, 2000
+  - Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021
+applicable_sections_hint: []
+drafting_notes: >-
+  Draft a complaint based strictly on the facts, the specific content/URL
+  or account concerned, and the harm stated by the complainant -- never
+  invent a fact about the content or the platform's conduct. Request the
+  specific action sought (removal, disabling of access, account action)
+  only as the complainant actually asked for.
+legal_enrichment_hints:
+  - intermediary's obligation to act on a valid complaint
+  - specific content/account identified
+trigger_phrases:
+  - intermediary grievance
+  - grievance officer complaint
+  - platform complaint
+  - मध्यस्थ शिकायत
+particulars_fields:
+  - platform_name
+  - content_url
+required_fields:
+  - key: applicant_name
+    label: Complainant Name
+    hindi_label: परिवादी का नाम
+  - key: applicant_address
+    label: Complainant Address
+    hindi_label: परिवादी का पता
+    field_type: textarea
+  - key: applicant_mobile
+    label: Mobile Number
+    hindi_label: मोबाइल नंबर
+    field_type: tel
+  - key: platform_name
+    label: Platform / Intermediary Name
+    hindi_label: प्लेटफॉर्म / मध्यस्थ का नाम
+  - key: content_url
+    label: URL / Link / Account Concerned
+    hindi_label: संबंधित URL / लिंक / अकाउंट
+  - key: facts
+    label: Facts of the Case (in your own words)
+    hindi_label: मामले के तथ्य (अपने शब्दों में)
+    field_type: textarea
+  - key: expected_relief
+    label: Expected Relief / What you want
+    hindi_label: अपेक्षित राहत
+    field_type: textarea
+  - key: place
+    label: Place
+    hindi_label: स्थान
+optional_fields:
+  - key: applicant_email
+    label: Email
+    hindi_label: ईमेल
+    field_type: email
+    required: false
+  - key: available_documents
+    label: Available Documents / Evidence
+    hindi_label: उपलब्ध दस्तावेज़/साक्ष्य
+    field_type: textarea
+    required: false
+field_synonyms:
+  platform: platform_name
+  url: content_url
+  link: content_url
+  place: place
+document_family: complaint
+domain: cyber
+subcategory: intermediary_grievance
+supported_issues:
+  - objectionable_content
+  - account_related_harm
+user_roles:
+  - complainant
+opposite_party_roles:
+  - platform
+desired_reliefs:
+  - content_removal
+  - account_action
+case_stages:
+  - pre_litigation
+forums:
+  - intermediary_grievance_office
+jurisdiction:
+  country: IN
+  level: central
+  states:
+    - all
+aliases:
+  english:
+    - intermediary grievance
+    - grievance officer complaint
+  hindi:
+    - मध्यस्थ शिकायत
+  hinglish:
+    - grievance officer complaint banao
+supporting_documents:
+  - screenshots of the content/account concerned
+  - identity proof
+review_requirements:
+  jurisdiction_check: false
+  limitation_check: false
+  court_fee_check: false
+  advocate_review_recommended: false
+template_status: production
+template_version: "1.0"

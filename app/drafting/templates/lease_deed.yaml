@@ -1,0 +1,109 @@
+draft_id: lease_deed
+name: Lease Deed
+hindi_name: पट्टा विलेख
+category: Contract
+description: >-
+  A deed creating a leasehold interest in immovable property, by which the
+  lessor transfers the right to enjoy the property to the lessee for a fixed
+  term in exchange for rent.
+authority_label: "N/A — agreement between the parties named below."
+subject_template: "Lease Deed for property at {property_address}"
+applicable_acts_hint:
+  - Transfer of Property Act, 1882
+  - Registration Act, 1908
+applicable_sections_hint: []
+drafting_notes: >-
+  Draft a lease deed between the lessor (Party of the First Part) and
+  lessee (Party of the Second Part) covering the property, lease term,
+  rent, and the terms given, based strictly on the facts stated. A lease
+  deed transfers an interest in the property for the term (distinct from a
+  leave and licence, which grants only a personal permission to use without
+  transferring any interest) -- draft it as a lease only where the facts
+  describe a leasehold interest being created. Never invent a rent amount
+  or term not given.
+legal_enrichment_hints:
+  - leasehold interest for a fixed term
+  - rent and periodicity of payment
+  - renewal/termination conditions
+trigger_phrases:
+  - lease deed
+  - deed of lease
+  - patta vilekh
+  - पट्टा विलेख
+required_fields:
+  - key: party_a_name
+    label: Lessor Name
+    hindi_label: पट्टादाता का नाम
+  - key: party_a_address
+    label: Lessor Address
+    hindi_label: पट्टादाता का पता
+    field_type: textarea
+  - key: party_b_name
+    label: Lessee Name
+    hindi_label: पट्टाग्रहीता का नाम
+  - key: party_b_address
+    label: Lessee Address
+    hindi_label: पट्टाग्रहीता का पता
+    field_type: textarea
+  - key: property_address
+    label: Property Address / Description
+    hindi_label: संपत्ति का पता / विवरण
+    field_type: textarea
+  - key: terms
+    label: Lease Term, Rent and Conditions (in your own words)
+    hindi_label: पट्टे की अवधि, किराया एवं शर्तें (अपने शब्दों में)
+    field_type: textarea
+  - key: place
+    label: Place
+    hindi_label: स्थान
+optional_fields:
+  - key: term_duration
+    label: Lease Term
+    hindi_label: पट्टे की अवधि
+    required: false
+  - key: governing_law_state
+    label: Governing State/Jurisdiction
+    hindi_label: शासी राज्य/क्षेत्राधिकार
+    required: false
+field_synonyms:
+  lessor: party_a_name
+  lessee: party_b_name
+  property: property_address
+  rent: terms
+  place: place
+document_family: deed
+domain: property
+subcategory: lease_deed
+supported_issues:
+  - leasehold_interest
+user_roles:
+  - lessor
+opposite_party_roles:
+  - lessee
+desired_reliefs:
+  - grant_of_lease
+case_stages: []
+forums: []
+jurisdiction:
+  country: IN
+  level: central
+  states:
+    - all
+aliases:
+  english:
+    - lease deed
+    - deed of lease
+  hindi:
+    - पट्टा विलेख
+  hinglish:
+    - lease deed banao
+supporting_documents:
+  - identity proof of lessor and lessee
+  - title documents for the property
+review_requirements:
+  jurisdiction_check: false
+  limitation_check: false
+  court_fee_check: true
+  advocate_review_recommended: true
+template_status: production
+template_version: "1.0"

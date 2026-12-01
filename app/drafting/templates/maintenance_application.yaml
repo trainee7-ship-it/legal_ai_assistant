@@ -1,0 +1,121 @@
+draft_id: maintenance_application
+name: Maintenance Application
+hindi_name: भरण-पोषण आवेदन
+category: Pleading
+description: >-
+  An application seeking maintenance (monthly financial support) from a
+  spouse/parent, filed before the Family Court/Magistrate.
+authority_label: "In the Court of the Principal Judge, Family Court,"
+applicable_acts_hint:
+  - Bharatiya Nagarik Suraksha Sanhita, 2023 (Section 144)
+  - Hindu Adoptions and Maintenance Act, 1956
+applicable_sections_hint: []
+drafting_notes: >-
+  Draft a maintenance application based strictly on the applicant's
+  relationship to the opposite party, their own and the opposite party's
+  means as stated, and the amount sought -- only the facts actually given,
+  never an invented income figure for either party. State the relationship
+  (spouse, child, parent) the applicant described, and cite the specific
+  statute only where the applicant's facts clearly establish that
+  relationship category.
+legal_enrichment_hints:
+  - inability to maintain oneself
+  - means and income of the opposite party
+  - neglect or refusal to maintain
+trigger_phrases:
+  - maintenance application
+  - maintenance petition
+  - bharan poshan application
+  - गुजारा भत्ता आवेदन
+  - भरण-पोषण आवेदन
+particulars_fields:
+  - relationship_to_respondent
+required_fields:
+  - key: applicant_name
+    label: Applicant Name
+    hindi_label: आवेदक का नाम
+  - key: applicant_address
+    label: Applicant Address
+    hindi_label: आवेदक का पता
+    field_type: textarea
+  - key: applicant_mobile
+    label: Mobile Number
+    hindi_label: मोबाइल नंबर
+    field_type: tel
+  - key: respondent_name
+    label: Opposite Party Name
+    hindi_label: प्रतिपक्ष का नाम
+  - key: respondent_address
+    label: Opposite Party Address
+    hindi_label: प्रतिपक्ष का पता
+    field_type: textarea
+  - key: relationship_to_respondent
+    label: Relationship to Opposite Party
+    hindi_label: प्रतिपक्ष से संबंध
+    help_text: "e.g. wife, husband, minor child, dependent parent"
+  - key: facts
+    label: Facts Showing Need for Maintenance and Opposite Party's Means (in your own words)
+    hindi_label: भरण-पोषण की आवश्यकता एवं प्रतिपक्ष की आय-स्थिति दर्शाने वाले तथ्य
+    field_type: textarea
+  - key: claim_amount
+    label: Monthly Maintenance Amount Sought (Rs.)
+    hindi_label: मांगी गई मासिक भरण-पोषण राशि (रु.)
+    must_appear_verbatim: true
+  - key: expected_relief
+    label: Relief Sought (in your own words, e.g. monthly maintenance of Rs. X from the date of application)
+    hindi_label: मांगी गई राहत (अपने शब्दों में)
+    field_type: textarea
+  - key: place
+    label: Place
+    hindi_label: स्थान
+optional_fields:
+  - key: available_documents
+    label: Available Documents / Evidence
+    hindi_label: उपलब्ध दस्तावेज़/साक्ष्य
+    field_type: textarea
+    required: false
+field_synonyms:
+  applicant: applicant_name
+  respondent: respondent_name
+  amount: claim_amount
+  place: place
+document_family: petition
+domain: family
+subcategory: maintenance
+supported_issues:
+  - maintenance
+user_roles:
+  - applicant
+opposite_party_roles:
+  - spouse
+  - parent
+desired_reliefs:
+  - monthly_maintenance
+case_stages:
+  - pre_litigation
+forums:
+  - family_court
+jurisdiction:
+  country: IN
+  level: central
+  states:
+    - all
+aliases:
+  english:
+    - maintenance application
+    - maintenance petition
+  hindi:
+    - भरण-पोषण आवेदन
+  hinglish:
+    - maintenance application banao
+supporting_documents:
+  - proof of relationship (marriage/birth certificate)
+  - proof of applicant's own income/inability to maintain
+  - any available proof of opposite party's income
+review_requirements:
+  jurisdiction_check: true
+  limitation_check: false
+  court_fee_check: false
+  advocate_review_recommended: true
+template_status: production
+template_version: "1.0"

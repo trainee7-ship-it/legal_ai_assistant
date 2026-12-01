@@ -1,0 +1,106 @@
+draft_id: leave_and_licence_agreement
+name: Leave and Licence Agreement
+hindi_name: लाइसेंस अनुबंध
+category: Contract
+description: >-
+  An agreement granting the licensee a personal permission to use the
+  licensor's premises for a fixed period, without creating any leasehold
+  interest or tenancy.
+authority_label: "N/A — agreement between the parties named below."
+subject_template: "Leave and Licence Agreement for premises at {property_address}"
+applicable_acts_hint:
+  - Indian Easements Act, 1882
+applicable_sections_hint: []
+drafting_notes: >-
+  Draft a leave and licence agreement between the licensor (Party of the
+  First Part) and licensee (Party of the Second Part) based strictly on the
+  facts stated. Expressly state that this is a licence, not a lease -- it
+  creates no interest in the property and no tenancy rights, and the
+  licensor may revoke it in accordance with the terms given. Never invent a
+  licence fee or term not given.
+legal_enrichment_hints:
+  - personal permission to use, not a transfer of interest
+  - revocability of a licence
+  - no tenancy rights created
+trigger_phrases:
+  - leave and licence agreement
+  - licence agreement
+  - leave license agreement
+  - लाइसेंस अनुबंध
+required_fields:
+  - key: party_a_name
+    label: Licensor Name
+    hindi_label: लाइसेंसदाता का नाम
+  - key: party_a_address
+    label: Licensor Address
+    hindi_label: लाइसेंसदाता का पता
+    field_type: textarea
+  - key: party_b_name
+    label: Licensee Name
+    hindi_label: लाइसेंसधारी का नाम
+  - key: party_b_address
+    label: Licensee Address
+    hindi_label: लाइसेंसधारी का पता
+    field_type: textarea
+  - key: property_address
+    label: Premises Address / Description
+    hindi_label: परिसर का पता / विवरण
+    field_type: textarea
+  - key: terms
+    label: Licence Period, Fee and Conditions (in your own words)
+    hindi_label: लाइसेंस अवधि, शुल्क एवं शर्तें (अपने शब्दों में)
+    field_type: textarea
+  - key: place
+    label: Place
+    hindi_label: स्थान
+optional_fields:
+  - key: term_duration
+    label: Licence Period
+    hindi_label: लाइसेंस अवधि
+    required: false
+  - key: governing_law_state
+    label: Governing State/Jurisdiction
+    hindi_label: शासी राज्य/क्षेत्राधिकार
+    required: false
+field_synonyms:
+  licensor: party_a_name
+  licensee: party_b_name
+  premises: property_address
+  licence fee: terms
+  place: place
+document_family: deed
+domain: property
+subcategory: leave_and_licence
+supported_issues:
+  - licence_to_use_premises
+user_roles:
+  - licensor
+opposite_party_roles:
+  - licensee
+desired_reliefs:
+  - grant_of_licence
+case_stages: []
+forums: []
+jurisdiction:
+  country: IN
+  level: central
+  states:
+    - all
+aliases:
+  english:
+    - leave and licence agreement
+    - licence agreement
+  hindi:
+    - लाइसेंस अनुबंध
+  hinglish:
+    - licence agreement banao
+supporting_documents:
+  - identity proof of licensor and licensee
+  - title/ownership proof of the premises
+review_requirements:
+  jurisdiction_check: false
+  limitation_check: false
+  court_fee_check: false
+  advocate_review_recommended: false
+template_status: production
+template_version: "1.0"

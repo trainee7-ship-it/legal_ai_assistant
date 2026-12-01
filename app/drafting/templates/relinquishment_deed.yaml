@@ -1,0 +1,104 @@
+draft_id: relinquishment_deed
+name: Relinquishment Deed
+hindi_name: त्याग विलेख
+category: Contract
+description: >-
+  A deed by which a co-owner voluntarily gives up (releases) their
+  undivided share in joint property in favour of another co-owner, without
+  consideration.
+authority_label: "N/A — agreement between the parties named below."
+subject_template: "Relinquishment Deed for property at {property_address}"
+applicable_acts_hint:
+  - Transfer of Property Act, 1882
+  - Registration Act, 1908
+applicable_sections_hint: []
+drafting_notes: >-
+  Draft a relinquishment deed between the releasor (Party of the First
+  Part, giving up their share) and the releasee (Party of the Second Part,
+  in whose favour the share is released) based strictly on the facts
+  stated. State that the release is voluntary and, unless the facts say
+  otherwise, without consideration -- never state or imply a consideration
+  amount not given. Distinguish this from a gift deed only in that it
+  releases an existing undivided co-ownership share rather than gifting a
+  separately held property.
+legal_enrichment_hints:
+  - voluntary release of undivided share
+  - extinguishment of releasor's right, title and interest
+trigger_phrases:
+  - relinquishment deed
+  - deed of release
+  - release deed
+  - tyag vilekh
+  - त्याग विलेख
+required_fields:
+  - key: party_a_name
+    label: Releasor (Co-owner Giving Up Share) Name
+    hindi_label: त्यागकर्ता (हिस्सा छोड़ने वाले सह-स्वामी) का नाम
+  - key: party_a_address
+    label: Releasor Address
+    hindi_label: त्यागकर्ता का पता
+    field_type: textarea
+  - key: party_b_name
+    label: Releasee (Co-owner Receiving the Share) Name
+    hindi_label: लाभग्राही (हिस्सा प्राप्त करने वाले सह-स्वामी) का नाम
+  - key: party_b_address
+    label: Releasee Address
+    hindi_label: लाभग्राही का पता
+    field_type: textarea
+  - key: property_address
+    label: Joint Property Address / Description
+    hindi_label: संयुक्त संपत्ति का पता / विवरण
+    field_type: textarea
+  - key: terms
+    label: Extent of Share Released and Conditions (in your own words)
+    hindi_label: त्यागित हिस्से की सीमा एवं शर्तें (अपने शब्दों में)
+    field_type: textarea
+  - key: place
+    label: Place
+    hindi_label: स्थान
+optional_fields:
+  - key: governing_law_state
+    label: Governing State/Jurisdiction
+    hindi_label: शासी राज्य/क्षेत्राधिकार
+    required: false
+field_synonyms:
+  releasor: party_a_name
+  releasee: party_b_name
+  property: property_address
+  place: place
+document_family: deed
+domain: property
+subcategory: relinquishment_deed
+supported_issues:
+  - release_of_undivided_share
+user_roles:
+  - releasor
+opposite_party_roles:
+  - releasee
+desired_reliefs:
+  - release_of_interest
+case_stages: []
+forums: []
+jurisdiction:
+  country: IN
+  level: central
+  states:
+    - all
+aliases:
+  english:
+    - relinquishment deed
+    - release deed
+  hindi:
+    - त्याग विलेख
+  hinglish:
+    - relinquishment deed banao
+supporting_documents:
+  - identity proof of releasor and releasee
+  - original title documents for the joint property
+review_requirements:
+  jurisdiction_check: false
+  limitation_check: false
+  court_fee_check: true
+  advocate_review_recommended: true
+template_status: production
+template_version: "1.0"

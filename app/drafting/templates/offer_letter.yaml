@@ -1,0 +1,99 @@
+draft_id: offer_letter
+name: Employment Offer Letter
+hindi_name: नियुक्ति प्रस्ताव पत्र
+category: Contract
+description: >-
+  A letter from an employer offering employment to a candidate, stating the
+  role, compensation, and conditions of the offer, ahead of a formal
+  appointment letter.
+authority_label: "N/A — agreement between the parties named below."
+subject_template: "Offer of Employment for the position of {position_title}"
+applicable_acts_hint:
+  - Indian Contract Act, 1872
+applicable_sections_hint: []
+drafting_notes: >-
+  Draft an offer letter between the employer (Party of the First Part) and
+  the candidate (Party of the Second Part) covering the role, compensation,
+  and conditions given, based strictly on the facts stated. State that the
+  offer is conditional on the candidate's acceptance and any
+  background/document verification the employer mentioned, where mentioned.
+  Never invent a salary figure, designation, or start date not given.
+legal_enrichment_hints:
+  - conditional nature of the offer
+  - acceptance by the candidate
+trigger_phrases:
+  - offer letter
+  - employment offer letter
+  - job offer letter
+  - नियुक्ति प्रस्ताव पत्र
+required_fields:
+  - key: party_a_name
+    label: Employer (Company) Name
+    hindi_label: नियोक्ता (कंपनी) का नाम
+  - key: party_a_address
+    label: Employer Address
+    hindi_label: नियोक्ता का पता
+    field_type: textarea
+  - key: party_b_name
+    label: Candidate Name
+    hindi_label: उम्मीदवार का नाम
+  - key: party_b_address
+    label: Candidate Address
+    hindi_label: उम्मीदवार का पता
+    field_type: textarea
+  - key: position_title
+    label: Position / Designation Offered
+    hindi_label: प्रस्तावित पद
+  - key: terms
+    label: Compensation, Start Date and Conditions of the Offer (in your own words)
+    hindi_label: वेतन, आरंभ तिथि एवं प्रस्ताव की शर्तें (अपने शब्दों में)
+    field_type: textarea
+  - key: place
+    label: Place
+    hindi_label: स्थान
+optional_fields:
+  - key: term_duration
+    label: Deadline to Accept the Offer
+    hindi_label: प्रस्ताव स्वीकार करने की अंतिम तिथि
+    required: false
+field_synonyms:
+  employer: party_a_name
+  candidate: party_b_name
+  position: position_title
+  salary: terms
+  place: place
+document_family: contract
+domain: employment
+subcategory: offer_letter
+supported_issues:
+  - job_offer
+user_roles:
+  - employer
+opposite_party_roles:
+  - candidate
+desired_reliefs:
+  - offer_of_employment
+case_stages: []
+forums: []
+jurisdiction:
+  country: IN
+  level: central
+  states:
+    - all
+aliases:
+  english:
+    - offer letter
+    - job offer letter
+  hindi:
+    - नियुक्ति प्रस्ताव पत्र
+  hinglish:
+    - offer letter banao
+supporting_documents:
+  - candidate's resume/application
+review_requirements:
+  jurisdiction_check: false
+  limitation_check: false
+  court_fee_check: false
+  advocate_review_recommended: false
+template_status: production
+template_version: "1.0"

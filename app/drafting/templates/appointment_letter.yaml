@@ -1,0 +1,96 @@
+draft_id: appointment_letter
+name: Employment Appointment Letter
+hindi_name: नियुक्ति पत्र
+category: Contract
+description: >-
+  A formal appointment letter confirming an employee's engagement, stating
+  designation, compensation, reporting structure, and terms of employment.
+authority_label: "N/A — agreement between the parties named below."
+subject_template: "Appointment Letter for the position of {position_title}"
+applicable_acts_hint:
+  - Indian Contract Act, 1872
+applicable_sections_hint: []
+drafting_notes: >-
+  Draft an appointment letter between the employer (Party of the First
+  Part) and the employee (Party of the Second Part) covering the
+  designation, compensation, probation, and other terms given, based
+  strictly on the facts stated. Never invent a salary figure, probation
+  period, or notice period not given.
+legal_enrichment_hints:
+  - terms of employment
+  - probation period, if applicable
+  - notice period for termination
+trigger_phrases:
+  - appointment letter
+  - employment appointment letter
+  - नियुक्ति पत्र
+required_fields:
+  - key: party_a_name
+    label: Employer (Company) Name
+    hindi_label: नियोक्ता (कंपनी) का नाम
+  - key: party_a_address
+    label: Employer Address
+    hindi_label: नियोक्ता का पता
+    field_type: textarea
+  - key: party_b_name
+    label: Employee Name
+    hindi_label: कर्मचारी का नाम
+  - key: party_b_address
+    label: Employee Address
+    hindi_label: कर्मचारी का पता
+    field_type: textarea
+  - key: position_title
+    label: Designation
+    hindi_label: पद
+  - key: terms
+    label: Compensation, Probation and Terms of Employment (in your own words)
+    hindi_label: वेतन, परिवीक्षा एवं नियुक्ति की शर्तें (अपने शब्दों में)
+    field_type: textarea
+  - key: place
+    label: Place
+    hindi_label: स्थान
+optional_fields:
+  - key: term_duration
+    label: Probation Period
+    hindi_label: परिवीक्षा अवधि
+    required: false
+field_synonyms:
+  employer: party_a_name
+  employee: party_b_name
+  designation: position_title
+  salary: terms
+  place: place
+document_family: contract
+domain: employment
+subcategory: appointment_letter
+supported_issues:
+  - confirmation_of_employment
+user_roles:
+  - employer
+opposite_party_roles:
+  - employee
+desired_reliefs:
+  - appointment_to_role
+case_stages: []
+forums: []
+jurisdiction:
+  country: IN
+  level: central
+  states:
+    - all
+aliases:
+  english:
+    - appointment letter
+  hindi:
+    - नियुक्ति पत्र
+  hinglish:
+    - appointment letter banao
+supporting_documents:
+  - accepted offer letter, if any
+review_requirements:
+  jurisdiction_check: false
+  limitation_check: false
+  court_fee_check: false
+  advocate_review_recommended: false
+template_status: production
+template_version: "1.0"
