@@ -141,7 +141,37 @@ def test_combined_edit_preserves_deposit_and_unrelated_periods():
 
 
 @pytest.mark.asyncio
-async def test_preview_applies_combined_edit_in_one_regeneration(monkeypatch):
+@pytest.mark.parametrize(
+    ("message", "rent"),
+    [
+        (
+            "Change monthly rent to INR 18000 and change the notice period from 30 days to 60 days. "
+            "Keep the security deposit INR 45000.",
+            "INR 18000",
+        ),
+        (
+            "Change the monthly rent from Rs 15,000 to Rs 18,000 and change the notice period "
+            "from 30 days to 60 days. Keep the security deposit at Rs 45,000.",
+            "Rs 18,000",
+        ),
+        (
+            "Change the rent from ₹15,000 to ₹18,000 and the notice period from 30 to 60 days. "
+            "Keep the deposit at ₹45,000.",
+            "₹18,000",
+        ),
+        (
+            "Rent ₹15,000 se ₹18,000 karo aur notice period 30 se 60 days karo. "
+            "Deposit ₹45,000 same rakho.",
+            "₹18,000",
+        ),
+        (
+            "Rent 15,000 se badha kar 18,000 kar do aur notice period 30 din se 60 din kar do. "
+            "Security deposit 45,000 hi rahega.",
+            "18,000",
+        ),
+    ],
+)
+async def test_preview_applies_combined_edit_in_one_regeneration(monkeypatch, message, rent):
     from app.drafting.conversation import DraftConversationEngine
 
     engine = DraftConversationEngine()
@@ -163,11 +193,12 @@ async def test_preview_applies_combined_edit_in_one_regeneration(monkeypatch):
     }
     await engine._continue_preview(
         "session",
-        "Change monthly rent to INR 18000 and change the notice period from 30 days to 60 days. Keep the security deposit INR 45000.",
+        message,
         "english",
         memory,
     )
     assert regenerate.await_count == 1
     updates = regenerate.call_args.args[1]
-    assert updates["monthly_rent_amount"] == "INR 18000"
+    assert updates["monthly_rent_amount"] == rent
     assert "60 days" in updates["terms"]
+    assert "security_deposit_amount" not in updates

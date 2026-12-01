@@ -748,7 +748,10 @@ def extract_case_stage(text: str) -> str | None:
     found: str | None = None
     for stage in CASE_STAGES:
         keywords = CASE_STAGE_KEYWORDS.get(stage, ())
-        if _matches_canonical_or_keywords(normalized, stage, keywords):
+        stage_text = normalized
+        if stage == "notice_sent":
+            stage_text = re.sub(r"\bno notice sent(?: yet)?\b", "", stage_text)
+        if _matches_canonical_or_keywords(stage_text, stage, keywords):
             found = stage
     return found
 

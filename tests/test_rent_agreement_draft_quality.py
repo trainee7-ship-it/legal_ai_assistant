@@ -137,3 +137,36 @@ def test_contract_export_prints_the_actual_title_once(tmp_path) -> None:
     assert len(document.tables) == 1
     assert "Rajesh Kumar Sharma" in document.tables[0].cell(0, 0).text
     assert "Amit Verma" in document.tables[0].cell(0, 1).text
+
+
+def test_compound_rent_edit_survives_pdf_export(tmp_path) -> None:
+    from pypdf import PdfReader
+
+    from app.drafting.edit_commands import EditCommandInterpreter
+    from app.drafting.export import PdfDraftExporter
+
+    template = get_template("rent_agreement")
+    assert template is not None
+    fields = _extracted()
+    fields.update(
+        monthly_rent_amount="15000",
+        security_deposit_amount="45000",
+        terms="Either party may terminate with 30 days written notice.",
+    )
+    fields.update(
+        EditCommandInterpreter().explicit_updates(
+            "Change the rent from ₹15,000 to ₹18,000 and the notice period from 30 to 60 days. "
+            "Keep the deposit at ₹45,000.",
+            template,
+            fields,
+        )
+    )
+    sections = LegalDraftEngine()._deterministic_contract_sections(template, fields)
+    path = tmp_path / "edited-agreement.pdf"
+    PdfDraftExporter().export("Rent Agreement", sections, path)
+    text = " ".join(" ".join(page.extract_text() or "" for page in PdfReader(path).pages).split())
+    assert "18,000" in text
+    assert "45,000" in text
+    assert "60 days" in text
+    assert "15,000" not in text
+    assert "30 days" not in text

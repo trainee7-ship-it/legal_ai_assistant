@@ -2072,6 +2072,13 @@ class DraftConversationEngine:
         # Only join history when the command explicitly refers backward;
         # unrelated fresh drafts in a long session remain isolated.
         if draft_id == "rent_notice":
+            deposit = DraftFieldExtractor.explicit_rent_notice_deposit(message)
+            if not deposit and re.search(r"\b(?:iske\s+liye|for\s+this)\b", message, re.IGNORECASE):
+                deposit = DraftFieldExtractor.explicit_rent_notice_deposit(
+                    self._seed_profile_from_history(memory)
+                )
+            if deposit:
+                memory["draft_fields"]["security_deposit_amount"] = deposit
             for sentence in re.split(r"(?<=[.!?])\s+(?=[^\W\d_])", message):
                 if self._is_partial_refund_statement(sentence):
                     self._append_refund_fact(memory["draft_fields"], memory, sentence)

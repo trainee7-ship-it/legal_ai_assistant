@@ -28,8 +28,29 @@ split them into two different outcomes:
   instead.
 """
 
+import pytest
+
+from app.drafting.conversation import DraftConversationEngine
 from app.drafting.intent import DraftIntentDetector
 from app.intent.classifier import ConversationIntentClassifier
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("prompt", "draft_id"),
+    [
+        ("Draft a Consumer Complaint", "consumer_complaint"),
+        ("Draft a Consumer Complaint in English.", "consumer_complaint"),
+        ("Draft a supporting affidavit for a consumer complaint", "consumer_affidavit"),
+        ("I need a cheque bounce notice", "cheque_bounce_notice"),
+    ],
+)
+async def test_explicit_requests_start_the_correct_draft(prompt: str, draft_id: str) -> None:
+    memory: dict = {}
+    result = await DraftConversationEngine().handle_turn("test-session", prompt, "english", memory)
+    assert result is not None
+    assert result.info.stage == "collecting"
+    assert memory["draft_template_id"] == draft_id
 
 
 class TestVerbLessMessagesCorrectlyDoNotStartADraft:

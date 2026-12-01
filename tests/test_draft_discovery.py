@@ -566,7 +566,17 @@ def test_explicit_notice_command_outranks_conversation_memory_wording() -> None:
     assert match.intent == "Draft Generation"
 
 
-def test_facts_given_before_template_selection_populate_the_first_draft_fields() -> None:
+@pytest.mark.parametrize(
+    ("description", "deposit"),
+    [
+        ("Landlord ne mera security deposit Rs 45,000 wapas nahi kiya.", "45,000"),
+        ("Monthly rent Rs 15,000 tha. Security deposit ₹45,000 wapas nahi mila.", "45,000"),
+        ("Monthly rent Rs 15,000 tha. Security deposit wapas nahi mila.", None),
+    ],
+)
+def test_facts_given_before_template_selection_populate_the_first_draft_fields(
+    description: str, deposit: str | None
+) -> None:
     """Regression test for BUG-04: once discovery lands on a template, facts
     the user already supplied while describing the problem -- before any
     template was chosen -- must be pulled into `draft_fields` rather than
@@ -578,10 +588,7 @@ def test_facts_given_before_template_selection_populate_the_first_draft_fields()
     memory: dict = {
         "matter_profile": {
             **discovery.default_matter_profile(),
-            "raw_description": (
-                "Landlord ne mera security deposit Rs 45,000 wapas nahi kiya. "
-                "Mera mobile number 9876543210 hai."
-            ),
+            "raw_description": f"{description} Mera mobile number 9876543210 hai.",
         },
         "draft_fields": {},
     }
@@ -593,8 +600,35 @@ def test_facts_given_before_template_selection_populate_the_first_draft_fields()
         )
     )
     assert result is not None
-    assert memory["draft_fields"].get("security_deposit_amount") == "45,000"
+    assert memory["draft_fields"].get("security_deposit_amount") == deposit
     assert memory["draft_fields"].get("applicant_mobile") == "9876543210"
+
+
+def test_direct_rent_notice_carries_explicit_deposit_from_referenced_chat() -> None:
+    message = "Iske liye mujhe Rent Notice draft karna hai, document suggest karo."
+    memory = {
+        "messages": [
+            {
+                "role": "user",
+                "content": "Landlord ne mera security deposit Rs 45,000 wapas nahi kiya.",
+            },
+            {"role": "user", "content": message},
+        ]
+    }
+    result = asyncio.run(
+        _engine_with_no_llm_extraction()._start_collecting(
+            "session-direct", message, "hinglish", memory, "rent_notice"
+        )
+    )
+    assert result is not None
+    assert memory["draft_fields"]["security_deposit_amount"] == "45,000"
+    assert "security_deposit_amount" not in result.info.missing_fields
+
+
+def test_no_notice_sent_yet_is_pre_litigation() -> None:
+    assert (
+        discovery.extract_case_stage("Only talks so far, no notice sent yet.") == "pre_litigation"
+    )
 
 
 # ---------------------------------------------------------------------------
